@@ -28,14 +28,22 @@
     <!-- Structured Data (JSON-LD) for Search Engines -->
     <!-- WebSite tells Google the site name to print above the result title.
          Without it Google falls back to the raw domain, which reads as a
-         duplicate of the URL line. Keep this on the homepage only. -->
+         duplicate of the URL line. Keep this on the homepage only.
+
+         Google only accepts the site name when every signal on the home page
+         agrees, so keep these three identical:
+           1. WebSite.name below
+           2. <meta property="og:site_name"> below
+           3. the brand half of the site title in .figma/make/site.json
+              ("Cambodia Overland | …") — do NOT drop the brand from the title,
+              Google reads <title> and falls back to the domain without it. -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "WebSite",
       "@id": "https://cambodiaoverlandtravel.com/#website",
       "name": "Cambodia Overland",
-      "alternateName": ["Cambodia Overland Travel"],
+      "alternateName": ["Cambodia Overland Travel", "Cambodia Overland Tours"],
       "url": "https://cambodiaoverlandtravel.com/",
       "inLanguage": "en"
     }
