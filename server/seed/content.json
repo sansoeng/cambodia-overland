@@ -1,0 +1,1462 @@
+{
+  "exportedAt": "2026-12-18T07:04:55.381Z",
+  "documents": [
+    {
+      "type": "homepage",
+      "slug": "home",
+      "sort": 0,
+      "data": {
+        "slug": "home",
+        "title": "Cambodia Overland — Home",
+        "heroLine1": "Explore Cambodia,",
+        "heroLine2": "beyond the ordinary",
+        "heroDescription": "From jungles and rugged dirt trails to ancient wonders temples, through unforgettable dirt bike path adventures all over Cambodia.",
+        "heroCta": "Explore tour packages",
+        "heroPoster": "/assets/149a7.webp",
+        "heroVideoPreview": "/assets/video/hero-preview.mp4",
+        "heroVideoFull": "https://d1z1bhj01il1nu.cloudfront.net/tmmc-home-hero-full_1080p.mp4",
+        "aboutEyebrow": "About us",
+        "aboutStatement": "Proudly locally owned, Cambodia Overland Travel offers carefully crafted adventures off the beaten path, shaped around you.",
+        "aboutCta": "About Us",
+        "toursEyebrow": "Tourpackage",
+        "toursHeading": "A travel tour.\nbut a living story.",
+        "toursCta": "View all tour packages",
+        "communityEyebrow": "Community & Conservation",
+        "communityHeading": "Travel That\nGives Back",
+        "purposeStatement": "Our purpose extends beyond the temples – it's about people. We work hand-in-hand with village families, local guides and community-based tourism partners across Cambodia to create lasting social and economic impact.",
+        "purposeCta": "Travel with integrity",
+        "storiesEyebrow": "Journal",
+        "storiesHeading": "Stories from the road",
+        "planTitle": "Plan a trip",
+        "planIntro": "Our Siem Reap–based travel specialists craft every journey with care, shaping seamless experiences from the first conversation to your return home.",
+        "planCover": "/assets/plan-cover.webp"
+      }
+    },
+    {
+      "type": "about",
+      "slug": "home",
+      "sort": 0,
+      "data": {
+        "slug": "home",
+        "title": "About Cambodia Overland",
+        "statement": "We are a Cambodian team of guides, drivers and trip planners showing travellers the country we love.",
+        "heroImage": "/assets/cam-monks-angkor.webp",
+        "stats": [
+          {
+            "value": 12,
+            "suffix": "+",
+            "label": "Years guiding travellers across Cambodia"
+          },
+          {
+            "value": 40,
+            "suffix": "",
+            "label": "Local guides, drivers and trip specialists"
+          },
+          {
+            "value": 25,
+            "suffix": "",
+            "label": "Partner villages and family homestays"
+          }
+        ],
+        "values": [
+          {
+            "img": "/assets/cam-bicycles.webp",
+            "alt": "Two children with bicycles on a village road",
+            "eyebrow": "What we believe",
+            "title": "Local first.",
+            "text": "Every guide, driver and host we work with is Cambodian. They lead the way, set the pace and share the stories only locals know."
+          },
+          {
+            "img": "/assets/cam-river-homes.webp",
+            "alt": "Stilt homes and boats along the Tonlé Sap",
+            "eyebrow": "What we believe",
+            "title": "Travel slowly.",
+            "text": "We leave room in every day for long lunches, quiet temples and unplanned conversations, because that is where the best moments happen."
+          },
+          {
+            "img": "/assets/cam-cardamom.webp",
+            "alt": "Rainforest hills of the Cardamom Mountains",
+            "eyebrow": "What we believe",
+            "title": "Leave it better.",
+            "text": "A share of every booking supports village schools, forest protection in the Cardamoms and the families who welcome us into their homes."
+          }
+        ],
+        "team": [
+          {
+            "name": "Sokha Chan",
+            "role": "Founder & lead guide",
+            "intro": "Grew up in a village outside Siem Reap and began guiding at Angkor as a teenager. Twelve years on, he still knows the quietest path to every temple.",
+            "img": "/assets/team-1.webp"
+          },
+          {
+            "name": "Sreymom Kim",
+            "role": "Trip specialist",
+            "intro": "Plans every route and answers every message herself. She knows each homestay family by name, and exactly which dishes to ask them for.",
+            "img": "/assets/team-2.webp"
+          },
+          {
+            "name": "Dara Pich",
+            "role": "Driver & dirt-bike guide",
+            "intro": "Knows the red-dirt back roads to the Cardamom Mountains better than any map, and keeps every bike and van running perfectly.",
+            "img": "/assets/team-3.webp"
+          },
+          {
+            "name": "Channary Ouk",
+            "role": "Community & homestays",
+            "intro": "Works with our partner villages so every visit is fair and welcome, from school mornings to evening meals with host families.",
+            "img": "/assets/team-4.webp"
+          }
+        ]
+      }
+    },
+    {
+      "type": "ethical",
+      "slug": "home",
+      "sort": 0,
+      "data": {
+        "slug": "home",
+        "title": "Ethical Tourism",
+        "heroImage": "/assets/cam-banteay-srei.webp",
+        "promisesImage": "/assets/cam-monks-angkor.webp",
+        "commitments": [
+          {
+            "title": "Fair pay, always",
+            "text": "Guides, drivers and homestay hosts are paid fairly and on time, and every tip goes straight to the person who earned it."
+          },
+          {
+            "title": "Wildlife stays wild",
+            "text": "No elephant rides, animal shows or captive wildlife. We only visit sanctuaries and forests that put animals first."
+          },
+          {
+            "title": "Children are not attractions",
+            "text": "We never visit orphanages or schools during lessons, and follow child-safe travel guidance in every community."
+          },
+          {
+            "title": "A lighter footprint",
+            "text": "Small groups, refillable water on every vehicle, locally owned stays and meals that keep money in Cambodian hands."
+          }
+        ]
+      }
+    },
+    {
+      "type": "pages",
+      "slug": "contact",
+      "sort": 0,
+      "data": {
+        "slug": "contact",
+        "title": "Contact details",
+        "email": "hi@cambodiaoverlandtravel.com",
+        "phone": "+855 81 254 836",
+        "whatsapp": "https://wa.me/447398898675",
+        "whatsappDisplay": "+44 7398 898675",
+        "addressLine1": "No. 24, Sivatha Boulevard",
+        "addressLine2": "Svay Dangkum, Siem Reap",
+        "addressLine3": "Cambodia",
+        "hours": "Mon – Sat, 8:00 – 18:00 (GMT+7)",
+        "image": "/assets/cam-river-homes.webp"
+      }
+    },
+    {
+      "type": "tours",
+      "slug": "discovery",
+      "sort": 0,
+      "data": {
+        "slug": "discovery",
+        "image": "/assets/83bf1.webp",
+        "type": "Adventure",
+        "title": "Cambodia Discovery:\nTemples to Rainforests",
+        "price": "$1,350",
+        "dates": "29 Nov – 8 Dec 2026",
+        "days": 10,
+        "style": "group",
+        "featured": true,
+        "durationLabel": "10 days, 9 nights",
+        "groupSize": "8–22 travellers",
+        "activityLevel": "Moderate",
+        "bookingNote": "No payment now. We confirm availability first.",
+        "overview": "This itinerary brings together Cambodia's ancient heritage, welcoming communities and remarkable natural landscapes. Travel from Siem Reap to Battambang, continue through the Cardamom Mountains and Tatai River, and finish in Kampot with onward connections to Vietnam.",
+        "gallery": [
+          {
+            "src": "/assets/cc9ad.webp",
+            "alt": "Cambodia trip photo 1"
+          },
+          {
+            "src": "/assets/25a6c.webp",
+            "alt": "Cambodia trip photo 2"
+          },
+          {
+            "src": "/assets/a40d9.webp",
+            "alt": "Cambodia trip photo 3"
+          },
+          {
+            "src": "/assets/7563c.webp",
+            "alt": "Cambodia trip photo 4"
+          },
+          {
+            "src": "/assets/83bf1.webp",
+            "alt": "Cambodia trip photo 5"
+          }
+        ],
+        "included": [
+          "Free Guide Tours",
+          "Transportations",
+          "Food & Drinks",
+          "9 nights’ accommodation"
+        ],
+        "notIncluded": [
+          "International flights",
+          "Visa fees",
+          "Travel insurance",
+          "Tips & personal expenses"
+        ],
+        "stays": [
+          {
+            "img": "/assets/trip/stay-siem-reap.webp",
+            "name": "Boutique hotel",
+            "place": "Siem Reap",
+            "nights": "Nights 1–2",
+            "note": "A calm base near the old market, with a pool for after the temples.",
+            "details": "A calm boutique hotel a short walk from the old market and Pub Street. Rooms open onto a leafy courtyard and saltwater pool, a welcome place to cool off after early starts at Angkor. Breakfast is included each morning."
+          },
+          {
+            "img": "/assets/trip/day4-colonial.webp",
+            "name": "Colonial guesthouse",
+            "place": "Battambang",
+            "nights": "Nights 3–4",
+            "note": "Restored French-era rooms a short walk from the river.",
+            "details": "A restored French-era house near the Sangkae River, with high ceilings, tiled floors and shuttered windows. It is an easy base for the countryside bike ride and the evening trip to the Phnom Sampov bat cave."
+          },
+          {
+            "img": "/assets/trip/stay-tatai.webp",
+            "name": "Canvas & Orchids Retreat",
+            "place": "Tatai River",
+            "nights": "Nights 5–6",
+            "note": "Riverside tents deep in the Cardamom rainforest.",
+            "details": "Spacious safari tents on stilts above the Tatai River, reached only by boat. Wake to birdsong in the Cardamom rainforest, kayak from your deck and spend evenings by the water. Meals are served at the riverside lodge."
+          },
+          {
+            "img": "/assets/trip/stay-phum-teuk-sre.webp",
+            "name": "Rural bungalow",
+            "place": "Phum Teuk Sre",
+            "nights": "Night 7",
+            "note": "A quiet garden bungalow in the Sre Ambel countryside.",
+            "details": "A simple, comfortable wooden bungalow in a quiet garden in the Sre Ambel countryside. A slow evening of village life and golden-hour views before the early ride up Cloud River Mountain."
+          },
+          {
+            "img": "/assets/trip/stay-kampot.webp",
+            "name": "Riverside hotel",
+            "place": "Kampot",
+            "nights": "Nights 8–9",
+            "note": "Easy strolls to the old town, cafés and the river.",
+            "details": "A relaxed hotel on the Kampot River, a short stroll from the French-colonial old town, cafés and the night market. Watch the sunset over Bokor Mountain from the terrace after a day among the pepper farms."
+          }
+        ],
+        "goodToKnow": [
+          {
+            "title": "Group size",
+            "text": "Small groups of 8 to 22 travellers, led by a local guide.",
+            "iconKey": "group"
+          },
+          {
+            "title": "Activity level",
+            "text": "Moderate. Easy bike rides, kayaking, swimming and short walks, as active or restful as you like.",
+            "iconKey": "activity"
+          },
+          {
+            "title": "Best time to go",
+            "text": "November to March is dry and warm, around 25–32°C, with short rainforest showers.",
+            "iconKey": "weather"
+          },
+          {
+            "title": "What to bring",
+            "text": "Light layers, rain jacket, swimwear, sturdy sandals, insect repellent and motion-sickness tablets.",
+            "iconKey": "packing"
+          },
+          {
+            "title": "Accessibility",
+            "text": "Some days include boats and uneven trails. Message us for details.",
+            "iconKey": "accessibility"
+          }
+        ],
+        "guide": {
+          "name": "Taimi",
+          "role": "Expert",
+          "bio": "Hi! My name is Taimi and I love all things travel. I have hosted many group trips over the years and am most known for my masterfully curated journeys through the temples of Angkor. Join me on my next adventure!",
+          "img": "/assets/59c1e.webp"
+        },
+        "routeTitle": "Six stops,\none journey",
+        "routeStops": [
+          {
+            "name": "Siem Reap",
+            "days": "Day 01–02",
+            "lon": 103.86,
+            "lat": 13.362,
+            "label": "r",
+            "img": "/assets/83bf1.webp"
+          },
+          {
+            "name": "Battambang",
+            "days": "Day 03–04",
+            "lon": 103.198,
+            "lat": 13.095,
+            "label": "l",
+            "img": "/assets/trip/day4-battambang.webp"
+          },
+          {
+            "name": "Tatai River",
+            "days": "Day 05–06",
+            "lon": 103.12,
+            "lat": 11.58,
+            "label": "l",
+            "img": "/assets/trip/hl-waterfall.webp"
+          },
+          {
+            "name": "Phum Teuk Sre",
+            "days": "Day 07",
+            "lon": 103.77,
+            "lat": 11.12,
+            "label": "r",
+            "img": "/assets/trip/day7-bungalow.webp"
+          },
+          {
+            "name": "Kampot",
+            "days": "Day 08–09",
+            "lon": 104.18,
+            "lat": 10.61,
+            "label": "l",
+            "img": "/assets/trip/day9-kampot.webp"
+          },
+          {
+            "name": "Ha Tien, Vietnam",
+            "days": "Day 10",
+            "lon": 104.48,
+            "lat": 10.38,
+            "label": "r",
+            "img": "/assets/trip/day10-road.webp"
+          }
+        ],
+        "highlights": [
+          {
+            "img": "/assets/trip/hl-bats.webp",
+            "eyebrow": "Trip highlight",
+            "alt": "Bats flying across the evening sky",
+            "title": "Bats of Phnom Sampov",
+            "text": "At dusk near Battambang, hundreds of thousands of bats pour from a limestone cave in one long ribbon across the sky"
+          },
+          {
+            "img": "/assets/trip/hl-waterfall.webp",
+            "eyebrow": "Trip highlight",
+            "alt": "Waterfall in the rainforest",
+            "title": "Tatai River",
+            "text": "Kayak mangrove channels, swim beneath Tatai Waterfall and fall asleep to the sounds of the Cardamom rainforest"
+          },
+          {
+            "img": "/assets/trip/hl-cloud-sunrise.webp",
+            "eyebrow": "Trip highlight",
+            "alt": "Misty mountain peak at sunrise",
+            "title": "Cloud River sunrise",
+            "text": "A pre-dawn ride to Cloud River Mountain for sunrise and breakfast above a sea of mist"
+          }
+        ],
+        "itineraryIntroImg": "/assets/cc9ad.webp",
+        "itineraryDays": [
+          {
+            "layout": "h",
+            "img": "/assets/25a6c.webp",
+            "place": "Arrival in Siem Reap",
+            "text": "Arrive at Siem Reap-Angkor airport, transfer to your hotel and rest after the journey.",
+            "details": "You’re met at Siem Reap-Angkor International Airport and taken to your hotel. The rest of the day is free to settle in and recover from your flight."
+          },
+          {
+            "layout": "v",
+            "img": "/assets/83bf1.webp",
+            "img2": "/assets/a40d9.webp",
+            "place": "Angkor Wat and quiet temples",
+            "text": "Angkor Wat and quieter temples, ideally by bike through the forest.",
+            "details": "Explore world-famous Angkor Wat and quieter temples away from the busiest routes. We suggest cycling forest trails between the sites, far from the crowds."
+          },
+          {
+            "layout": "w",
+            "img": "/assets/trip/day3-boat.webp",
+            "place": "Boat to Battambang",
+            "text": "Cruise Tonle Sap Lake and the Sangkae River past floating villages.",
+            "details": "A 6–7 hour boat journey across Tonle Sap Lake and up the Sangkae River, past floating villages, wetlands and river life. Check in and rest for the evening."
+          },
+          {
+            "layout": "v",
+            "img": "/assets/trip/day4-battambang.webp",
+            "img2": "/assets/trip/day4-colonial.webp",
+            "place": "Battambang and the bat cave",
+            "text": "Countryside by bike, then a river of bats from Phnom Sampov at dusk.",
+            "details": "A gentle bicycle ride through villages and rice fields around Battambang. Before sunset, watch hundreds of thousands of bats stream from the Phnom Sampov cave across the evening sky."
+          },
+          {
+            "layout": "h",
+            "img": "/assets/trip/day5-cardamoms.webp",
+            "place": "Into the Cardamoms",
+            "text": "Head south into the rainforest to a riverside retreat on the Tatai.",
+            "details": "Leave Battambang for the Cardamom Mountains, one of Southeast Asia’s last great rainforests. Arrive at the Canvas & Orchids Retreat on the Tatai River for a quiet jungle evening."
+          },
+          {
+            "layout": "w",
+            "img": "/assets/trip/day6-kayak.webp",
+            "place": "Tatai River and rainforest",
+            "text": "Kayak mangroves, swim at Tatai Waterfall or take a guided wildlife walk.",
+            "details": "Spend the day your way: kayak mangrove channels to Koh Andet Island, take a boat to Tatai Waterfall and swim in forest pools, or join a guided wildlife walk."
+          },
+          {
+            "layout": "v",
+            "img": "/assets/trip/day7-bungalow.webp",
+            "img2": "/assets/trip/day7-cabin.webp",
+            "place": "Tatai River to Phum Teuk Sre",
+            "text": "A slow afternoon in a rural bungalow with golden-hour countryside views.",
+            "details": "After breakfast, head to Phum Teuk Sre in Sre Ambel and check into your rural bungalow. Spend a slow afternoon soaking up the countryside and golden-hour views."
+          },
+          {
+            "layout": "h",
+            "img": "/assets/trip/day8-cloud-river.webp",
+            "place": "Cloud River Mountain to Kampot",
+            "text": "Sunrise above the clouds, a reservoir cruise, then riverside Kampot.",
+            "details": "Rise early for a motorbike ride up Cloud River Mountain to catch sunrise and breakfast above the misty canopy. After a reservoir cruise, continue south to Kampot for a relaxed evening."
+          },
+          {
+            "layout": "w",
+            "img": "/assets/trip/day9-kampot.webp",
+            "place": "Kampot at leisure",
+            "text": "Wander French-colonial streets or taste Kampot pepper at the source.",
+            "details": "A free day to explore Kampot’s French-colonial streets, café-hop along the river or relax at your hotel. Or join a plantation tour to taste the famous Kampot pepper at the source."
+          },
+          {
+            "layout": "h",
+            "img": "/assets/trip/day10-road.webp",
+            "place": "Onward to Vietnam or Phnom Penh",
+            "text": "Cross overland to Ha Tien in Vietnam, or travel on via Phnom Penh.",
+            "details": "Option 1: transfer to the Prek Chak border and cross into Vietnam at Ha Tien. Option 2: travel by road to Phnom Penh, then on to Ho Chi Minh City by flight or bus, depending on your plans and visa."
+          }
+        ],
+        "bookingDepartures": [
+          "29 Nov – 8 Dec 2026 (group departure)",
+          "Other dates in 2026–27",
+          "A private trip on my own dates"
+        ],
+        "bookingRooms": [
+          "Twin or double share",
+          "Single room (supplement applies)",
+          "Not sure yet"
+        ]
+      }
+    },
+    {
+      "type": "tours",
+      "slug": "photography",
+      "sort": 1,
+      "data": {
+        "slug": "photography",
+        "image": "/assets/7563c.webp",
+        "type": "Photography",
+        "title": "Siem Reap – Photography\n& Cultural Tour",
+        "price": "$980",
+        "dates": "Apr 18–24, 2027",
+        "days": 7,
+        "style": "group",
+        "featured": true
+      }
+    },
+    {
+      "type": "tours",
+      "slug": "secret-siem-reap",
+      "sort": 2,
+      "data": {
+        "slug": "secret-siem-reap",
+        "image": "/assets/b351f.webp",
+        "type": "Active",
+        "title": "Secret Siem Reap: 3-Day Hidden\nTrails & Remote Ruins",
+        "price": "$620",
+        "dates": "Jun 6–8, 2027",
+        "days": 3,
+        "style": "group",
+        "featured": true
+      }
+    },
+    {
+      "type": "tours",
+      "slug": "tonle-sap",
+      "sort": 3,
+      "data": {
+        "slug": "tonle-sap",
+        "image": "/assets/cam-stilt-village.webp",
+        "type": "Community",
+        "title": "Tonlé Sap: Floating\nVillages & Homestays",
+        "price": "$540",
+        "dates": "Jul 11–13, 2027",
+        "days": 3,
+        "style": "group",
+        "featured": true
+      }
+    },
+    {
+      "type": "tours",
+      "slug": "phnom-penh",
+      "sort": 4,
+      "data": {
+        "slug": "phnom-penh",
+        "image": "/assets/cam-phnom-penh.webp",
+        "type": "City & Culture",
+        "title": "Phnom Penh & the\nMekong Riverside",
+        "price": "$760",
+        "dates": "Aug 22–26, 2027",
+        "days": 5,
+        "style": "group",
+        "featured": true
+      }
+    },
+    {
+      "type": "tours",
+      "slug": "cardamom",
+      "sort": 5,
+      "data": {
+        "slug": "cardamom",
+        "image": "/assets/cam-cardamom.webp",
+        "type": "Trekking",
+        "title": "Cardamom Mountains:\nRainforest Trek",
+        "price": "$1,120",
+        "dates": "Oct 3–9, 2027",
+        "days": 7,
+        "style": "group",
+        "featured": true
+      }
+    },
+    {
+      "type": "tours",
+      "slug": "northern-trails",
+      "sort": 6,
+      "data": {
+        "slug": "northern-trails",
+        "image": "/assets/cam-rice-field.webp",
+        "type": "Dirt Bike",
+        "title": "Northern Trails:\nDirt Bike Adventure",
+        "price": "$890",
+        "dates": "Jan 10–14, 2027",
+        "days": 5,
+        "style": "dirt-bike",
+        "featured": false
+      }
+    },
+    {
+      "type": "tours",
+      "slug": "cardamom-enduro",
+      "sort": 7,
+      "data": {
+        "slug": "cardamom-enduro",
+        "image": "/assets/cam-river-homes.webp",
+        "type": "Dirt Bike",
+        "title": "Cardamom Enduro:\nJungle Dirt Bike Tour",
+        "price": "$760",
+        "dates": "Feb 14–17, 2027",
+        "days": 4,
+        "style": "dirt-bike",
+        "featured": false
+      }
+    },
+    {
+      "type": "tours",
+      "slug": "angkor-sunrise",
+      "sort": 8,
+      "data": {
+        "slug": "angkor-sunrise",
+        "image": "/assets/a40d9.webp",
+        "type": "Day Tour",
+        "title": "Angkor Sunrise &\nTemple Day Tour",
+        "price": "$95",
+        "dates": "Daily departures",
+        "days": 1,
+        "style": "day",
+        "featured": false
+      }
+    },
+    {
+      "type": "tours",
+      "slug": "banteay-srei",
+      "sort": 9,
+      "data": {
+        "slug": "banteay-srei",
+        "image": "/assets/cam-banteay-srei.webp",
+        "type": "Day Tour",
+        "title": "Banteay Srei &\nCountryside Day Tour",
+        "price": "$75",
+        "dates": "Daily departures",
+        "days": 1,
+        "style": "day",
+        "featured": false
+      }
+    },
+    {
+      "type": "regions",
+      "slug": "culture-history",
+      "sort": 0,
+      "data": {
+        "slug": "culture-history",
+        "name": "Culture & History",
+        "hero": "/assets/a40d9.webp",
+        "heroAlt": "Angkor Wat temple towers at sunrise",
+        "lines": [
+          "Culture &",
+          "History"
+        ],
+        "intro": "Siem Reap, the temples of Angkor and the floating villages of the Tonlé Sap: the heart of the Khmer story.",
+        "statement": "Begin where time stands still: among ancient stones, flooded forests and floating villages, where every carving tells a living story.",
+        "paragraphs": [
+          "For six centuries Angkor was the capital of a Khmer empire that stretched across Southeast Asia. Today its temples rise from the forest just outside Siem Reap, and our guides know the quiet hours and hidden paths that keep the crowds behind you.",
+          "Beyond the stones, life carries on as it has for generations. Stilt villages rise and fall with the Tonlé Sap, monks walk the morning alms round, and family workshops still carve, weave and cook the way their grandparents did."
+        ],
+        "facts": [
+          {
+            "label": "Base",
+            "value": "Siem Reap"
+          },
+          {
+            "label": "Best time",
+            "value": "November to March"
+          },
+          {
+            "label": "Ideal stay",
+            "value": "3 to 5 days"
+          }
+        ],
+        "highlights": [
+          {
+            "img": "/assets/blog-guide-angkor-wat.webp",
+            "alt": "Angkor Wat reflected in its moat",
+            "eyebrow": "Region highlights",
+            "title": "Angkor Wat at dawn.",
+            "text": "Watch the five towers appear out of the dark from a quiet corner of the moat, then explore the galleries before the day-trippers arrive."
+          },
+          {
+            "img": "/assets/blog-guide-ta-prohm.webp",
+            "alt": "Tree roots growing over Ta Prohm",
+            "eyebrow": "Region highlights",
+            "title": "Ta Prohm & Bayon.",
+            "text": "Giant fig roots pour over Ta Prohm’s walls, and the 216 smiling faces of the Bayon watch over the old royal city of Angkor Thom."
+          },
+          {
+            "img": "/assets/cam-stilt-village.webp",
+            "alt": "Painted stilt houses in a Tonlé Sap village",
+            "eyebrow": "Region highlights",
+            "title": "Tonlé Sap villages.",
+            "text": "Glide past stilt houses and flooded forest by boat, and share lunch with a fishing family on Southeast Asia’s largest lake."
+          }
+        ],
+        "tours": [
+          "discovery",
+          "photography",
+          "secret-siem-reap",
+          "tonle-sap",
+          "angkor-sunrise",
+          "banteay-srei"
+        ],
+        "card": "Temples of Angkor, Siem Reap and the floating villages of the Tonlé Sap."
+      }
+    },
+    {
+      "type": "regions",
+      "slug": "eco-east",
+      "sort": 1,
+      "data": {
+        "slug": "eco-east",
+        "name": "Eco-East",
+        "hero": "/assets/7563c.webp",
+        "heroAlt": "Morning on a quiet Cambodian lake",
+        "lines": [
+          "The wild",
+          "Eco-East"
+        ],
+        "intro": "The Mekong, Kratie’s river dolphins and the highland forests of Mondulkiri, protected by the communities who live there.",
+        "statement": "The Mekong greets you with endless life: fishermen at dawn, bird-filled trails, and forests cared for by the people who call them home.",
+        "paragraphs": [
+          "North of Phnom Penh the Mekong slows into a maze of islands and sandbars. In Kratie, rare Irrawaddy dolphins surface beside the boats, and village homestays welcome you with river fish and stories on the porch.",
+          "Further east the land climbs into the rolling hills of Mondulkiri. Here, Bunong communities protect their forests and the elephants that live in them, and every visit helps keep that conservation work going."
+        ],
+        "facts": [
+          {
+            "label": "Base",
+            "value": "Kratie & Mondulkiri"
+          },
+          {
+            "label": "Best time",
+            "value": "November to April"
+          },
+          {
+            "label": "Ideal stay",
+            "value": "4 to 6 days"
+          }
+        ],
+        "highlights": [
+          {
+            "img": "/assets/cam-phnom-penh.webp",
+            "alt": "Riverside promenade in Phnom Penh",
+            "eyebrow": "Region highlights",
+            "title": "The Mekong riverside.",
+            "text": "Start in Phnom Penh, then follow the river north by road and boat to sleepy Kratie and its sandbar islands."
+          },
+          {
+            "img": "/assets/cam-river-homes.webp",
+            "alt": "Stilt homes and boats along the river",
+            "eyebrow": "Region highlights",
+            "title": "River dolphins & homestays.",
+            "text": "Look out for Irrawaddy dolphins at sunset and spend a night with a family on Koh Trong island, cycling between their orchards."
+          },
+          {
+            "img": "/assets/cam-cardamom.webp",
+            "alt": "Forested hills in eastern Cambodia",
+            "eyebrow": "Region highlights",
+            "title": "Mondulkiri forests.",
+            "text": "Walk with Bunong guides through highland forest and waterfalls, and visit a community-run sanctuary for retired elephants."
+          }
+        ],
+        "tours": [
+          "phnom-penh",
+          "northern-trails"
+        ],
+        "card": "The Mekong, Kratie’s river dolphins and the highland forests of Mondulkiri."
+      }
+    },
+    {
+      "type": "regions",
+      "slug": "southern-coast",
+      "sort": 2,
+      "data": {
+        "slug": "southern-coast",
+        "name": "Southern Coast & Mountains",
+        "hero": "/assets/cc9ad.webp",
+        "heroAlt": "Lanterns along the riverside at dusk",
+        "lines": [
+          "Southern Coast",
+          "& Mountains"
+        ],
+        "intro": "Kampot’s riverside, Kep’s crab market and the rainforest ridges of the Cardamom Mountains.",
+        "statement": "Where emerald peaks meet the sea: sleepy riverside towns, fragrant pepper farms, and secluded jungle waterways deep in the Cardamoms.",
+        "paragraphs": [
+          "Kampot sits on a slow green river below Bokor Mountain, with old shophouses, sunset boat rides and the pepper farms that made its name. Down the road, Kep serves fresh crab straight from the market baskets to your table.",
+          "Inland, the Cardamom Mountains hold one of Southeast Asia’s largest rainforests. Trek between ranger stations, kayak the Tatai River at dawn and sleep in eco-lodges run with the communities who protect the forest."
+        ],
+        "facts": [
+          {
+            "label": "Base",
+            "value": "Kampot & Koh Kong"
+          },
+          {
+            "label": "Best time",
+            "value": "December to April"
+          },
+          {
+            "label": "Ideal stay",
+            "value": "4 to 7 days"
+          }
+        ],
+        "highlights": [
+          {
+            "img": "/assets/cam-cardamom.webp",
+            "alt": "Rainforest hills of the Cardamom Mountains",
+            "eyebrow": "Region highlights",
+            "title": "The Cardamom Mountains.",
+            "text": "Trek through ancient rainforest with local rangers, then kayak the Tatai River to waterfalls you can swim beneath."
+          },
+          {
+            "img": "/assets/cam-rice-field.webp",
+            "alt": "Green fields and sugar palms near Kampot",
+            "eyebrow": "Region highlights",
+            "title": "Kampot pepper farms.",
+            "text": "Walk the vines with the farmers who grow the world-famous pepper, and taste it fresh, green, red and black."
+          },
+          {
+            "img": "/assets/cc9ad.webp",
+            "alt": "Riverside at dusk in southern Cambodia",
+            "eyebrow": "Region highlights",
+            "title": "Kep & the coast.",
+            "text": "Pick your crab at Kep’s market, watch it cooked in Kampot pepper, and end the day with sunset over the Gulf of Thailand."
+          }
+        ],
+        "tours": [
+          "cardamom",
+          "cardamom-enduro",
+          "discovery"
+        ],
+        "card": "Kampot’s riverside, Kep’s crab market and the Cardamom rainforest."
+      }
+    },
+    {
+      "type": "stories",
+      "slug": "cambodia-travel-guide",
+      "sort": 0,
+      "data": {
+        "slug": "cambodia-travel-guide",
+        "img": "/assets/blog-guide-hero.webp",
+        "tag": "Travel Guide",
+        "title": "Cambodia Travel Guide: The 4 Iconic Destinations Ranked Among Asia’s Best",
+        "excerpt": "Angkor Wat, Bayon, Ta Prohm and the Tuol Sleng Genocide Museum have been named among Asia’s Top 25 attractions in Tripadvisor’s 2026 Travelers’ Choice Awards. Here is why each one matters.",
+        "date": "2025-09-06",
+        "read": 7,
+        "author": {
+          "name": "Laoda"
+        },
+        "sections": [
+          {
+            "heading": "A proud moment for Cambodia",
+            "paragraphs": [
+              "Cambodia is home to countless places that tell our story, from the grand capitals of the Khmer Empire to sacred sites preserving the most poignant chapters of our modern history. This year, four Cambodian landmarks have been recognized among the Top 25 Attractions in Asia in Tripadvisor’s 2026 Travelers’ Choice Awards:",
+              {
+                "ranking": [
+                  {
+                    "name": "Angkor Wat",
+                    "rank": "#2"
+                  },
+                  {
+                    "name": "Bayon Temple",
+                    "rank": "#13"
+                  },
+                  {
+                    "name": "Tuol Sleng Genocide Museum (S-21)",
+                    "rank": "#20"
+                  },
+                  {
+                    "name": "Ta Prohm Temple",
+                    "rank": "#23"
+                  }
+                ]
+              },
+              "For a country of our size, having four places represented in Asia’s Top 25 is something worth celebrating. What I particularly like about this list is that these four places do not tell the same story. Three take us back to the height of the Khmer Empire, while one asks us to remember a much more recent and painful period of Cambodian history."
+            ]
+          },
+          {
+            "heading": "Angkor Archaeological Park: A Living Landscape",
+            "image": {
+              "src": "/assets/blog-guide-angkor-park.webp",
+              "caption": "Angkor Wat in the jungle"
+            },
+            "paragraphs": [
+              "Before exploring individual temples, it is essential to understand their setting: the Angkor Archaeological Park.",
+              "Angkor is not simply a collection of stone monuments. Spanning roughly 400 square kilometers, this UNESCO World Heritage Site preserves the remains of successive capitals of the Khmer Empire from the 9th to the 15th centuries. Across this terrain lies an advanced network of temples, hydraulic canals, reservoirs, roads, and cities that demonstrate just how sophisticated Khmer civilization was.",
+              "Angkor is also a living cultural landscape. Active farming villages, rice paddies, and local communities still call this area home today, maintaining a continuous human connection to the land that goes far beyond the stone ruins. Three of the four award-winning landmarks reside within this extraordinary park."
+            ]
+          },
+          {
+            "heading": "Angkor Wat, 2nd in Asia",
+            "image": {
+              "src": "/assets/blog-guide-angkor-wat.webp",
+              "caption": "Angkor Wat during sunset"
+            },
+            "paragraphs": [
+              "There are few places that represent Cambodia as powerfully as Angkor Wat.",
+              "Built in the early 12th century during the reign of King Suryavarman II, Angkor Wat was originally dedicated to the Hindu god Vishnu. Over time, it became an important Buddhist place of worship, a role that continues today.",
+              "Its five famous towers have become one of the most recognisable symbols of Cambodia and appear at the centre of our national flag. But Angkor Wat is much more interesting when you get closer.",
+              "Walk through its galleries and you begin to see the incredible detail of the monument. Its long bas-reliefs depict Hindu mythology, historical processions, battles and scenes connected to ideas of heaven and the underworld. The architecture itself was designed with enormous symbolic meaning.",
+              "This is why I always encourage people not to visit Angkor Wat only for the sunrise. Watching the temple slowly appear as the morning light changes is beautiful, but stay afterwards. Walk through the galleries. Look closely at the carvings. Understand why it was built and what it represented.",
+              "Being ranked 2nd among Asia’s top attractions is an incredible recognition for a monument that has represented Cambodia for more than 900 years."
+            ]
+          },
+          {
+            "heading": "Bayon Temple, 13th in Asia",
+            "image": {
+              "src": "/assets/blog-guide-bayon.webp",
+              "caption": "Bayon Temple"
+            },
+            "paragraphs": [
+              "At the centre of the ancient walled city of Angkor Thom stands one of the most fascinating temples in Cambodia, Bayon.",
+              "Bayon was constructed around the late 12th and early 13th centuries during the reign of King Jayavarman VII, one of the most important rulers of the Khmer Empire.",
+              "It feels completely different from Angkor Wat. Bayon is best known for its monumental stone faces looking out from its towers. Depending on where you stand, one face disappears behind another while a new one appears between the stones.",
+              "The identity and meaning of these faces continue to be discussed by scholars, but they have become one of the defining images of Angkor.",
+              "There is another part of Bayon that I think deserves just as much attention, its bas-reliefs. They show battles and royal processions, but they also contain wonderful scenes of ordinary life during the Angkorian period. Markets, cooking, fishing and other daily activities appear in stone. These details give us glimpses into the lives of people who lived here centuries ago.",
+              "Its position at 13th in Asia gives another reason for travellers to look beyond Angkor Wat and spend time understanding Angkor Thom and the wider archaeological landscape."
+            ]
+          },
+          {
+            "heading": "Ta Prohm Temple, 23rd in Asia",
+            "image": {
+              "src": "/assets/blog-guide-ta-prohm.webp",
+              "caption": "Ta Prohm Temple"
+            },
+            "paragraphs": [
+              "Ta Prohm offers another completely different experience. Built during the reign of Jayavarman VII from the late 12th century, the temple was originally associated with a Buddhist monastery and was dedicated in honour of the king’s mother.",
+              "Today, it is famous around the world for something that happened many centuries after its construction. Nature became part of the architecture. Huge tree roots stretch across walls, wrap around doorways and grow over collapsed galleries. Stone and forest have become so closely connected that separating the two visually is almost impossible.",
+              "That atmosphere is what makes Ta Prohm so memorable. Its international fame increased significantly after appearing in the Tomb Raider film, but there is much more here than its connection to cinema.",
+              "Ta Prohm helps visitors imagine what parts of Angkor may have looked like when European explorers and researchers began documenting the monuments more extensively. Its partially ruined appearance also gives us an opportunity to think about conservation itself, including the difficult decisions involved in preserving ancient monuments surrounded by a living forest.",
+              "It now stands 23rd among Tripadvisor’s Top 25 Attractions in Asia."
+            ]
+          },
+          {
+            "heading": "Tuol Sleng Genocide Museum (S-21), Phnom Penh, 20th in Asia",
+            "image": {
+              "src": "/assets/blog-guide-tuol-sleng.webp",
+              "caption": "Tuol Sleng Genocide Museum, Phnom Penh"
+            },
+            "paragraphs": [
+              "The fourth Cambodian place on the list tells a very different story. Tuol Sleng Genocide Museum in Phnom Penh is not somewhere we visit because it is beautiful. We visit because remembering this history matters.",
+              "The site was originally a school. During the Democratic Kampuchea period, the Khmer Rouge converted the compound into Security Prison 21, better known as S-21. Between 1975 and 1979, it became a secret detention, interrogation and torture centre. Thousands of people were imprisoned there during this period. The classrooms were transformed into cells and interrogation rooms. Prisoners arriving at S-21 were photographed and documented, leaving behind an extraordinary archive that today helps preserve the identities and stories of its victims.",
+              "After the fall of the Khmer Rouge regime in 1979, the site became a museum and memorial. Today, visitors can still walk through the former classrooms and cells. Photographs, documents, shackles, personal belongings and paintings by S-21 survivor Vann Nath help explain what happened within these buildings.",
+              "It can be a difficult place to visit, and it should be. For Cambodians, Tuol Sleng is part of our recent history. For international visitors, it provides important context for understanding what Cambodia experienced only a few decades ago.",
+              "Its recognition as the 20th attraction in Asia is therefore very different from the recognition received by our ancient temples. It demonstrates that travellers are also taking time to understand Cambodia beyond Angkor."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "stories",
+      "slug": "pagodas-of-siem-reap",
+      "sort": 1,
+      "data": {
+        "slug": "pagodas-of-siem-reap",
+        "img": "/assets/cam-pagoda.webp",
+        "tag": "Culture",
+        "title": "Inside the Pagodas: Daily Life With the Monks of Siem Reap",
+        "excerpt": "Alms rounds, chanting and saffron robes drying in the sun: a morning spent alongside the novice monks of Siem Reap.",
+        "date": "2026-02-26",
+        "read": 5,
+        "author": {
+          "name": "Dara Kim",
+          "role": "Culture specialist"
+        },
+        "intro": "Long before the tuk-tuks start their engines, a line of saffron robes moves quietly through the streets of Siem Reap. Pagodas are the heart of every Cambodian neighbourhood, and spending a morning inside one reveals a side of the country most visitors never see.",
+        "sections": [
+          {
+            "heading": "The morning alms round",
+            "paragraphs": [
+              "At first light, novice monks walk barefoot from house to house carrying their bowls. Families wait outside with rice, fruit and small parcels of food, offering them in silence and receiving a blessing in return.",
+              "It is a deeply personal moment, not a performance. We watch from a respectful distance and only join in when a local family invites us, which happens more often than you might think."
+            ]
+          },
+          {
+            "heading": "Life inside the pagoda walls",
+            "paragraphs": [
+              "Many young monks come from rural villages, and the pagoda is where they receive an education they might not otherwise have. Between prayers they study Pali, English and mathematics, sweep the courtyards and tend the gardens.",
+              "Afternoons are often the best time to talk. Several of the monks we know love to practise their English and are full of questions about where you come from."
+            ]
+          },
+          {
+            "heading": "Chanting at dusk",
+            "paragraphs": [
+              "As the light fades, the monks gather in the main hall for evening chanting. The sound fills the room, steady and hypnotic, while incense drifts past murals of the life of the Buddha.",
+              "Sit at the back, feet tucked away from the altar, and simply listen. It is one of the calmest half hours you will spend in Cambodia."
+            ]
+          }
+        ],
+        "quote": {
+          "text": "The pagoda is our school, our community hall and our place of peace. Visitors are always welcome if they come with an open heart.",
+          "by": "A senior monk at Wat Bo"
+        },
+        "tips": [
+          "Remove shoes and hats before entering any temple building.",
+          "Women should not touch monks or hand items to them directly; place offerings on a cloth or tray instead.",
+          "Never point your feet towards a Buddha image or a monk when sitting."
+        ]
+      }
+    },
+    {
+      "type": "stories",
+      "slug": "phnom-penh-48-hours",
+      "sort": 2,
+      "data": {
+        "slug": "phnom-penh-48-hours",
+        "img": "/assets/cam-phnom-penh.webp",
+        "tag": "City Guides",
+        "title": "48 Hours in Phnom Penh, From the Royal Palace to the Riverside",
+        "excerpt": "Palaces, markets and riverside sunsets: how to spend two unhurried days in Cambodia’s capital.",
+        "date": "2026-02-09",
+        "read": 8,
+        "author": {
+          "name": "Vanna Sok",
+          "role": "Phnom Penh trip specialist"
+        },
+        "intro": "Phnom Penh is loud, warm, chaotic and utterly charming. Cambodia’s capital rewards those who slow down, and two unhurried days are enough to see its golden palaces, bustling markets and riverside sunsets, and to begin to understand its history.",
+        "sections": [
+          {
+            "heading": "Day one: palaces and the riverside",
+            "paragraphs": [
+              "Start early at the Royal Palace and the Silver Pagoda, whose floor is laid with thousands of silver tiles. The gardens are at their best before the midday heat.",
+              "Next door, the National Museum’s terracotta courtyard holds one of the world’s finest collections of Khmer sculpture. As the sun drops, walk Sisowath Quay along the riverfront, where families gather to exercise, picnic and watch the boats."
+            ]
+          },
+          {
+            "heading": "Remembering the past",
+            "paragraphs": [
+              "No visit to Phnom Penh is complete without learning about the Khmer Rouge years. The Tuol Sleng Genocide Museum and the Choeung Ek memorial are difficult places to visit, but they are essential to understanding modern Cambodia.",
+              "We always visit with a local guide who can share the context with care, and we leave space in the day afterwards for quiet reflection."
+            ]
+          },
+          {
+            "heading": "Day two: markets, food and the Mekong",
+            "paragraphs": [
+              "Spend the morning at the Art Deco Central Market or the maze-like Russian Market, where you can find silk, silverware and excellent iced coffee.",
+              "In the evening, take a sunset cruise where the Tonlé Sap meets the mighty Mekong, then finish with a table of Khmer dishes, including fish amok, beef lok lak and fresh spring rolls, in one of the city’s family-run restaurants."
+            ]
+          }
+        ],
+        "quote": {
+          "text": "To know Phnom Penh, you have to see both its sorrow and its joy. The city has every reason to be sad, and yet it smiles.",
+          "by": "Vanna Sok"
+        },
+        "tips": [
+          "Dress modestly for the Royal Palace: shoulders and knees must be covered.",
+          "Use a ride-hailing app for fair, fixed tuk-tuk prices around the city.",
+          "The palace closes for lunch, so plan your visit for the morning or mid-afternoon."
+        ]
+      }
+    },
+    {
+      "type": "stories",
+      "slug": "remote-ruins",
+      "sort": 3,
+      "data": {
+        "slug": "remote-ruins",
+        "img": "/assets/cc9ad.webp",
+        "tag": "Hidden Temples",
+        "title": "Where the Jungle Won: Exploring Remote Ruins Beyond the Crowds",
+        "excerpt": "Beyond the crowds of Angkor, forest-swallowed ruins reward travellers who are willing to venture a little further.",
+        "date": "2026-01-21",
+        "read": 7,
+        "author": {
+          "name": "Rithy Prak",
+          "role": "Adventure guide"
+        },
+        "intro": "Angkor Wat may be the star, but the Khmer Empire built hundreds of temples across Cambodia. Many are still half-hidden in the forest, wrapped in roots and moss, and visited by only a handful of travellers a day.",
+        "sections": [
+          {
+            "heading": "Beng Mealea: the jungle temple",
+            "paragraphs": [
+              "An hour and a half east of Siem Reap, Beng Mealea is a vast sandstone complex that has been left largely unrestored. Wooden walkways lead you over collapsed galleries, through doorways framed by giant strangler figs.",
+              "Arrive early or late in the day and you might hear nothing but birds and the creak of the trees."
+            ]
+          },
+          {
+            "heading": "Koh Ker: a forgotten capital",
+            "paragraphs": [
+              "For a brief period in the 10th century, Koh Ker was the capital of the Khmer Empire. Today its seven-tiered pyramid, Prasat Thom, rises out of the forest like something from another world.",
+              "The site is spread out, so we explore by bicycle or tuk-tuk, stopping at small shrines where locals still leave offerings."
+            ]
+          },
+          {
+            "heading": "Travelling safely and respectfully",
+            "paragraphs": [
+              "Remote temples are fragile. Many stones are loose, and some areas are still being surveyed. Stick to the paths and walkways, and resist the urge to climb.",
+              "Travelling with a local guide also means your entrance fees and lunches support the villages that look after these sites."
+            ]
+          }
+        ],
+        "quote": {
+          "text": "Out here you see what the explorers saw: temples and forest fighting a slow, beautiful battle.",
+          "by": "Rithy Prak"
+        },
+        "tips": [
+          "Wear sturdy shoes with good grip; walkways can be slippery after rain.",
+          "Koh Ker and Beng Mealea need separate tickets from the Angkor Pass.",
+          "In remote areas, always stay on marked paths and follow your guide."
+        ]
+      }
+    },
+    {
+      "type": "stories",
+      "slug": "tonle-sap-homestay",
+      "sort": 4,
+      "data": {
+        "slug": "tonle-sap-homestay",
+        "img": "/assets/cam-river-homes.webp",
+        "tag": "Community",
+        "title": "A Night on the Water: Homestays of the Tonlé Sap",
+        "excerpt": "Life on the Tonlé Sap rises and falls with the lake. We spent a night with a floating-village family to see it up close.",
+        "date": "2026-01-04",
+        "read": 6,
+        "author": {
+          "name": "Srey Mom",
+          "role": "Community partnerships"
+        },
+        "intro": "The Tonlé Sap is Southeast Asia’s largest freshwater lake, and in the rainy season it can grow to five times its dry-season size. The families who live on and around it have built a life that rises and falls with the water.",
+        "sections": [
+          {
+            "heading": "Arriving by boat",
+            "paragraphs": [
+              "We leave the paved road behind and continue by long-tail boat, passing stilt houses, floating gardens and children paddling to school in tin basins.",
+              "Our hosts, a fishing family who have lived on the lake for generations, greet us with iced tea and a tour of their home, which sits on bamboo pilings almost ten metres high."
+            ]
+          },
+          {
+            "heading": "A day on the lake",
+            "paragraphs": [
+              "In the afternoon we head out with our host to check the fishing nets, then paddle through the flooded forest, where trees stand waist-deep in water and kingfishers flash between the branches.",
+              "Back at the house, everyone helps prepare dinner: grilled fish, morning glory with garlic, and rice cooked over a wood fire."
+            ]
+          },
+          {
+            "heading": "Why homestays matter",
+            "paragraphs": [
+              "Overfishing and changing water levels have made life on the lake harder in recent years. Homestays give families a valuable second income while letting them stay in their community.",
+              "Every guest night we book goes directly to the family, and part of each trip supports the village school."
+            ]
+          }
+        ],
+        "quote": {
+          "text": "When guests stay with us, my children practise their English and my husband can fish less. It helps our family and our lake.",
+          "by": "Our homestay host in Kampong Phluk"
+        },
+        "tips": [
+          "Bring a head torch, insect repellent and a quick-dry towel.",
+          "Facilities are simple: a mattress, mosquito net and shared bathroom.",
+          "Water levels change through the year; November to January is the most beautiful time to visit."
+        ]
+      }
+    },
+    {
+      "type": "stories",
+      "slug": "replanting-the-cardamoms",
+      "sort": 5,
+      "data": {
+        "slug": "replanting-the-cardamoms",
+        "img": "/assets/cam-cardamom.webp",
+        "tag": "Conservation",
+        "title": "Replanting the Cardamoms, One Seedling at a Time",
+        "excerpt": "Meet the rangers and village volunteers restoring one of Southeast Asia’s last great rainforests.",
+        "date": "2025-12-15",
+        "read": 5,
+        "author": {
+          "name": "Bopha Lim",
+          "role": "Conservation lead"
+        },
+        "intro": "The Cardamom Mountains in south-west Cambodia are one of the last great rainforests in Southeast Asia, home to elephants, clouded leopards and hundreds of bird species. They are also under pressure, and a small army of rangers and villagers is working to protect them.",
+        "sections": [
+          {
+            "heading": "A forest under pressure",
+            "paragraphs": [
+              "Logging, land clearing and poaching have taken their toll on parts of the Cardamoms. Without protection, forest that took centuries to grow can disappear in a single season.",
+              "Over the past two decades, community rangers and conservation groups have helped turn the tide, with patrols, wildlife monitoring and replanting projects."
+            ]
+          },
+          {
+            "heading": "A morning in the nursery",
+            "paragraphs": [
+              "We join a group of village volunteers at a tree nursery near Chi Phat, where thousands of native seedlings are grown in recycled bags before being planted on cleared land.",
+              "Each traveller plants a seedling of their own, and the team records its location so you can follow its progress."
+            ]
+          },
+          {
+            "heading": "Tourism that protects",
+            "paragraphs": [
+              "Community ecotourism gives former hunters and loggers a better way to earn a living, as guides, cooks and homestay hosts.",
+              "When you trek with local guides, stay in village guesthouses and pay community fees, you are helping make the forest worth more standing than cut down."
+            ]
+          }
+        ],
+        "quote": {
+          "text": "I used to cut trees for a living. Now I show visitors the forest and help grow it back. My children will know these mountains.",
+          "by": "A community ranger in Chi Phat"
+        },
+        "tips": [
+          "Pack light, breathable layers, a rain jacket and leech socks during the wet season.",
+          "Treks range from easy half-days to multi-day hikes; we tailor them to your fitness.",
+          "Stay on trails at all times and never buy wildlife products."
+        ]
+      }
+    },
+    {
+      "type": "reviews",
+      "slug": "hannah",
+      "sort": 0,
+      "data": {
+        "slug": "hannah",
+        "name": "Hannah",
+        "from": "Melbourne, Australia",
+        "text": "Sunrise at Angkor Wat was everything we hoped for. Our guide Sokha timed every visit so we had the quieter temples almost to ourselves. We never felt rushed for a moment."
+      }
+    },
+    {
+      "type": "reviews",
+      "slug": "marcus",
+      "sort": 1,
+      "data": {
+        "slug": "marcus",
+        "name": "Marcus",
+        "from": "Hamburg, Germany",
+        "text": "Ten days that felt like a month in the best way. Kayaking the Tatai River at dawn is something I will never forget. Every transfer was on time and comfortable."
+      }
+    },
+    {
+      "type": "reviews",
+      "slug": "priya",
+      "sort": 2,
+      "data": {
+        "slug": "priya",
+        "name": "Priya",
+        "from": "London, UK",
+        "text": "I travelled solo and felt looked after from start to finish. The group was small, friendly and easy to be around. I would book with this team again without hesitation."
+      }
+    },
+    {
+      "type": "reviews",
+      "slug": "daniel",
+      "sort": 3,
+      "data": {
+        "slug": "daniel",
+        "name": "Daniel",
+        "from": "Toronto, Canada",
+        "text": "A beautifully planned route with excellent guides. Kampot and Kep were relaxed after the busy temple days. I only wish we had one more free afternoon in Siem Reap."
+      }
+    },
+    {
+      "type": "reviews",
+      "slug": "sofia",
+      "sort": 4,
+      "data": {
+        "slug": "sofia",
+        "name": "Sofia",
+        "from": "Lisbon, Portugal",
+        "text": "Our guide shared so much history at the Royal Palace and Tuol Sleng. The hotels were charming and central. Amok and Kampot crab are now firm favourites."
+      }
+    },
+    {
+      "type": "faq",
+      "slug": "how-fit-do-i-need-to-be",
+      "sort": 0,
+      "data": {
+        "slug": "how-fit-do-i-need-to-be",
+        "question": "How fit do I need to be?",
+        "answer": "The activity level is “Exploration”: mostly easy walking around temples and towns, with one more active day of jungle trails and kayaking in the Cardamom Mountains. If you can walk for two to three hours with breaks, you will be comfortable. Your guide always sets a pace that suits the group."
+      }
+    },
+    {
+      "type": "faq",
+      "slug": "can-i-join-on-my-own",
+      "sort": 1,
+      "data": {
+        "slug": "can-i-join-on-my-own",
+        "question": "Can I join on my own?",
+        "answer": "Absolutely. Many of our travellers join solo. You will be part of a small group of 8–22 people, and we can pair you with a same-gender roommate to avoid the single supplement, or you can book a private room."
+      }
+    },
+    {
+      "type": "faq",
+      "slug": "do-i-need-a-visa-for-cambodia",
+      "sort": 2,
+      "data": {
+        "slug": "do-i-need-a-visa-for-cambodia",
+        "question": "Do I need a visa for Cambodia?",
+        "answer": "Most nationalities need a tourist visa, which you can get online as an e-visa before you travel or on arrival at the airport. Your passport should be valid for at least six months after your arrival date. We send a full checklist once you book."
+      }
+    },
+    {
+      "type": "faq",
+      "slug": "what-is-the-weather-like-in-late-november",
+      "sort": 3,
+      "data": {
+        "slug": "what-is-the-weather-like-in-late-november",
+        "question": "What is the weather like in late November?",
+        "answer": "It is the start of the dry season, and one of the best times to visit. Expect warm, sunny days around 30°C, cooler mornings for the Angkor sunrise and very little rain. The countryside is still green from the wet season."
+      }
+    },
+    {
+      "type": "faq",
+      "slug": "what-happens-if-i-need-to-cancel",
+      "sort": 4,
+      "data": {
+        "slug": "what-happens-if-i-need-to-cancel",
+        "question": "What happens if I need to cancel?",
+        "answer": "You can cancel for free up to 60 days before departure and receive a full refund of your deposit. After that, a sliding scale applies. We strongly recommend travel insurance that covers cancellation."
+      }
+    },
+    {
+      "type": "faq",
+      "slug": "are-meals-and-dietary-needs-covered",
+      "sort": 5,
+      "data": {
+        "slug": "are-meals-and-dietary-needs-covered",
+        "question": "Are meals and dietary needs covered?",
+        "answer": "Daily breakfast is included, along with the welcome dinner, the farewell cruise and the meals listed in the itinerary. Vegetarian, vegan, gluten-free and allergy requirements are easy to accommodate, just let us know when you book."
+      }
+    },
+    {
+      "type": "legal",
+      "slug": "privacy",
+      "sort": 0,
+      "data": {
+        "slug": "privacy",
+        "title": "Privacy Policy",
+        "updated": "28 October 2026",
+        "intro": "This policy explains what personal information Cambodia Overland collects when you visit our website, enquire or book a trip, how we use it, and the choices you have.",
+        "sections": [
+          {
+            "id": "who-we-are",
+            "title": "Who we are",
+            "paragraphs": [
+              "Cambodia Overland (Cambodia registered company no. 5000636459) is a locally owned tour operator based in Siem Reap, Cambodia. We are responsible for the personal information described in this policy."
+            ]
+          },
+          {
+            "id": "what-we-collect",
+            "title": "Information we collect",
+            "paragraphs": [
+              "We only collect what we need to plan and run your trip:",
+              "• Contact details such as your name, email address, phone or WhatsApp number.",
+              "• Booking details such as travel dates, group size, passport details where required for permits or accommodation, dietary needs and room preferences.",
+              "• Health or accessibility information you choose to share so we can keep you safe and comfortable.",
+              "• Messages you send us through our contact form, email or social media.",
+              "• Basic technical data such as browser type, device and pages visited, collected through cookies."
+            ]
+          },
+          {
+            "id": "how-we-use",
+            "title": "How we use your information",
+            "paragraphs": [
+              "• To reply to enquiries and prepare trip proposals.",
+              "• To confirm bookings, arrange accommodation, transport, guides and permits.",
+              "• To contact you before and during your trip, including in an emergency.",
+              "• To improve our website and services.",
+              "• To send occasional news or offers, only if you have agreed to receive them."
+            ]
+          },
+          {
+            "id": "sharing",
+            "title": "Who we share it with",
+            "paragraphs": [
+              "We never sell your personal information. We share only what is needed with trusted partners who help deliver your trip, such as hotels, homestays, boat and transport operators, local guides and, where required, government authorities for permits or border crossings. Each partner receives only the details necessary for their part of your journey."
+            ]
+          },
+          {
+            "id": "cookies",
+            "title": "Cookies",
+            "paragraphs": [
+              "Our website uses a small number of cookies to make it work properly and to understand how visitors use it. You can block or delete cookies in your browser settings; some parts of the site may not work as intended without them."
+            ]
+          },
+          {
+            "id": "storage",
+            "title": "How long we keep it",
+            "paragraphs": [
+              "We keep booking records for as long as needed to deliver your trip and to meet accounting and legal obligations, usually up to five years. Enquiries that do not lead to a booking are deleted after two years."
+            ]
+          },
+          {
+            "id": "security",
+            "title": "Keeping it safe",
+            "paragraphs": [
+              "We use reasonable technical and organisational measures to protect your information from loss, misuse or unauthorised access. Payment details are handled by our secure payment provider and are not stored on our systems."
+            ]
+          },
+          {
+            "id": "your-rights",
+            "title": "Your rights",
+            "paragraphs": [
+              "You can ask us at any time to see the personal information we hold about you, correct it, delete it, or stop sending you marketing messages. We will respond within 30 days."
+            ]
+          },
+          {
+            "id": "changes",
+            "title": "Changes to this policy",
+            "paragraphs": [
+              "We may update this policy from time to time. The date at the top of this page shows when it was last changed."
+            ]
+          },
+          {
+            "id": "contact-us",
+            "title": "Contact us",
+            "paragraphs": [
+              "If you have any questions about this policy or your information, contact us at hi@cambodiaoverlandtravel.com or +855 81 254 836, or write to us at No. 24, Sivatha Boulevard, Svay Dangkum, Siem Reap, Cambodia."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "legal",
+      "slug": "terms",
+      "sort": 1,
+      "data": {
+        "slug": "terms",
+        "title": "Terms & Conditions",
+        "updated": "28 October 2026",
+        "intro": "These terms apply to every trip booked with Cambodia Overland. Please read them before booking; by confirming a booking you agree to them.",
+        "sections": [
+          {
+            "id": "booking",
+            "title": "Booking and confirmation",
+            "paragraphs": [
+              "A booking is confirmed once we have received your deposit and sent you a written confirmation. Please check all details on your confirmation and tell us straight away if anything is incorrect."
+            ]
+          },
+          {
+            "id": "payment",
+            "title": "Prices and payment",
+            "paragraphs": [
+              "• A deposit of 30% of the trip price is due at booking.",
+              "• The balance is due 45 days before departure. Bookings made within 45 days of departure must be paid in full.",
+              "• Prices are per person in US dollars and include the services listed in your itinerary. International flights, visas, travel insurance, tips and personal expenses are not included."
+            ]
+          },
+          {
+            "id": "cancellation",
+            "title": "Cancellation by you",
+            "paragraphs": [
+              "If you need to cancel, please tell us in writing. The following charges apply, based on the total trip price:",
+              "• More than 60 days before departure: loss of deposit.",
+              "• 60 to 31 days before departure: 50% of the trip price.",
+              "• 30 days or less before departure: 100% of the trip price.",
+              "We strongly recommend travel insurance that covers cancellation."
+            ]
+          },
+          {
+            "id": "changes-by-us",
+            "title": "Changes and cancellation by us",
+            "paragraphs": [
+              "Travel in rural Cambodia can be affected by weather, road and river conditions. We may need to change an itinerary, accommodation or activity for your safety; we will always offer an alternative of similar standard. If we cancel a trip for reasons within our control, you will receive a full refund of the money paid to us."
+            ]
+          },
+          {
+            "id": "insurance",
+            "title": "Travel insurance",
+            "paragraphs": [
+              "Comprehensive travel insurance is a condition of joining our trips. It must cover medical treatment, emergency evacuation and repatriation, and ideally cancellation and lost belongings."
+            ]
+          },
+          {
+            "id": "documents",
+            "title": "Passports, visas and health",
+            "paragraphs": [
+              "You are responsible for holding a valid passport (at least six months’ validity), the correct visas for Cambodia and any onward countries such as Vietnam, and any vaccinations recommended by your doctor."
+            ]
+          },
+          {
+            "id": "conduct",
+            "title": "Your responsibilities",
+            "paragraphs": [
+              "Please follow the reasonable instructions of your guide, respect local customs, communities and wildlife, and take part in activities only within your own fitness and ability. We may remove a traveller from a trip, without refund, if their behaviour puts others at risk."
+            ]
+          },
+          {
+            "id": "liability",
+            "title": "Our responsibility",
+            "paragraphs": [
+              "We take care in choosing our partners and planning every trip. Our liability is limited to the value of the services you purchased from us, and we are not responsible for events beyond our reasonable control, such as natural disasters, political unrest, illness or transport delays."
+            ]
+          },
+          {
+            "id": "complaints",
+            "title": "Complaints",
+            "paragraphs": [
+              "If something is not right during your trip, please tell your guide straight away so we can try to fix it. If it cannot be resolved, write to us within 30 days of your return and we will respond promptly."
+            ]
+          },
+          {
+            "id": "law",
+            "title": "Governing law",
+            "paragraphs": [
+              "These terms are governed by the laws of the Kingdom of Cambodia. Cambodia Overland is registered in Cambodia under company no. 5000636459."
+            ]
+          },
+          {
+            "id": "contact-us",
+            "title": "Contact us",
+            "paragraphs": [
+              "Questions about these terms? Contact us at hi@cambodiaoverlandtravel.com or +855 81 254 836."
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

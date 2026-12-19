@@ -1,5 +1,6 @@
 import { images } from './siteImages'
 import type { Feature } from './motion'
+import { registerContentType } from './contentStore'
 
 /* The three regions from the homepage "Explore 3 regions" section. Each opens its own page at #/regions/<slug>.
    Placeholder copy written for Cambodia Overland: edit freely. `tours` lists tour ids from content.tsx. */
@@ -97,3 +98,10 @@ export const regions: Region[] = [
 ]
 
 export const regionBySlug = (slug: string) => regions.find((r) => r.slug === slug)
+
+registerContentType('regions', (items) => {
+  const mapped = (items as Region[]).filter((r) => r && r.slug)
+  if (mapped.length) {
+    regions.splice(0, regions.length, ...mapped)
+  }
+})

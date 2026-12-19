@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ComponentType, type CSSProperties } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useReducer, useRef, useState, type ComponentType, type CSSProperties } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import PackageDetails from './PackageDetails'
@@ -18,6 +18,18 @@ import { getLenis, lockScroll, scrollToTarget } from './smooth'
 import { Reveal, ScrollRevealText, StickyFeatures, usePinRefresh, useSquircles, useTitleReveal, type Feature } from './motion'
 import { images } from './siteImages'
 import { logoParts as LP } from './logoParts'
+import { onContentChange, registerContentType } from './contentStore'
+import { homeCopy } from './siteDefaults'
+
+registerContentType('homepage', (items) => {
+  const doc = items[0] as Record<string, unknown> | undefined
+  if (!doc) return
+  for (const key of Object.keys(homeCopy) as (keyof typeof homeCopy)[]) {
+    if (typeof doc[key] === 'string' && doc[key]) {
+      ;(homeCopy as Record<string, string>)[key] = doc[key] as string
+    }
+  }
+})
 
 
 const days: Feature[] = [
@@ -45,8 +57,8 @@ function Tours() {
     <section className="packages" id="tours">
       <div className="packages__head">
         <div>
-          <Reveal><p className="eyebrow">Tourpackage</p></Reveal>
-          <Reveal delay={120}><h2>A travel tour.<br />but a living story.</h2></Reveal>
+          <Reveal><p className="eyebrow">{homeCopy.toursEyebrow}</p></Reveal>
+          <Reveal delay={120}><h2>{homeCopy.toursHeading.split('\n').map((line, i) => <span key={i}>{i > 0 && <br />}{line}</span>)}</h2></Reveal>
         </div>
         <CarouselArrows edge={edge} step={step} label="tours" />
       </div>
@@ -54,18 +66,12 @@ function Tours() {
         {tours.map((tour) => <TourCard key={tour.id} tour={tour} datePrefix="" />)}
       </div>
       <div className="section-more">
-        <PillButton href="#/tours">View all tour packages</PillButton>
+        <PillButton href="#/tours">{homeCopy.toursCta}</PillButton>
       </div>
     </section>
   )
 }
 
-const heroLines = ['Explore Cambodia,', 'beyond the ordinary']
-
-/**
- * Tengile MalaMala hero: the photo stays pinned (sticky inside a 200%-tall layer) so the page slides up over it,
- * while scrolling pushes the title lines apart (+/-5%) and sinks the copy at half the scroll speed.
- */
 function HomeHero() {
   const hero = useRef<HTMLElement>(null)
   const copy = useRef<HTMLDivElement>(null)
@@ -73,6 +79,7 @@ function HomeHero() {
   const [playing, setPlaying] = useState(false)
   const closePlayer = useCallback(() => setPlaying(false), [])
   const mobile = typeof window !== 'undefined' && window.matchMedia('(max-width: 760px)').matches
+  const heroLines = [homeCopy.heroLine1, homeCopy.heroLine2]
   useHeroScroll(hero, copy)
   /* Cursor label: pinned 32px below-right of the pointer while it is over the banner (desktop pointers only). */
   useEffect(() => {
@@ -89,7 +96,7 @@ function HomeHero() {
       <div className="hero__cover">
         <div className="hero__media">
           <div className="hero__pin">
-            <video src={mobile ? images.heroVideo.previewMobile : images.heroVideo.preview} poster={images.hero} autoPlay muted loop playsInline preload="metadata" aria-hidden="true" />
+            <video src={homeCopy.heroVideoPreview || (mobile ? images.heroVideo.previewMobile : images.heroVideo.preview)} poster={homeCopy.heroPoster || images.hero} autoPlay muted loop playsInline preload="metadata" aria-hidden="true" />
           </div>
         </div>
       </div>
@@ -102,11 +109,11 @@ function HomeHero() {
           <HeroLine text={heroLines[1]} className="hero__line2" />
         </h1>
         <div className="hero__desc">
-          <p>From jungles and rugged dirt trails to ancient wonders temples, through unforgettable dirt bike path adventures all over Cambodia.</p>
-          <PillButton href="#tours" className="hero__btn">Explore tour packages</PillButton>
+          <p>{homeCopy.heroDescription}</p>
+          <PillButton href="#tours" className="hero__btn">{homeCopy.heroCta}</PillButton>
         </div>
       </div>
-      {playing && <VideoPlayer src={mobile ? images.heroVideo.fullMobile : images.heroVideo.full} onClose={closePlayer} />}
+      {playing && <VideoPlayer src={homeCopy.heroVideoFull || (mobile ? images.heroVideo.fullMobile : images.heroVideo.full)} onClose={closePlayer} />}
     </header>
   )
 }
@@ -138,10 +145,10 @@ function Home() {
       <HomeHero />
 
       <section className="about" id="about">
-        <p className="eyebrow">About us</p>
+        <p className="eyebrow">{homeCopy.aboutEyebrow}</p>
         <div>
-          <ScrollRevealText text="Proudly locally owned, Cambodia Overland Travel offers carefully crafted adventures off the beaten path, shaped around you." />
-          <PillButton href="#/about" className="about__btn">About Us</PillButton>
+          <ScrollRevealText text={homeCopy.aboutStatement} />
+          <PillButton href="#/about" className="about__btn">{homeCopy.aboutCta}</PillButton>
         </div>
       </section>
 
@@ -306,12 +313,14 @@ function holdScroll(on: boolean) {
  * nothing heavy to draw behind it and the logo build stays smooth.
  */
 export default function App() {
+  const [, rerender] = useReducer((n: number) => n + 1, 0)
   const [isStaging, setIsStaging] = useState(isStagingEnvironment)
   const [route, setRoute] = useState(() => normRoute(window.location.hash, '#/'))
   const routeRef = useRef(route)
   const overlay = useRef<HTMLDivElement>(null)
   const logo = useRef<SVGSVGElement>(null)
   const busy = useRef(false)
+  useEffect(() => onContentChange(() => rerender()), [])
   useEffect(() => {
     const root = document.documentElement
     const swap = (next: string) => { routeRef.current = next; setRoute(next); scrollToTarget(0, true) }
@@ -403,11 +412,13 @@ export default function App() {
     '#/privacy': PrivacyPage,
     '#/terms': TermsPage,
   }
-  // Story articles live at #/stories/<slug>, region pages at #/regions/<slug>.
-  const Page = route.startsWith('#/stories/') || route.startsWith('#/regions/') ? null : pages[route] ?? Home
+  // Story articles live at #/stories/<slug>, region pages at #/regions/<slug>, tour packages at #/package/<slug>.
+  const isDynamic = route.startsWith('#/stories/') || route.startsWith('#/regions/') || route.startsWith('#/package/')
+  const Page = isDynamic ? null : pages[route] ?? Home
   return (
     <>
       {Page ? <Page key={route} />
+        : route.startsWith('#/package/') ? <PackageDetails key={route} slug={decodeURIComponent(route.slice('#/package/'.length))} />
         : route.startsWith('#/regions/') ? <RegionPage key={route} slug={decodeURIComponent(route.slice('#/regions/'.length))} />
         : <BlogPostPage key={route} slug={decodeURIComponent(route.slice('#/stories/'.length))} />}
       {isStaging && <StagingBadge />}

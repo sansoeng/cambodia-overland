@@ -1,22 +1,13 @@
-import { useMemo, useState, type CSSProperties } from 'react'
+import { Fragment, useMemo, useState, type CSSProperties } from 'react'
 import { Reveal } from './motion'
 import { cambodiaPath, lakePath, project } from './cambodiaGeo'
-import { images } from './siteImages'
+import { DEFAULT_DISCOVERY_DETAILS, type RouteStop } from './packageDefaults'
 
 /*
  * "Your route": a plain list of stops beside a quiet map of Cambodia (true outline from Natural Earth).
  * On reveal the route draws once and the pins fade in; hovering a stop (list or pin) shows its name and a photo above it.
  */
-type Stop = { name: string; days: string; lon: number; lat: number; label: 'l' | 'r'; img: string }
-
-const stops: Stop[] = [
-  { name: 'Siem Reap', days: 'Day 01–02', lon: 103.86, lat: 13.362, label: 'r', img: images.itineraryDays[1].main },
-  { name: 'Battambang', days: 'Day 03–04', lon: 103.198, lat: 13.095, label: 'l', img: images.itineraryDays[3].main },
-  { name: 'Tatai River', days: 'Day 05–06', lon: 103.12, lat: 11.58, label: 'l', img: images.tripHighlights[1] },
-  { name: 'Phum Teuk Sre', days: 'Day 07', lon: 103.77, lat: 11.12, label: 'r', img: images.itineraryDays[6].main },
-  { name: 'Kampot', days: 'Day 08–09', lon: 104.18, lat: 10.61, label: 'l', img: images.itineraryDays[8].main },
-  { name: 'Ha Tien, Vietnam', days: 'Day 10', lon: 104.48, lat: 10.38, label: 'r', img: images.itineraryDays[9].main },
-]
+export type Stop = RouteStop
 
 // Catmull-Rom spline through the stops, as cubic Béziers.
 function smooth(pts: [number, number][]) {
@@ -29,17 +20,31 @@ function smooth(pts: [number, number][]) {
   return d
 }
 
-export default function RouteMap() {
+export default function RouteMap({
+  title = DEFAULT_DISCOVERY_DETAILS.routeTitle,
+  stops = DEFAULT_DISCOVERY_DETAILS.routeStops,
+}: {
+  title?: string
+  stops?: Stop[]
+}) {
   const [active, setActive] = useState<number | null>(null)
-  const pts = useMemo(() => stops.map((s) => project([s.lon, s.lat])), [])
-  const route = useMemo(() => smooth(pts), [pts])
+  const pts = useMemo(() => stops.map((s) => project([s.lon, s.lat])), [stops])
+  const route = useMemo(() => (pts.length >= 2 ? smooth(pts) : ''), [pts])
   const hover = (i: number | null) => () => setActive(i)
+  const titleLines = title.split('\n')
 
   return (
     <section className="rm" aria-labelledby="rm-title">
       <Reveal className="rm__side">
         <p className="pd__label">Your route</p>
-        <h2 className="rm__title" id="rm-title">Six stops,<br />one journey</h2>
+        <h2 className="rm__title" id="rm-title">
+          {titleLines.map((line, i) => (
+            <Fragment key={i}>
+              {i > 0 && <br />}
+              {line}
+            </Fragment>
+          ))}
+        </h2>
         <ol className="rm__list">
           {stops.map((s, i) => (
             <li key={s.name} style={{ '--i': i } as CSSProperties}>

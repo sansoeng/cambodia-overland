@@ -1,6 +1,6 @@
 # Cambodia Overland — Architecture (living reference)
 
-**Last verified:** 2026-11-14 · **Verified by:** agent (repo inspection, live dev server, `git remote`, workflow file)
+**Last verified:** 2026-12-07 · **Verified by:** agent (live Cloudflare Tunnel, Access, Netcup Docker, and static deploys)
 **Audience:** humans and AI agents working in this repo.
 
 > Snapshot of how the site is wired **today**, plus the decisions behind it. Read this before changing
@@ -14,14 +14,16 @@
 | Piece | Value |
 | --- | --- |
 | Repo | `github.com/sansoeng/cambodia-overland` |
-| Local path | `~/Desktop/cambodia-overland` (canonical; no duplicate copies) |
+| Local path | `~/Desktop/git-projects/cambodia-overland` |
 | Default branch | `main` (also triggers deploy on `production`) |
 | Public site | https://cambodiaoverlandtravel.com (prod) · https://staging.cambodiaoverlandtravel.com (staging) |
-| Host | **Cloudflare Workers (static assets)** — `cambodia-overland` (main) and `cambodia-overland-staging` (staging branch) |
+| Host | **Cloudflare Workers (100% static assets, 0 Worker requests)** — `cambodia-overland` (main) and `cambodia-overland-staging` (staging branch) |
 | CI | `.github/workflows/deploy.yml` — Node 22, pnpm 12, `wrangler deploy` |
 | Build output | `dist/` (git-ignored) |
-| Backend | **none** |
-| CMS | **none** — content is TypeScript (`src/content.tsx`, `blogPosts.ts`, `regions.ts`) |
+| Backend | **Netcup Node 22 / Hono + SQLite** (`server/`, isolated Docker container on `127.0.0.1:8788`) reached via **Cloudflare Tunnel (`netcup-cambodia`)** → Caddy (`127.0.0.1:8080`) |
+| Public API | `https://api.cambodiaoverlandtravel.com` (public content, leads, media; `/api/admin/*` hard-blocked with `404`) |
+| CMS / Admin | **Custom Admin Console** (`src/admin/*`, BCE Base/shadcn design system) served same-origin at `https://admin.cambodiaoverlandtravel.com` with **Telegram Login OIDC** (`oauth.telegram.org`, shared `/opt/apps/shared/telegram-admins.json` whitelist; no Cloudflare Access app) |
+| Firewall & Backups | Netcup UFW locked to SSH (`22/tcp`) only; daily SQLite `VACUUM INTO` backups via `/etc/cron.d/cambodia-backups` (30-day retention) |
 | Analytics | **none configured** (`site.json` has no `analytics` key; the Vite plugin would inject GA if set) |
 | Launch state | `#/` serves `ComingSoonPage` in production (see §4) |
 
@@ -30,30 +32,28 @@
 ## 2. Request flow
 
 ```
-Visitor
-  cambodiaoverlandtravel.com ──DNS (Cloudflare)──▶ Cloudflare Pages project cambodia-overland
-  staging.cambodiaoverlandtravel.com ──▶ Cloudflare Pages project cambodia-overland-staging
-        └─▶ static bundle (React 19, pre-built by Vite)
-              ├─ hash routes  (#/tours, #/about, #/stories/<slug>, …) handled client-side
-              ├─ assets       /assets/*, /fonts/*, videos (local mp4 + one CloudFront URL)
-              └─ no server calls at runtime
+Public Visitor (0 Cloudflare Worker requests)
+  cambodiaoverlandtravel.com / www ──▶ Cloudflare Workers Static Assets (cambodia-overland)
+  staging.cambodiaoverlandtravel.com ─▶ Cloudflare Workers Static Assets (cambodia-overland-staging)
+        └─▶ React 19 SPA (hash routes #/tours, #/about, #/stories/<slug>, …)
+              └─▶ CORS fetch to https://api.cambodiaoverlandtravel.com/api/*
+                    ──▶ Cloudflare Tunnel (netcup-cambodia)
+                    ──▶ Netcup Caddy (127.0.0.1:8080, blocks /api/admin/* → 404)
+                    ──▶ cambodia-overland-api container (127.0.0.1:8788, SQLite + media)
 
-Enquiries
-  Contact form   ─▶ validated in the browser ─▶ mailto:hi@cambodiaoverlandtravel.com
-  Booking dialog ─▶ Web3Forms POST (only if VITE_WEB3FORMS_ACCESS_KEY was set at build time)
-                 └▶ otherwise mailto: fallback
+Admin User (0 Cloudflare Worker requests, zero CORS/cookie issues)
+  admin.cambodiaoverlandtravel.com ──▶ Cloudflare Tunnel (netcup-cambodia)
+        ──▶ Netcup Caddy (127.0.0.1:8080)
+              ├─ /api/admin/auth/telegram/* ──▶ Telegram Login OIDC (oauth.telegram.org, PKCE S256, RS256 JWKS)
+              ├─ /api/* ──▶ cambodia-overland-api (127.0.0.1:8788, __Host-admin_session + IP-bound + live whitelist)
+              └─ /*     ──▶ static /opt/apps/cambodia-overland/dist (same-origin Admin SPA)
 ```
 
-There is no API, database, auth, or server-side rendering. Everything is static and client-side.
+Full deployment & ops guide: [`NETCUP-DEPLOY.md`](NETCUP-DEPLOY.md).
 
 ### Enquiry flow detail
 
-- `src/ContactPage.tsx` validates name / email / message and then hands a pre-filled `mailto:` link to
-  the visitor's mail app. It deliberately does not POST anywhere.
-- `src/BookingDialog.tsx` reads `import.meta.env.VITE_WEB3FORMS_ACCESS_KEY` **at build time**. When set,
-  it POSTs JSON to `https://api.web3forms.com/submit`; when absent (the current state — no `.env` is
-  committed) it falls back to `mailto:`. Web3Forms keys are client-visible by design, but still keep
-  them in `.env` rather than in source, and never commit `.env` (`.gitignore` covers `.env*`).
+- `src/BookingDialog.tsx` and `src/ContactPage.tsx` submit leads to `POST https://api.cambodiaoverlandtravel.com/api/leads` (stored in SQLite and viewable in Admin → Leads), falling back cleanly to Web3Forms / `mailto:` if configured or offline.
 
 ---
 
@@ -208,6 +208,9 @@ repo; `.env` is git-ignored (`.env.example` is tracked).
 | 2026-11-14 | Removed the old staging **proxy Worker** (`staging…/*` route + `100::` record) that re-fetched production | It duplicated production content with no isolation; replaced by a real staging build |
 | 2026-11-14 | Canonical repo is `~/Desktop/cambodia-overland`; duplicate `cambodia-overland 2` and the Nov-10 zip removed | The duplicate was a git-less copy with byte-identical `src/`; the real repo already had history, a remote, and CI |
 | 2026-11-14 | Docs restructured: this file + a project-specific `AGENTS.md` + a global agent map | Prior guide was generic Figma Make scaffold text that described neither the site nor the deploy path |
+| 2026-12-07 | Redesigned API + Admin for **0 Cloudflare Worker requests**: public Cloudflare static assets call `https://api.cambodiaoverlandtravel.com` directly; `admin.cambodiaoverlandtravel.com` serves Admin UI + `/api/*` same-origin from Netcup Caddy behind Cloudflare Access | Eliminates Worker request quota usage, removes Origin Rule/CORS fragility, and enables end-to-end Let's Encrypt HTTPS on `api.*` and `admin.*`; see [`NETCUP-DEPLOY.md`](NETCUP-DEPLOY.md) |
+| 2026-12-07 | Added separate Admin Console (Base/Uber design system, English-only) + isolated Netcup Node/SQLite backend (`server/`, `:8788`) with Cloudflare Access | Matches BCE Admin architecture while keeping backend isolated on Netcup; see [`NETCUP-DEPLOY.md`](NETCUP-DEPLOY.md) |
+| 2026-12-16 | Replaced Cloudflare Access with Telegram Login OIDC (`oauth.telegram.org`, PKCE S256, RS256 JWKS) backed by the shared `/opt/apps/shared/telegram-admins.json` whitelist; 30-day SHA-256 session cookie bound to `CF-Connecting-IP`, live whitelist re-check and fail-closed `503 auth_not_configured` | `server/src/auth.ts`, `server/src/db.ts`, `server/src/index.ts`, `server/src/routes/*`, `src/admin/adminApi.ts`, `src/admin/AdminApp.tsx`, `server/docker-compose.yml`, `server/.env.example`, `docs/NETCUP-DEPLOY.md` | typecheck + build clean; live checks pending cutover verification |
 | pre-existing | Hash routing, no router library | GitHub Pages has no rewrite rules; hash routes need no 404 hack |
 | pre-existing | Static content in TypeScript | No backend budget; editor-friendly and type-checked |
 

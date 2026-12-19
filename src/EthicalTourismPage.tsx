@@ -3,6 +3,7 @@ import { PageHero } from './Hero'
 import { Footer, PillButton, PlanTrip } from './sections'
 import { Reveal, ScrollRevealText, usePinRefresh, useSquircles } from './motion'
 import { images } from './siteImages'
+import { registerContentType } from './contentStore'
 
 /* Promises we make on every trip */
 const commitments = [
@@ -11,6 +12,21 @@ const commitments = [
   { title: 'Children are not attractions', text: 'We never visit orphanages or schools during lessons, and follow child-safe travel guidance in every community.' },
   { title: 'A lighter footprint', text: 'Small groups, refillable water on every vehicle, locally owned stays and meals that keep money in Cambodian hands.' },
 ]
+
+let ethicalMedia = {
+  heroImage: images.ethical.hero,
+  promisesImage: images.ethical.promises,
+}
+
+registerContentType('ethical', (items) => {
+  const doc = items[0] as Record<string, unknown> | undefined
+  if (!doc) return
+  if (typeof doc.heroImage === 'string' && doc.heroImage) ethicalMedia.heroImage = doc.heroImage
+  if (typeof doc.promisesImage === 'string' && doc.promisesImage) ethicalMedia.promisesImage = doc.promisesImage
+  if (Array.isArray(doc.commitments) && doc.commitments.length) {
+    commitments.splice(0, commitments.length, ...(doc.commitments as typeof commitments))
+  }
+})
 
 /* How travellers can help, in the spirit of "Be mindful of…" */
 const guide = [
@@ -69,7 +85,7 @@ export default function EthicalTourismPage() {
 
   return (
     <div className="ab et" ref={root} data-bg-root>
-      <PageHero img={images.ethical.hero} alt="Carved sandstone temple of Banteay Srei" lines={['Travel', 'with integrity']} intro="Ethical, responsible travel is the only way we explore Cambodia." />
+      <PageHero img={ethicalMedia.heroImage} alt="Carved sandstone temple of Banteay Srei" lines={['Travel', 'with integrity']} intro="Ethical, responsible travel is the only way we explore Cambodia." />
 
       <main>
         <section className="about" aria-label="Our approach">
@@ -92,7 +108,7 @@ export default function EthicalTourismPage() {
           </div>
           <div className="ab__resp-grid">
             <Reveal className="ab__resp-img">
-              <img src={images.ethical.promises} alt="Monks in saffron robes walking at Angkor Wat" loading="lazy" />
+              <img src={ethicalMedia.promisesImage} alt="Monks in saffron robes walking at Angkor Wat" loading="lazy" />
             </Reveal>
             {commitments.map((c, i) => (
               <Reveal className="ab__resp-card" key={c.title} delay={i * 90}>

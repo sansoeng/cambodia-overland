@@ -1,30 +1,70 @@
-import { useRef, type ReactNode } from 'react'
+import { Fragment, useRef, type ReactNode } from 'react'
 import { useFloatingLabel } from './motion'
 import { images } from './siteImages'
+import { registerContentType } from './contentStore'
+import { blogPosts, type BlogPost } from './blogPosts'
 
 /* ------------------------------------------------------------------ Tour packages */
 
 /** Tour style, used by the Tour Packages filter. */
 export type TourStyle = 'group' | 'dirt-bike' | 'day'
-export type Tour = { id: string; image: string; type: string; title: ReactNode; price: string; dates: string; days: number; style: TourStyle }
+export type Tour = { id: string; image: string; type: string; title: ReactNode; price: string; dates: string; days: number; style: TourStyle; featured?: boolean }
 
-export const tours: Tour[] = [
-  { id: 'discovery', image: images.tours.discovery, type: 'Adventure', title: <>Cambodia Discovery:<br />Temples to Rainforests</>, price: '$1,350', dates: 'Nov 29 – Dec 8, 2026', days: 10, style: 'group' },
-  { id: 'photography', image: images.tours.photography, type: 'Photography', title: <>Siem Reap – Photography<br />& Cultural Tour</>, price: '$980', dates: 'Apr 18–24, 2027', days: 7, style: 'group' },
-  { id: 'secret-siem-reap', image: images.tours.secretSiemReap, type: 'Active', title: <>Secret Siem Reap: 3-Day Hidden<br />Trails & Remote Ruins</>, price: '$620', dates: 'Jun 6–8, 2027', days: 3, style: 'group' },
-  { id: 'tonle-sap', image: images.tours.tonleSap, type: 'Community', title: <>Tonlé Sap: Floating<br />Villages & Homestays</>, price: '$540', dates: 'Jul 11–13, 2027', days: 3, style: 'group' },
-  { id: 'phnom-penh', image: images.tours.phnomPenh, type: 'City & Culture', title: <>Phnom Penh & the<br />Mekong Riverside</>, price: '$760', dates: 'Aug 22–26, 2027', days: 5, style: 'group' },
-  { id: 'cardamom', image: images.tours.cardamom, type: 'Trekking', title: <>Cardamom Mountains:<br />Rainforest Trek</>, price: '$1,120', dates: 'Oct 3–9, 2027', days: 7, style: 'group' },
+const renderLines = (value: unknown): ReactNode => {
+  if (typeof value !== 'string') return value as ReactNode
+  const parts = value.split('\n')
+  if (parts.length === 1) return value
+  return parts.map((line, i) => (
+    <Fragment key={i}>
+      {i > 0 && <br />}
+      {line}
+    </Fragment>
+  ))
+}
+
+export const defaultTours = [
+  { id: 'discovery', image: images.tours.discovery, type: 'Adventure', title: 'Cambodia Discovery:\nTemples to Rainforests', price: '$1,350', dates: 'Nov 29 – Dec 8, 2026', days: 10, style: 'group' as TourStyle, featured: true },
+  { id: 'photography', image: images.tours.photography, type: 'Photography', title: 'Siem Reap – Photography\n& Cultural Tour', price: '$980', dates: 'Apr 18–24, 2027', days: 7, style: 'group' as TourStyle, featured: true },
+  { id: 'secret-siem-reap', image: images.tours.secretSiemReap, type: 'Active', title: 'Secret Siem Reap: 3-Day Hidden\nTrails & Remote Ruins', price: '$620', dates: 'Jun 6–8, 2027', days: 3, style: 'group' as TourStyle, featured: true },
+  { id: 'tonle-sap', image: images.tours.tonleSap, type: 'Community', title: 'Tonlé Sap: Floating\nVillages & Homestays', price: '$540', dates: 'Jul 11–13, 2027', days: 3, style: 'group' as TourStyle, featured: true },
+  { id: 'phnom-penh', image: images.tours.phnomPenh, type: 'City & Culture', title: 'Phnom Penh & the\nMekong Riverside', price: '$760', dates: 'Aug 22–26, 2027', days: 5, style: 'group' as TourStyle, featured: true },
+  { id: 'cardamom', image: images.tours.cardamom, type: 'Trekking', title: 'Cardamom Mountains:\nRainforest Trek', price: '$1,120', dates: 'Oct 3–9, 2027', days: 7, style: 'group' as TourStyle, featured: true },
+  { id: 'northern-trails', image: images.tours.northernTrails, type: 'Dirt Bike', title: 'Northern Trails:\nDirt Bike Adventure', price: '$890', dates: 'Jan 10–14, 2027', days: 5, style: 'dirt-bike' as TourStyle, featured: false },
+  { id: 'cardamom-enduro', image: images.tours.cardamomEnduro, type: 'Dirt Bike', title: 'Cardamom Enduro:\nJungle Dirt Bike Tour', price: '$760', dates: 'Feb 14–17, 2027', days: 4, style: 'dirt-bike' as TourStyle, featured: false },
+  { id: 'angkor-sunrise', image: images.tours.angkorSunrise, type: 'Day Tour', title: 'Angkor Sunrise &\nTemple Day Tour', price: '$95', dates: 'Daily departures', days: 1, style: 'day' as TourStyle, featured: false },
+  { id: 'banteay-srei', image: images.tours.banteaySrei, type: 'Day Tour', title: 'Banteay Srei &\nCountryside Day Tour', price: '$75', dates: 'Daily departures', days: 1, style: 'day' as TourStyle, featured: false },
 ]
 
-/* More packages listed on #/tours only (placeholders: swap in your real dirt bike and day tours). */
-export const moreTours: Tour[] = [
-  { id: 'northern-trails', image: images.tours.northernTrails, type: 'Dirt Bike', title: <>Northern Trails:<br />Dirt Bike Adventure</>, price: '$890', dates: 'Jan 10–14, 2027', days: 5, style: 'dirt-bike' },
-  { id: 'cardamom-enduro', image: images.tours.cardamomEnduro, type: 'Dirt Bike', title: <>Cardamom Enduro:<br />Jungle Dirt Bike Tour</>, price: '$760', dates: 'Feb 14–17, 2027', days: 4, style: 'dirt-bike' },
-  { id: 'angkor-sunrise', image: images.tours.angkorSunrise, type: 'Day Tour', title: <>Angkor Sunrise &<br />Temple Day Tour</>, price: '$95', dates: 'Daily departures', days: 1, style: 'day' },
-  { id: 'banteay-srei', image: images.tours.banteaySrei, type: 'Day Tour', title: <>Banteay Srei &<br />Countryside Day Tour</>, price: '$75', dates: 'Daily departures', days: 1, style: 'day' },
-]
+export const tours: Tour[] = defaultTours.filter((t) => t.featured).map((t) => ({ ...t, title: renderLines(t.title) }))
+export const moreTours: Tour[] = defaultTours.filter((t) => !t.featured).map((t) => ({ ...t, title: renderLines(t.title) }))
 export const allTours: Tour[] = [...tours, ...moreTours]
+export const tourRecordsBySlug: Record<string, Record<string, unknown>> = Object.fromEntries(
+  defaultTours.map((t) => [t.id, { ...t, slug: t.id }]),
+)
+
+registerContentType('tours', (items) => {
+  for (const key of Object.keys(tourRecordsBySlug)) delete tourRecordsBySlug[key]
+  const mapped: Tour[] = (items as Record<string, unknown>[]).map((item) => {
+    const id = String(item.slug ?? item.id ?? '')
+    if (id) tourRecordsBySlug[id] = item
+    return {
+      id,
+      image: String(item.image ?? ''),
+      type: String(item.type ?? 'Adventure'),
+      title: renderLines(String(item.title ?? '')),
+      price: String(item.price ?? ''),
+      dates: String(item.dates ?? ''),
+      days: Number(item.days ?? 1),
+      style: (item.style as TourStyle) || 'group',
+      featured: Boolean(item.featured),
+    }
+  })
+  const nextFeatured = mapped.filter((t) => t.featured)
+  const nextMore = mapped.filter((t) => !t.featured)
+  tours.splice(0, tours.length, ...(nextFeatured.length ? nextFeatured : mapped.slice(0, 6)))
+  moreTours.splice(0, moreTours.length, ...nextMore)
+  allTours.splice(0, allTours.length, ...mapped)
+})
 
 /* Tengile MalaMala hover: a pill label follows the cursor over the image and slides up from a mask. */
 export function TourCard({ tour, showLength = false, datePrefix = 'from ' }: { tour: Tour; showLength?: boolean; datePrefix?: string }) {
@@ -33,7 +73,7 @@ export function TourCard({ tour, showLength = false, datePrefix = 'from ' }: { t
   const label = useRef<HTMLDivElement>(null)
   useFloatingLabel(card, label, media)
   return (
-    <a className="pillar" href="#/package" ref={card}>
+    <a className="pillar" href={tour.id ? `#/package/${encodeURIComponent(tour.id)}` : '#/package'} ref={card}>
       <div className="pillar__img" ref={media} data-squircle="44">
         <img src={tour.image} alt="" loading="lazy" />
         <div className="pillar__overlay" aria-hidden="true">
@@ -67,6 +107,35 @@ export const stories: Story[] = [
   { slug: 'tonle-sap-homestay', img: images.stories[4], tag: 'Community', title: 'A Night on the Water: Homestays of the Tonlé Sap', excerpt: 'Life on the Tonlé Sap rises and falls with the lake. We spent a night with a floating-village family to see it up close.', date: '2026-01-04', read: 6 },
   { slug: 'replanting-the-cardamoms', img: images.stories[5], tag: 'Conservation', title: 'Replanting the Cardamoms, One Seedling at a Time', excerpt: 'Meet the rangers and village volunteers restoring one of Southeast Asia’s last great rainforests.', date: '2025-12-15', read: 5 },
 ]
+
+registerContentType('stories', (items) => {
+  const nextStories: Story[] = []
+  for (const raw of items as Record<string, unknown>[]) {
+    const slug = String(raw.slug ?? '')
+    if (!slug) continue
+    nextStories.push({
+      slug,
+      img: String(raw.img ?? ''),
+      tag: String(raw.tag ?? 'Story'),
+      title: String(raw.title ?? slug),
+      excerpt: String(raw.excerpt ?? ''),
+      date: String(raw.date ?? ''),
+      read: Number(raw.read ?? 5),
+    })
+    if (Array.isArray(raw.sections)) {
+      blogPosts[slug] = {
+        author: (raw.author as BlogPost['author']) ?? { name: 'Cambodia Overland' },
+        intro: typeof raw.intro === 'string' && raw.intro ? raw.intro : undefined,
+        sections: raw.sections as BlogPost['sections'],
+        quote: (raw.quote as BlogPost['quote'])?.text ? (raw.quote as BlogPost['quote']) : undefined,
+        tips: Array.isArray(raw.tips) && raw.tips.length ? (raw.tips as string[]) : undefined,
+      }
+    }
+  }
+  if (nextStories.length) {
+    stories.splice(0, stories.length, ...nextStories)
+  }
+})
 
 export const formatDate = (iso: string) => new Date(`${iso}T00:00:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
 

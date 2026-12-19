@@ -1,19 +1,31 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { Reveal } from './motion'
+import { registerContentType } from './contentStore'
 
 /*
  * Reviews: "What travellers are saying" title with arrows on the left, a sliding row of up to five
  * review cards on the right.
  */
-type Review = { name: string; from: string; text: string }
+export type Review = { name: string; from: string; text: string }
 
-const reviews: Review[] = [
+export const reviews: Review[] = [
   { name: 'Hannah', from: 'Melbourne, Australia', text: 'Sunrise at Angkor Wat was everything we hoped for. Our guide Sokha timed every visit so we had the quieter temples almost to ourselves. We never felt rushed for a moment.' },
   { name: 'Marcus', from: 'Hamburg, Germany', text: 'Ten days that felt like a month in the best way. Kayaking the Tatai River at dawn is something I will never forget. Every transfer was on time and comfortable.' },
   { name: 'Priya', from: 'London, UK', text: 'I travelled solo and felt looked after from start to finish. The group was small, friendly and easy to be around. I would book with this team again without hesitation.' },
   { name: 'Daniel', from: 'Toronto, Canada', text: 'A beautifully planned route with excellent guides. Kampot and Kep were relaxed after the busy temple days. I only wish we had one more free afternoon in Siem Reap.' },
   { name: 'Sofia', from: 'Lisbon, Portugal', text: 'Our guide shared so much history at the Royal Palace and Tuol Sleng. The hotels were charming and central. Amok and Kampot crab are now firm favourites.' },
-].slice(0, 5)
+]
+
+registerContentType('reviews', (items) => {
+  const mapped = (items as Record<string, unknown>[])
+    .filter((doc) => doc && typeof doc.name === 'string' && typeof doc.text === 'string')
+    .map((doc) => ({
+      name: String(doc.name),
+      from: String(doc.from ?? ''),
+      text: String(doc.text),
+    }))
+  if (mapped.length) reviews.splice(0, reviews.length, ...mapped)
+})
 
 
 function ReviewCard({ r, i }: { r: Review; i: number }) {

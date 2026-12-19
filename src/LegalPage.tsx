@@ -3,6 +3,7 @@ import SiteNav from './SiteNav'
 import { Footer } from './sections'
 import { Reveal, usePinRefresh, useSquircles } from './motion'
 import { contact } from './ContactPage'
+import { registerContentType } from './contentStore'
 
 /*
  * Legal pages (#/privacy, #/terms): title + "last updated", a sticky contents list that jumps to each section,
@@ -15,7 +16,7 @@ type Doc = { title: string; eyebrow?: string; updated: string; intro: string; se
 const company = 'Cambodia Overland'
 const regNo = '5000636459'
 
-const privacy: Doc = {
+export const privacy: Doc = {
   title: 'Privacy Policy',
   eyebrow: 'Legal',
   updated: '28 October 2026',
@@ -34,7 +35,7 @@ const privacy: Doc = {
   ],
 }
 
-const terms: Doc = {
+export const terms: Doc = {
   title: 'Terms & Conditions',
   updated: '28 October 2026',
   intro: `These terms apply to every trip booked with ${company}. Please read them before booking; by confirming a booking you agree to them.`,
@@ -93,3 +94,28 @@ function LegalPage({ doc }: { doc: Doc }) {
 
 export const PrivacyPage = () => <LegalPage doc={privacy} />
 export const TermsPage = () => <LegalPage doc={terms} />
+
+registerContentType('legal', (items) => {
+  for (const doc of items as Record<string, unknown>[]) {
+    if (!doc) continue
+    const slug = String(doc.slug ?? '')
+    const target = slug === 'privacy' ? privacy : slug === 'terms' ? terms : null
+    if (!target) continue
+    if (typeof doc.title === 'string' && doc.title) target.title = doc.title
+    if (typeof doc.updated === 'string' && doc.updated) target.updated = doc.updated
+    if (typeof doc.intro === 'string' && doc.intro) target.intro = doc.intro
+    if (Array.isArray(doc.sections) && doc.sections.length) {
+      target.sections = doc.sections.map((raw: unknown, index: number) => {
+        const s = (raw ?? {}) as Record<string, unknown>
+        const title = String(s.title ?? `Section ${index + 1}`)
+        const id = String(s.id ?? title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')) || `section-${index + 1}`
+        const body = Array.isArray(s.body)
+          ? (s.body as (string | string[])[])
+          : Array.isArray(s.paragraphs)
+            ? (s.paragraphs as string[]).filter((p) => typeof p === 'string' && p.trim())
+            : []
+        return { id, title, body }
+      })
+    }
+  }
+})

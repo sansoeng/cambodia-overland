@@ -5,6 +5,7 @@ import { Reveal } from './motion'
 import { goTo, scrollToTarget, type NavItem } from './smooth'
 import { primaryNav, secondaryNav, socials } from './SiteNav'
 import { images } from './siteImages'
+import { homeCopy } from './siteDefaults'
 import { StoryCard, stories } from './content'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -111,8 +112,12 @@ export function Community() {
         </div>
       </div>
       <div className="community__content">
-        <p className="community__eyebrow">Community &amp; Conservation</p>
-        <h2>Travel That<br />Gives Back</h2>
+        <p className="community__eyebrow">{homeCopy.communityEyebrow}</p>
+        <h2>
+          {homeCopy.communityHeading.split('\n').map((line, i, arr) => (
+            <span key={i}>{line}{i < arr.length - 1 && <br />}</span>
+          ))}
+        </h2>
       </div>
     </section>
   )
@@ -135,9 +140,9 @@ export function Purpose() {
     <section className="purpose" aria-label="Our purpose">
       <div className="purpose__container">
         <Reveal>
-          <h2>Our purpose extends beyond the temples – it&rsquo;s about people. We work hand-in-hand with village families, local guides and community-based tourism partners across Cambodia to create lasting social and economic impact.</h2>
+          <h2>{homeCopy.purposeStatement}</h2>
         </Reveal>
-        <Reveal className="purpose__btn" delay={120}><PillButton href="#/ethical-tourism">Travel with integrity</PillButton></Reveal>
+        <Reveal className="purpose__btn" delay={120}><PillButton href="#/ethical-tourism">{homeCopy.purposeCta}</PillButton></Reveal>
       </div>
       <div className="purpose__marquee">
         <div className="purpose__track">
@@ -272,7 +277,7 @@ export function Stories() {
   return (
     <section className="stories" id="stories" aria-labelledby="stories-title">
       <div className="stories__head">
-        <Reveal><h2 id="stories-title">Stories</h2></Reveal>
+        <Reveal><h2 id="stories-title">{homeCopy.storiesHeading || 'Stories'}</h2></Reveal>
         <CarouselArrows edge={edge} step={step} label="stories" />
       </div>
       <div className="carousel-track" ref={track}>
@@ -303,11 +308,11 @@ export function PlanTrip() {
       <div className="plan__expander">
         <div className="plan__container">
           <div className="plan__content">
-            <Reveal><p className="plan__text">Our Siem Reap–based travel specialists craft every journey with care, shaping seamless experiences from the first conversation to your return home.</p></Reveal>
+            <Reveal><p className="plan__text">{homeCopy.planIntro}</p></Reveal>
           </div>
         </div>
         <div className="plan__cover" aria-hidden="true">
-          <img src={images.planCover} alt="" loading="lazy" />
+          <img src={homeCopy.planCover || images.planCover} alt="" loading="lazy" />
         </div>
       </div>
     </section>

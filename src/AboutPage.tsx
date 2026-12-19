@@ -5,6 +5,7 @@ import { PageHero } from './Hero'
 import { Footer, PillButton, PlanTrip } from './sections'
 import { Reveal, ScrollRevealText, StickyFeatures, usePinRefresh, useSquircles, type Feature } from './motion'
 import { images } from './siteImages'
+import { registerContentType } from './contentStore'
 
 const stats = [
   { value: 12, suffix: '+', label: 'Years guiding travellers across Cambodia' },
@@ -57,6 +58,18 @@ const team = [
   { name: 'Dara Pich', role: 'Driver & dirt-bike guide', intro: 'Knows the red-dirt back roads to the Cardamom Mountains better than any map, and keeps every bike and van running perfectly.' },
   { name: 'Channary Ouk', role: 'Community & homestays', intro: 'Works with our partner villages so every visit is fair and welcome, from school mornings to evening meals with host families.' },
 ].map((m, i) => ({ ...m, img: images.about.team[i] }))
+
+let aboutHero = images.about.hero
+let aboutStatement = 'A small Siem Reap team of guides, drivers and trip specialists, planning every journey ourselves.'
+registerContentType('about', (items) => {
+  const doc = items[0] as Record<string, unknown> | undefined
+  if (!doc) return
+  if (typeof doc.heroImage === 'string' && doc.heroImage) aboutHero = doc.heroImage
+  if (typeof doc.statement === 'string' && doc.statement) aboutStatement = doc.statement
+  if (Array.isArray(doc.stats) && doc.stats.length) stats.splice(0, stats.length, ...(doc.stats as typeof stats))
+  if (Array.isArray(doc.values) && doc.values.length) values.splice(0, values.length, ...(doc.values as typeof values))
+  if (Array.isArray(doc.team) && doc.team.length) team.splice(0, team.length, ...(doc.team as typeof team))
+})
 
 /**
  * Telha Clarke "Meet the team": a column of large names beside a portrait. The section pins while you scroll and
@@ -138,7 +151,7 @@ export default function AboutPage() {
 
   return (
     <div className="ab" ref={root} data-bg-root>
-      <PageHero img={images.about.hero} alt="Monks in saffron robes at Angkor" lines={['Meet about the', 'Cambodia Overland']} intro="A small Siem Reap team of guides, drivers and trip specialists, planning every journey ourselves." />
+      <PageHero img={aboutHero} alt="Monks in saffron robes at Angkor" lines={['Meet about the', 'Cambodia Overland']} intro={aboutStatement} />
 
       <main>
         <section className="about" aria-label="Our story">

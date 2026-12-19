@@ -27,3 +27,7 @@ logs/
 # wrangler / Cloudflare local state
 .wrangler/
 
+# backend server local state & deps
+server/node_modules/
+server/data/
+

@@ -5,6 +5,7 @@ import { PillButton } from './sections'
 import { contact } from './ContactPage'
 import { images } from './siteImages'
 import { lockScroll } from './smooth'
+import { apiUrl } from './apiBase'
 
 /*
  * "Request to book" form for the package page. Every "Book our tour now" button opens it.
@@ -12,16 +13,23 @@ import { lockScroll } from './smooth'
  * VITE_WEB3FORMS_ACCESS_KEY. Until that key is set, the request opens in the visitor's email app instead.
  */
 
-/* The trip this page sells — keep in sync with the package page header and booking card. */
-const trip = {
+export type BookingTripInfo = {
+  name: string
+  dates: string
+  length: string
+  price: number
+  img: string
+}
+
+const defaultTrip: BookingTripInfo = {
   name: 'Cambodia Discovery: Temples to Rainforests',
   dates: '29 Nov – 8 Dec 2026',
   length: '10 days',
   price: 1350,
   img: images.tours.discovery,
 }
-const departures = [`${trip.dates} (group departure)`, 'Other dates in 2026–27', 'A private trip on my own dates']
-const rooms = ['Twin or double share', 'Single room (supplement applies)', 'Not sure yet']
+const defaultDepartures = [`${defaultTrip.dates} (group departure)`, 'Other dates in 2026–27', 'A private trip on my own dates']
+const defaultRooms = ['Twin or double share', 'Single room (supplement applies)', 'Not sure yet']
 const MAX_TRAVELLERS = 16
 const ACCESS_KEY = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY as string | undefined
 const money = (n: number) => `$${n.toLocaleString('en-US')}`
@@ -32,14 +40,24 @@ const MIN_LOADING_MS = 1200
 const BookingContext = createContext<() => void>(() => {})
 
 /** Provides `useBooking()` to the page and renders the booking dialog once. */
-export function BookingProvider({ children }: { children: ReactNode }) {
+export function BookingProvider({
+  children,
+  trip = defaultTrip,
+  departures = defaultDepartures,
+  rooms = defaultRooms,
+}: {
+  children: ReactNode
+  trip?: BookingTripInfo
+  departures?: string[]
+  rooms?: string[]
+}) {
   const [open, setOpen] = useState(false)
   const show = useCallback(() => setOpen(true), [])
   const close = useCallback(() => setOpen(false), [])
   return (
     <BookingContext.Provider value={show}>
       {children}
-      <BookingDialog open={open} onClose={close} />
+      <BookingDialog open={open} onClose={close} trip={trip} departures={departures} rooms={rooms} />
     </BookingContext.Provider>
   )
 }
@@ -60,7 +78,19 @@ export function BookButton({ className = '', onBefore }: { className?: string; o
 type Field = 'name' | 'email'
 type Status = { kind: 'form' } | { kind: 'sending' } | { kind: 'sent'; name: string; email: string; viaEmail: boolean } | { kind: 'error' }
 
-function BookingDialog({ open, onClose }: { open: boolean; onClose: () => void }) {
+function BookingDialog({
+  open,
+  onClose,
+  trip,
+  departures,
+  rooms,
+}: {
+  open: boolean
+  onClose: () => void
+  trip: BookingTripInfo
+  departures: string[]
+  rooms: string[]
+}) {
   const uid = useId()
   const rootRef = useRef<HTMLDivElement>(null)
   const closeRef = useRef<HTMLButtonElement>(null)
@@ -130,6 +160,35 @@ function BookingDialog({ open, onClose }: { open: boolean; onClose: () => void }
     const started = performance.now()
     const settle = () => wait(Math.max(0, MIN_LOADING_MS - (performance.now() - started)))
     setStatus({ kind: 'sending' })
+
+    try {
+      const apiRes = await fetch(apiUrl('/api/leads'), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          kind: 'booking',
+          name: v('name'),
+          email: v('email'),
+          phone: v('phone') || undefined,
+          trip: trip.name,
+          departure: v('departure'),
+          room: v('room'),
+          travellers,
+          estimatedTotal: `from ${money(travellers * trip.price)}`,
+          message: v('message') || undefined,
+          source: window.location.href,
+        }),
+      })
+      if (apiRes.ok) {
+        await settle()
+        setStatus({ kind: 'sent', name: v('name'), email: v('email'), viaEmail: false })
+        form.reset()
+        setTravellers(2)
+        return
+      }
+    } catch {
+      /* API offline locally or unreachable: fall through to Web3Forms / mailto */
+    }
 
     if (!ACCESS_KEY) {
       // Not connected yet: hand the request to the visitor's email app, ready to send.

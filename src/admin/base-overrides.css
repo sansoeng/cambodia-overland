@@ -1,0 +1,725 @@
+/* ============================================================================
+   Admin chrome mapped onto Base
+   These rules sit after admin.css, so they win at equal specificity.
+   ========================================================================== */
+
+/* ---- shell / sidebar ---- */
+.adm-app .adm-sidebar { background: var(--base-black); }
+
+.adm-app .adm-sidebar-brand { padding: 24px 20px 20px; border-bottom-color: var(--base-border-inverse, rgb(255 255 255 / 0.14)); }
+
+.adm-app .adm-wordmark { font-size: 24px; font-weight: 700; line-height: 1; letter-spacing: -0.03em; }
+.adm-app .adm-wordmark small {
+  margin-top: 6px;
+  font-family: var(--base-font);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: rgb(255 255 255 / 0.6);
+}
+
+.adm-app .adm-nav { padding: 16px 12px 24px; }
+.adm-app .adm-nav-label {
+  margin: 20px 12px 8px;
+  font-family: var(--base-font);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: rgb(255 255 255 / 0.5);
+}
+
+.adm-app .adm-nav-link {
+  gap: 12px;
+  min-height: 44px;
+  padding: 10px 12px;
+  border-radius: var(--base-radius-sm);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 20px;
+  color: rgb(255 255 255 / 0.72);
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+.adm-app .adm-nav-link + .adm-nav-link { border-top: 0; }
+.adm-app .adm-nav-link:hover { background: rgb(255 255 255 / 0.1); color: var(--base-white); }
+.adm-app .adm-nav-link.is-active { background: var(--base-white); color: var(--base-black); }
+.adm-app .adm-nav-link.is-active .adm-nav-icon { color: var(--base-black); }
+.adm-app .adm-nav-icon { width: 20px; height: 20px; color: rgb(255 255 255 / 0.72); }
+.adm-app .adm-nav-count {
+  font-family: var(--base-font);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: rgb(255 255 255 / 0.6);
+}
+.adm-app .adm-nav-link.is-active .adm-nav-count { color: var(--base-content-secondary); }
+
+.adm-app .adm-sidebar-foot { border-top-color: rgb(255 255 255 / 0.14); padding: 16px; }
+.adm-app .adm-user-email { font-size: 14px; font-weight: 500; line-height: 20px; }
+.adm-app .adm-user-role { font-size: 12px; line-height: 16px; color: rgb(255 255 255 / 0.6); }
+
+/* ---- topbar / page header ---- */
+.adm-app .adm-topbar {
+  gap: 16px;
+  padding: 0 24px;
+  height: 64px;
+  border-bottom: 1px solid var(--base-border);
+  background: var(--base-white);
+}
+.adm-app .adm-crumbs { font-size: 14px; line-height: 20px; color: var(--base-content-tertiary); }
+.adm-app .adm-crumbs b { font-weight: 500; color: var(--base-content); }
+.adm-app .adm-live {
+  padding: 4px 10px;
+  border: 0;
+  border-radius: var(--base-radius-pill);
+  background: var(--base-green-50);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--base-green-700);
+}
+
+.adm-app .adm-main { padding: 32px; }
+@media (max-width: 720px) { .adm-app .adm-main { padding: 20px 16px; } }
+
+.adm-app .adm-page { gap: 32px; }
+.adm-app .adm-page-head { padding-bottom: 24px; border-bottom: 1px solid var(--base-border); }
+.adm-app .adm-eyebrow {
+  font-family: var(--base-font);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--base-content-tertiary);
+}
+.adm-app .adm-eyebrow em { color: var(--base-accent); font-style: normal; }
+.adm-app .adm-page .adm-title,
+.adm-app .adm-page-head .adm-title {
+  margin: 8px 0 0;
+  font-size: 44px;
+  font-weight: 700 !important;
+  line-height: 52px;
+  letter-spacing: -0.03em;
+}
+.adm-app .adm-page .adm-title--sm,
+.adm-app .adm-page-head .adm-title--sm { font-size: 32px; line-height: 40px; font-weight: 700 !important; }
+.adm-app .adm-sub { margin: 12px 0 0; font-size: 16px; line-height: 24px; color: var(--base-content-secondary); }
+.adm-app .adm-actions { gap: 8px; }
+
+/* ---- cards ---- */
+.adm-app .adm-card {
+  padding: 24px;
+  border: 1px solid var(--base-border);
+  border-radius: var(--base-radius-lg);
+  background: var(--base-white);
+}
+.adm-app .adm-card--flush { padding: 0; }
+.adm-app .adm-card--dark { border-color: var(--base-black); background: var(--base-black); color: var(--base-white); }
+.adm-app .adm-card-head { margin-bottom: 16px; padding-bottom: 16px; border-bottom: 1px solid var(--base-divider); }
+.adm-app .adm-card-title { font-size: 18px; font-weight: 500; line-height: 24px; letter-spacing: 0; }
+.adm-app .adm-card-meta {
+  font-family: var(--base-font);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--base-content-tertiary);
+}
+
+/* ---- buttons ---- */
+.adm-app .adm-btn {
+  height: var(--base-control-md);
+  padding: 0 16px;
+  border: 0;
+  border-radius: var(--base-radius-sm);
+  font-family: var(--base-font);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 20px;
+  gap: 8px;
+  transform: none;
+}
+.adm-app .adm-btn:hover { transform: none; }
+.adm-app .adm-btn:active { transform: scale(0.985); }
+.adm-app .adm-btn:focus-visible { outline: none; box-shadow: var(--base-shadow-focus); }
+.adm-app .adm-btn:disabled { opacity: 1; background: var(--base-surface-disabled); color: var(--base-content-disabled); }
+
+.adm-app .adm-btn--primary { background: var(--base-black); color: var(--base-white); }
+.adm-app .adm-btn--primary:hover { background: #262626; }
+.adm-app .adm-btn--secondary { background: var(--base-surface); color: var(--base-content); }
+.adm-app .adm-btn--secondary:hover { background: var(--base-surface-hover); color: var(--base-content); }
+.adm-app .adm-btn--ghost { background: transparent; color: var(--base-content); }
+.adm-app .adm-btn--ghost:hover { background: rgb(0 0 0 / 0.06); color: var(--base-content); }
+.adm-app .adm-btn--danger { background: var(--base-negative); color: var(--base-white); }
+.adm-app .adm-btn--danger:hover { background: #c50f2f; color: var(--base-white); }
+.adm-app .adm-btn--dark-ghost { background: transparent; border: 0; color: rgb(255 255 255 / 0.8); }
+.adm-app .adm-btn--dark-ghost:hover { background: rgb(255 255 255 / 0.12); color: var(--base-white); }
+.adm-app .adm-btn--sm { height: var(--base-control-sm); padding: 0 12px; font-size: 14px; line-height: 16px; }
+.adm-app .adm-btn__arrow { font-family: var(--base-font); font-size: 14px; opacity: 1; }
+
+/* ---- forms ---- */
+.adm-app .adm-field { gap: 8px; }
+.adm-app .adm-label {
+  font-family: var(--base-font);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 16px;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--base-content);
+}
+.adm-app .adm-label b { color: var(--base-negative); font-weight: 500; }
+.adm-app .adm-hint { font-size: 12px; line-height: 20px; color: var(--base-content-tertiary); }
+
+.adm-app .adm-input,
+.adm-app .adm-select,
+.adm-app .adm-textarea {
+  min-height: var(--base-control-md);
+  padding: 12px 16px;
+  border: 0;
+  border-radius: var(--base-radius-sm);
+  background-color: var(--base-surface);
+  color: var(--base-content);
+  font-size: 16px;
+  line-height: 24px;
+  box-shadow: none;
+}
+.adm-app .adm-input:hover:not(:disabled),
+.adm-app .adm-select:hover:not(:disabled),
+.adm-app .adm-textarea:hover:not(:disabled) { background-color: var(--base-surface-hover); }
+.adm-app .adm-input:focus,
+.adm-app .adm-select:focus,
+.adm-app .adm-textarea:focus {
+  border: 0;
+  background-color: var(--base-surface);
+  box-shadow: inset 0 0 0 3px var(--base-focus);
+}
+.adm-app .adm-input::placeholder,
+.adm-app .adm-textarea::placeholder { color: var(--base-content-tertiary); }
+.adm-app .adm-textarea { min-height: 96px; padding: 16px; }
+.adm-app .adm-select {
+  padding-right: 40px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-position: right 12px center;
+  background-size: 20px;
+}
+
+.adm-app .adm-toggle { font-size: 16px; line-height: 24px; gap: 10px; }
+.adm-app .adm-toggle-track {
+  width: 48px;
+  height: 28px;
+  border: 0;
+  background: var(--base-gray-300);
+}
+.adm-app .adm-toggle-track::after {
+  top: 2px;
+  left: 2px;
+  width: 24px;
+  height: 24px;
+  background: var(--base-white);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.2);
+}
+.adm-app .adm-toggle[aria-pressed="true"] .adm-toggle-track { background: var(--base-black); border: 0; }
+.adm-app .adm-toggle[aria-pressed="true"] .adm-toggle-track::after { transform: translateX(20px); }
+
+/* ---- badges ---- */
+.adm-app .adm-badge {
+  gap: 6px;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: var(--base-radius-xs);
+  font-family: var(--base-font);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.adm-app .adm-badge--slate { background: var(--base-surface-disabled); color: #5e5e5e; }
+.adm-app .adm-badge--green { background: var(--base-green-50); color: var(--base-green-600); }
+.adm-app .adm-badge--amber { background: var(--base-yellow-50); color: var(--base-yellow-700); }
+.adm-app .adm-badge--red { background: var(--base-red-50); color: var(--base-red-600); }
+.adm-app .adm-badge--blue { background: var(--base-blue-50); color: var(--base-blue-500); }
+
+/* ---- toolbar / tables ---- */
+.adm-app .adm-toolbar {
+  gap: 12px;
+  padding: 12px 16px;
+  border: 1px solid var(--base-border);
+  border-radius: var(--base-radius-lg);
+  background: var(--base-white);
+}
+.adm-app .adm-toolbar .adm-input,
+.adm-app .adm-toolbar .adm-select {
+  min-height: var(--base-control-sm);
+  height: var(--base-control-sm);
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--base-radius-sm);
+  background-color: var(--base-gray-50);
+}
+.adm-app .adm-toolbar .adm-input:focus,
+.adm-app .adm-toolbar .adm-select:focus { background-color: var(--base-surface); box-shadow: inset 0 0 0 3px var(--base-focus); }
+.adm-app .adm-toolbar-count {
+  font-family: var(--base-font);
+  font-size: 12px;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--base-content-tertiary);
+}
+
+.adm-app .adm-table-wrap { border: 1px solid var(--base-border); border-radius: var(--base-radius-lg); background: var(--base-white); }
+.adm-app .adm-table thead { background: var(--base-gray-50); }
+.adm-app .adm-table th {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--base-border);
+  font-family: var(--base-font);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--base-content-secondary);
+}
+.adm-app .adm-table td { padding: 16px; border-bottom: 1px solid var(--base-divider); font-size: 14px; line-height: 20px; }
+.adm-app .adm-table tbody tr:hover { background: var(--base-gray-50); }
+.adm-app .adm-table-title { font-size: 16px; font-weight: 500; line-height: 20px; }
+.adm-app .adm-table-title:hover { color: var(--base-accent); }
+.adm-app .adm-table-excerpt { margin-top: 4px; font-size: 14px; line-height: 20px; color: var(--base-content-tertiary); }
+.adm-app .adm-slug { font-family: var(--base-font-mono); font-size: 12px; color: var(--base-content-secondary); }
+.adm-app .adm-date { font-family: var(--base-font); font-size: 14px; color: var(--base-content-tertiary); }
+.adm-app .adm-row-actions { gap: 4px; }
+
+/* ---- stats ---- */
+.adm-app .adm-stat {
+  min-height: 132px;
+  padding: 20px;
+  border: 1px solid var(--base-border);
+  border-radius: var(--base-radius-lg);
+  background: var(--base-white);
+  gap: 8px;
+}
+.adm-app .adm-stat--dark { border-color: var(--base-black); background: var(--base-black); color: var(--base-white); }
+.adm-app .adm-stat-label {
+  font-family: var(--base-font);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--base-content-tertiary);
+}
+.adm-app .adm-stat--dark .adm-stat-label { color: rgb(255 255 255 / 0.6); }
+.adm-app .adm-stat-value { font-size: 44px; font-weight: 700; line-height: 52px; letter-spacing: -0.03em; }
+.adm-app .adm-stat-hint { font-family: var(--base-font); font-size: 12px; letter-spacing: 0; color: var(--base-content-tertiary); }
+.adm-app .adm-stat--dark .adm-stat-hint { color: rgb(255 255 255 / 0.6); }
+
+/* ---- quick links / lists ---- */
+.adm-app .adm-quick-grid { gap: 1px; border: 1px solid var(--base-border); border-radius: var(--base-radius-lg); background: var(--base-border); }
+.adm-app .adm-quick { min-height: 64px; padding: 16px; background: var(--base-white); }
+.adm-app .adm-quick:hover { background: var(--base-gray-50); }
+.adm-app .adm-quick-name { font-size: 16px; font-weight: 500; line-height: 20px; gap: 12px; }
+.adm-app .adm-quick-icon { width: 24px; font-family: var(--base-font); font-size: 16px; color: var(--base-content-tertiary); }
+.adm-app .adm-quick-count { font-family: var(--base-font); font-size: 12px; color: var(--base-content-secondary); }
+
+.adm-app .adm-list-row { padding: 16px 0; border-bottom: 1px solid var(--base-divider); }
+.adm-app .adm-list-title { font-size: 16px; font-weight: 500; line-height: 20px; }
+.adm-app .adm-list-meta { margin-top: 2px; font-family: var(--base-font); font-size: 12px; letter-spacing: 0; color: var(--base-content-tertiary); }
+.adm-app .adm-list-aside { font-family: var(--base-font); font-size: 12px; letter-spacing: 0; color: var(--base-content-tertiary); }
+
+/* ---- banners ---- */
+.adm-app .adm-banner {
+  padding: 12px 16px;
+  border: 0;
+  border-radius: var(--base-radius-lg);
+  font-size: 14px;
+  line-height: 20px;
+}
+.adm-app .adm-banner--info { background: var(--base-blue-50); color: var(--base-blue-700); }
+.adm-app .adm-banner--success { background: var(--base-green-50); color: var(--base-green-700); }
+.adm-app .adm-banner--error { background: var(--base-red-50); color: var(--base-red-700); }
+.adm-app .adm-banner--warning { background: var(--base-yellow-50); color: var(--base-yellow-700); }
+.adm-app .adm-banner strong { font-weight: 500; }
+
+/* ---- tabs ---- */
+.adm-app .adm-tabs { gap: 4px; border-bottom: 1px solid var(--base-border); }
+.adm-app .adm-tab {
+  height: 48px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: var(--base-radius-sm) var(--base-radius-sm) 0 0;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--base-content-secondary);
+  letter-spacing: 0;
+  text-transform: none;
+}
+.adm-app .adm-tab:hover { color: var(--base-content); background: var(--base-gray-50); }
+.adm-app .adm-tab.is-active { color: var(--base-content); }
+.adm-app .adm-tab.is-active::after { background: var(--base-black); height: 3px; }
+
+/* ---- modal ---- */
+.adm-app .adm-modal-backdrop { background: rgb(0 0 0 / 0.5); }
+.adm-app .adm-modal {
+  border-radius: var(--base-radius-lg);
+  background: var(--base-white);
+  box-shadow: var(--base-shadow-3);
+}
+.adm-app .adm-modal-head { padding: 20px 24px; border-bottom: 1px solid var(--base-border); }
+.adm-app .adm-modal-title { font-size: 24px; font-weight: 700; line-height: 32px; letter-spacing: -0.02em; }
+.adm-app .adm-modal-body { padding: 24px; }
+
+/* ---- empty / loading ---- */
+.adm-app .adm-empty {
+  padding: 64px 24px;
+  border: 0;
+  border-radius: var(--base-radius-lg);
+  background: var(--base-gray-50);
+}
+.adm-app .adm-empty-title { font-size: 18px; font-weight: 500; line-height: 24px; }
+.adm-app .adm-empty-copy { font-size: 14px; line-height: 20px; color: var(--base-content-secondary); }
+.adm-app .adm-loading { font-size: 14px; color: var(--base-content-tertiary); }
+
+/* ---- file drop ---- */
+.adm-app .adm-dropzone {
+  padding: 32px 24px;
+  border: 2px dashed var(--base-border-strong);
+  border-radius: var(--base-radius-lg);
+  background: var(--base-gray-50);
+}
+.adm-app .adm-dropzone:hover { border-color: var(--base-accent); background: var(--base-blue-50); }
+.adm-app .adm-dropzone-title { font-size: 16px; font-weight: 500; line-height: 20px; }
+.adm-app .adm-dropzone-copy { font-size: 14px; line-height: 20px; color: var(--base-content-secondary); }
+
+/* ---- media / sub cards ---- */
+.adm-app .adm-subcard { border: 1px solid var(--base-border); border-radius: var(--base-radius-lg); background: var(--base-white); }
+.adm-app .adm-media-frame { border-radius: var(--base-radius-sm); background: var(--base-gray-100); }
+.adm-app .adm-media-name { font-size: 14px; font-weight: 500; }
+.adm-app .adm-media-meta { font-size: 12px; color: var(--base-content-tertiary); }
+
+/* ---- login ---- */
+
+/* ---- login (Base card + display heading) ---- */
+.adm-app .adm-login-card {
+  max-width: 440px;
+  padding: 32px;
+  border-radius: var(--base-radius-lg);
+  background: var(--base-white);
+  box-shadow: var(--base-shadow-2), inset 0 0 0 1px var(--base-border);
+}
+.adm-app .adm-login-aside { background: var(--base-black); }
+.adm-app .adm-login-kicker {
+  font-family: var(--base-font);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgb(255 255 255 / 0.55);
+}
+.adm-app.adm-login .adm-login-title {
+  font-size: 52px;
+  font-weight: 700 !important;
+  line-height: 64px;
+  letter-spacing: -0.03em;
+  color: var(--base-white);
+}
+.adm-app.adm-login .adm-login-form-title {
+  font-size: 32px;
+  font-weight: 700 !important;
+  line-height: 40px;
+  letter-spacing: -0.02em;
+}
+.adm-app .adm-login-form-copy { margin-top: 8px; font-size: 16px; line-height: 24px; color: var(--base-content-secondary); }
+.adm-app .adm-login-foot {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--base-divider);
+  font-family: var(--base-font);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--base-content-tertiary);
+}
+.adm-app .adm-login-aside .adm-login-foot { border-top-color: rgb(255 255 255 / 0.16); color: rgb(255 255 255 / 0.55); }
+
+/* ---- login phone field (shared form card) ---- */
+.adm-app .qf-field {
+  position: relative;
+  display: block;
+  padding: 1.75rem 1.1rem 0.72rem;
+  border-radius: var(--radius);
+  background: rgb(17 17 17 / 0.05);
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+.adm-app .qf-field:focus-within {
+  background: rgb(17 17 17 / 0.072);
+  box-shadow: inset 0 0 0 1.5px rgb(17 17 17 / 0.4);
+}
+.adm-app .qf-field.is-invalid {
+  background: rgb(179 38 30 / 0.07);
+  box-shadow: inset 0 0 0 1.5px #b3261e;
+}
+.adm-app .qf-field.is-invalid:focus-within {
+  background: rgb(179 38 30 / 0.09);
+  box-shadow: inset 0 0 0 2px #b3261e;
+}
+.adm-app .qf-field.is-invalid .qf-label,
+.adm-app .qf-field.is-invalid .qf-input { color: #b3261e; }
+.adm-app .qf-field.is-invalid .qf-input::placeholder { color: rgb(179 38 30 / 0.55); }
+.adm-app .qf-field:has(.qf-input):not(:has(textarea)) {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 84px;
+}
+.adm-app .qf-label {
+  position: absolute;
+  top: 0.78rem;
+  left: 1.1rem;
+  right: 1.1rem;
+  font-family: var(--adm-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: rgb(17 17 17 / 0.6);
+  pointer-events: none;
+}
+.adm-app .qf-input {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  font-family: var(--base-font);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.45;
+  color: #111;
+  outline: none;
+  appearance: none;
+}
+.adm-app .qf-input:focus-visible { outline: none; }
+.adm-app .qf-input::placeholder { color: rgb(17 17 17 / 0.38); }
+
+/* Login phone field: focus (including the autofocus on page entry) uses the Base blue 3px inset stroke. */
+.adm-app .qf-field:not(.is-invalid):focus-within {
+  background: rgb(17 17 17 / 0.05);
+  box-shadow: inset 0 0 0 3px var(--base-focus);
+}
+
+/* ---- login (Group 2 layout, compact form content) ----
+   White full-page login: an inset, rounded black photo panel on the left (645/1440 of the frame) and a
+   right-hand form block, with the layout following the 1440x870 reference via the --a scale unit. Only the
+   sign-in content keeps the earlier compact sizes (32px title, 15px copy, 84px field, 52px button). */
+.adm-app.adm-auth {
+  --a: min(calc(100vw / 1440), 1.3333px);
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  min-height: 100svh;
+  background: #fff;
+  color: #111;
+  font-family: var(--base-font);
+}
+.adm-app .adm-auth-shell {
+  display: flex;
+  gap: calc(96 * var(--a));
+  width: 100%;
+  max-width: calc(1440 * var(--a));
+  min-height: 100svh;
+  padding: calc(20 * var(--a));
+  box-sizing: border-box;
+}
+.adm-app .adm-auth-media {
+  position: relative;
+  flex: 0 0 calc(645 * var(--a));
+  min-height: calc(100svh - 40 * var(--a));
+  overflow: hidden;
+  border-radius: calc(20 * var(--a));
+  background: #000;
+}
+.adm-app .adm-auth-main {
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: calc(34 * var(--a));
+}
+.adm-app .adm-auth-panel { width: 390px; max-width: 100%; }
+.adm-app .adm-auth-title {
+  margin: 0;
+  font-family: var(--base-font);
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: #111;
+}
+.adm-app .adm-auth-copy {
+  margin: 8px 0 0;
+  font-family: var(--base-font);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.55;
+  color: rgb(17 17 17 / 0.55);
+}
+.adm-app .adm-auth-form {
+  display: flex;
+  flex-direction: column;
+  margin-top: calc(64 * var(--a));
+}
+.adm-app .adm-auth-form .adm-login-cta {
+  margin-top: calc(32 * var(--a));
+}
+.adm-app .adm-auth-alert {
+  margin: 0 0 16px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  background: rgb(179 38 30 / 0.07);
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #b3261e;
+}
+.adm-app .adm-auth-error {
+  margin: 8px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #b3261e;
+}
+.adm-app .adm-auth-copy--host { margin-top: 24px; }
+
+@media (max-width: 1023px) {
+  .adm-app.adm-auth { --a: 1px; display: block; }
+  .adm-app .adm-auth-shell {
+    flex-direction: column;
+    gap: 0;
+    max-width: none;
+    padding: 16px;
+  }
+  .adm-app .adm-auth-media {
+    flex: none;
+    width: 100%;
+    height: clamp(220px, 54vw, 340px);
+    min-height: 0;
+    border-radius: 20px;
+  }
+  .adm-app .adm-auth-main { display: block; padding: 32px 4px 24px; }
+  .adm-app .adm-auth-panel { width: 100%; max-width: 390px; margin: 0 auto; }
+  .adm-app .adm-auth-form { margin-top: 40px; }
+  .adm-app .adm-auth-form .adm-login-cta { margin-top: 24px; }
+}
+
+/* ArrowButton (fg-btn) skin used by the login CTA — matches BCE's primary button. */
+.adm-app .fg-btn {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  height: 32px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 4px !important;
+  background: transparent !important;
+  color: var(--btn-fg, #111) !important;
+  font-family: var(--adm-mono);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  vertical-align: middle;
+  cursor: pointer;
+  transform: none !important;
+  box-shadow: none !important;
+  transition: color 0.4s ease 0.2s, border-color 0.3s cubic-bezier(0, 0.25, 0, 1) calc(0.3s / 1.8);
+}
+.adm-app .fg-btn:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.adm-app .fg-btn::before,
+.adm-app .fg-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.adm-app .fg-btn::before {
+  background: var(--btn-bg);
+  border: 1px solid var(--btn-border, transparent);
+  transform: scale(1);
+  transition: transform 0.3s cubic-bezier(0, 0.25, 0, 1) calc(0.3s / 1.8), border-color 0.2s ease;
+}
+.adm-app .fg-btn::after {
+  background: var(--btn-bg-hover);
+  border: 1px solid var(--btn-border-hover, var(--btn-bg-hover));
+  transform: translateY(calc(100% + 1px));
+  transition: transform 0.3s cubic-bezier(0.9, 0, 1, 1);
+}
+.adm-app .fg-btn > * { position: relative; z-index: 1; }
+.adm-app .fg-btn .fg-btn-label { display: block; height: 14px; overflow: hidden; }
+.adm-app .fg-btn .fg-btn-line { display: block; height: 14px; line-height: 14px; white-space: nowrap; transition: none; }
+.adm-app .fg-btn .fg-btn-arrow {
+  order: 2;
+  flex: none;
+  width: 12px;
+  height: 10px;
+  margin-right: 0;
+  margin-left: 8px;
+  overflow: visible;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.adm-app .fg-btn .fg-btn-arrow path { stroke-dasharray: 18.5 0.1; }
+.adm-app .fg-btn .fg-btn-arrow rect { stroke-dasharray: 11.1213 11.2213; stroke-dashoffset: 0; }
+@media (hover: hover) {
+  .adm-app .fg-btn:hover {
+    color: var(--btn-fg-hover) !important;
+    background: transparent !important;
+    border-color: transparent !important;
+    transform: none !important;
+    box-shadow: none !important;
+  }
+  .adm-app .fg-btn:hover::before {
+    transform: scale(0.9);
+    border-color: transparent;
+    transition-delay: 0s;
+    transition-timing-function: cubic-bezier(0.9, 0, 1, 1);
+  }
+  .adm-app .fg-btn:hover::after {
+    transform: translateY(0);
+    transition-delay: calc(0.3s / 1.8);
+    transition-timing-function: cubic-bezier(0, 0.25, 0, 1);
+  }
+  .adm-app .fg-btn:hover .fg-btn-line { transform: none; }
+  .adm-app .fg-btn:hover .fg-btn-arrow { transform: translateX(2px); }
+  .adm-app .fg-btn:hover .fg-btn-arrow path { stroke-dasharray: 18.5 0.1; }
+  .adm-app .fg-btn:hover .fg-btn-arrow rect { stroke-dasharray: 11.1213 11.2213; stroke-dashoffset: 0; }
+}
+/* The phone field is already the site's light-grey qf-field card, so the submit must not share that fill or the
+   120px tile height: give it the black form-send skin at a normal control height (label left, arrow right).
+   Hover floods the site's light grey (#f3f3f3) instead of white. */
+.adm-app .fg-btn.adm-login-cta {
+  --btn-bg: var(--base-black);
+  --btn-border: var(--base-black);
+  --btn-fg: var(--base-white);
+  --btn-bg-hover: #f3f3f3;
+  --btn-border-hover: transparent;
+  --btn-fg-hover: var(--base-black);
+  width: 100%;
+  height: 52px !important;
+  min-height: 52px !important;
+  padding: 0 18px;
+  border-radius: var(--radius) !important;
+  justify-content: space-between;
+}
