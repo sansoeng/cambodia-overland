@@ -109,7 +109,7 @@ export const SCHEMAS: Record<string, ContentSchema> = {
         id: 'stories',
         title: 'Stories & Plan a trip',
         hint: 'Journal heading and the full-width trip planning banner near the footer.',
-        keys: ['storiesHeading', 'planTitle', 'planIntro', 'planCover'],
+        keys: ['storiesHeading', 'planTitle', 'planIntro', 'planCover', 'planVideo'],
       },
     ],
     fields: [
@@ -154,7 +154,22 @@ export const SCHEMAS: Record<string, ContentSchema> = {
       { key: 'storiesHeading', label: 'Stories section heading', type: 'text' },
       { key: 'planTitle', label: 'Plan a trip title', type: 'text' },
       { key: 'planIntro', label: 'Plan a trip message', type: 'textarea', rows: 3, wide: true },
-      { key: 'planCover', label: 'Plan a trip background photo', type: 'image', aspect: '16 / 9', wide: true },
+      {
+        key: 'planCover',
+        label: 'Plan a trip poster photo',
+        type: 'image',
+        aspect: '9 / 16',
+        wide: true,
+        hint: 'Shown while the background video loads and when reduced motion is on.',
+      },
+      {
+        key: 'planVideo',
+        label: 'Plan a trip background video',
+        type: 'video',
+        aspect: '9 / 16',
+        wide: true,
+        hint: 'Muted clip that loops behind the trip planning message. Automatically optimised on upload.',
+      },
     ],
   },
 

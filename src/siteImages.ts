@@ -85,7 +85,11 @@ export const images = {
     tuolSleng: a('blog-guide-tuol-sleng.webp'),
   },
 
-  /* Home — Plan a trip full-width photo */
+  /* Home — Plan a trip full-width cover: muted looping video over a poster photo (poster shown while it loads) */
+  planVideo: {
+    preview: a('video/plan-preview.mp4'),
+    previewMobile: a('video/plan-preview-mobile.mp4'),
+  },
   planCover: a('plan-cover.webp'),
 
   /* Tour packages page (#/tours) — banner photo */

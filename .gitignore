@@ -23,6 +23,8 @@ logs/
 /.opencode-skills/
 *.mov
 *.mp4
+!public/assets/video/plan-preview.mp4
+!public/assets/video/plan-preview-mobile.mp4
 
 # wrangler / Cloudflare local state
 .wrangler/

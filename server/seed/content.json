@@ -1,5 +1,5 @@
 {
-  "exportedAt": "2026-12-18T07:04:55.381Z",
+  "exportedAt": "2026-12-20T11:56:35.108Z",
   "documents": [
     {
       "type": "homepage",
@@ -29,7 +29,8 @@
         "storiesHeading": "Stories from the road",
         "planTitle": "Plan a trip",
         "planIntro": "Our Siem Reap–based travel specialists craft every journey with care, shaping seamless experiences from the first conversation to your return home.",
-        "planCover": "/assets/plan-cover.webp"
+        "planCover": "/assets/plan-cover.webp",
+        "planVideo": "/assets/video/plan-preview.mp4"
       }
     },
     {

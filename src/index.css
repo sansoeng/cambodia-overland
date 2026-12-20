@@ -951,31 +951,27 @@ html.lenis { scroll-behavior: auto; }
 @media (min-width: 1920px) { .plan, .footer, .community, .purpose { --r: calc(100vw / 192); } }
 
 .plan { position: relative; isolation: isolate; width: 100%; }
-.plan__expander { display: flex; align-items: flex-end; width: 100%; aspect-ratio: 390 / 840; padding: calc(4 * var(--r)) 0; }
+/* The cover fills exactly one screen at every size so the banner never runs taller than the viewport. */
+.plan__expander { display: flex; align-items: flex-end; width: 100%; height: 100vh; height: 100svh; padding: calc(4 * var(--r)) 0; }
 .plan__container, .footer__container { width: calc(100% - 3.2 * var(--r)); margin: 0 auto; }
 .plan__container { display: grid; grid-template-columns: repeat(4, 1fr); column-gap: calc(1.6 * var(--r)); }
 .plan__content { grid-column: span 4; display: flex; flex-direction: column; gap: calc(3.2 * var(--r)); color: var(--color-background-alt); }
 .plan__text { max-width: 380px; margin: 0; font: 500 var(--fs-lead)/1.3 var(--font-medium); letter-spacing: -.01em; }
 .plan__cover { position: absolute; inset: 0; z-index: -1; overflow: hidden; background: color-mix(in srgb, var(--color-background-alt) 72%, transparent); }
 .plan__cover::before { content: ''; position: absolute; inset: 0; z-index: 1; opacity: .5; background: linear-gradient(#0000 45%, #000 100%); }
-.plan__cover img { display: block; width: 100%; height: 112%; margin-top: -6%; object-fit: cover; }
-/* Phones and tablets show the photo at full height and the copy fills most of it: crop the bright sky away
-   from the bottom edge and let the shade reach the top so every paragraph stays legible. */
+.plan__cover video, .plan__cover img { display: block; width: 100%; height: 112%; margin-top: -6%; object-fit: cover; object-position: 50% 55%; }
+/* Phones and tablets: let the shade reach the top so every paragraph stays legible over the portrait cover. */
 @media (max-width: 1023px) {
-  .plan__cover img { scale: 1.35; transform-origin: 50% 100%; }
+  .plan__cover video, .plan__cover img { object-position: 50% 50%; }
   .plan__cover::before { background: linear-gradient(rgb(0 0 0 / .45), #000 100%); }
 }
-/* Tablets: the tall phone-portrait shape would make the banner taller than the screen. */
-@media (min-width: 600px) and (max-width: 1023px) {
-  .plan__expander { aspect-ratio: 4 / 5; }
-}
 @media (min-width: 1024px) {
-  .plan__expander { aspect-ratio: 1440 / 1270; padding: calc(8 * var(--r)) 0; }
+  .plan__expander { padding: calc(8 * var(--r)) 0; }
   .plan__container { grid-template-columns: repeat(12, 1fr); }
   .plan__content { grid-column: 7 / -1; }
 }
 @media (min-width: 1920px) {
-  .plan__expander { aspect-ratio: 1920 / 1700; padding: calc(10 * var(--r)) 0; }
+  .plan__expander { padding: calc(10 * var(--r)) 0; }
   .plan__container { column-gap: calc(2.4 * var(--r)); }
   .plan__content { gap: calc(4.2 * var(--r)); }
 }

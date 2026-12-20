@@ -29,6 +29,7 @@ export const DEFAULT_HOMEPAGE = {
   planIntro:
     'Our Siem Reap–based travel specialists craft every journey with care, shaping seamless experiences from the first conversation to your return home.',
   planCover: images.planCover,
+  planVideo: images.planVideo.preview,
 }
 
 export const homeCopy = { ...DEFAULT_HOMEPAGE }

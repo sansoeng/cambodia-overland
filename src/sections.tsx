@@ -292,17 +292,36 @@ export function Stories() {
 
 /* ------------------------------------------------------------------ Plan your trip */
 
-/** Tengile MalaMala full-bleed "Plan a trip" cover: a short text-only introduction over a parallax image and dark bottom gradient. */
+/** Tengile MalaMala full-bleed "Plan a trip" cover: a short text-only introduction over a parallax background video (poster image while it loads) and dark bottom gradient. */
 export function PlanTrip() {
   const ref = useRef<HTMLElement>(null)
+  const video = useRef<HTMLVideoElement>(null)
+  const poster = homeCopy.planCover || images.planCover
+  const mobile = typeof window !== 'undefined' && window.matchMedia('(max-width: 760px)').matches
+  /* Use the lighter mobile encode for the built-in video; a custom video from the CMS plays everywhere. */
+  const videoSrc = homeCopy.planVideo && homeCopy.planVideo !== images.planVideo.preview
+    ? homeCopy.planVideo
+    : (mobile ? images.planVideo.previewMobile : images.planVideo.preview)
   useLayoutEffect(() => {
     const sec = ref.current
     if (!sec || reduced()) return
     const ctx = gsap.context(() => {
-      gsap.fromTo('.plan__cover img', { yPercent: -6 }, { yPercent: 6, ease: 'none', scrollTrigger: { trigger: sec, start: 'top bottom', end: 'bottom top', scrub: true } })
+      gsap.fromTo('.plan__cover video', { yPercent: -6 }, { yPercent: 6, ease: 'none', scrollTrigger: { trigger: sec, start: 'top bottom', end: 'bottom top', scrub: true } })
     }, sec)
     return () => ctx.revert()
   }, [])
+  /* Load and play the loop only when the banner approaches the viewport; reduced motion keeps the poster still. */
+  useEffect(() => {
+    const el = video.current
+    if (!el || reduced()) return
+    el.muted = true
+    const io = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) el.play().catch(() => {})
+      else el.pause()
+    }, { rootMargin: '240px 0px' })
+    io.observe(el)
+    return () => { io.disconnect(); el.pause() }
+  }, [videoSrc])
   return (
     <section className="plan" id="plan" ref={ref} aria-label="Plan a trip">
       <div className="plan__expander">
@@ -312,7 +331,7 @@ export function PlanTrip() {
           </div>
         </div>
         <div className="plan__cover" aria-hidden="true">
-          <img src={homeCopy.planCover || images.planCover} alt="" loading="lazy" />
+          <video ref={video} key={videoSrc} src={videoSrc} poster={poster} muted loop playsInline preload="none" />
         </div>
       </div>
     </section>
