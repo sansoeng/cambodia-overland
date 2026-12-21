@@ -1,5 +1,5 @@
 {
-  "exportedAt": "2026-12-21T07:52:26.503Z",
+  "exportedAt": "2026-12-21T08:13:56.230Z",
   "documents": [
     {
       "type": "homepage",
@@ -53,40 +53,29 @@
           "name": "Lao",
           "fullName": "Hak Lao Chheuy",
           "role": "Founder & lead guide",
-          "bio": "Lao grew up in a farming village near the Thai border in Banteay Meanchey, studied under a tamarind tree and spent four years living at a Buddhist monastery in Sisophon. He moved to Siem Reap after high school, became a licensed tour guide in 2016, and later earned a Chevening Scholarship for a Master’s in Tourism Management at Bournemouth University. Through Cambodia Overland Travel, he shares the Cambodia he knows and loves — beyond the postcard of Angkor Wat.",
-          "image": "/assets/leader-lao.webp",
-          "facts": [
-            "Licensed tour guide in Siem Reap",
-            "Chevening Scholar",
-            "MSc Tourism Management, Bournemouth University"
-          ]
+          "bio": "Lao grew up in a village near the Thai border, became a licensed Siem Reap tour guide and earned a Chevening Scholarship to study tourism in Bournemouth. He founded Cambodia Overland Travel to share the Cambodia he loves.",
+          "image": "/assets/leader-lao.webp"
         },
         "founderMessage": {
           "eyebrow": "A message from founder Lao",
           "title": "“Travel with us, and you travel with Cambodia.”",
-          "text": "I grew up in a small farming village near the Thai border, where school was a long bike ride away and life was simple. Living at a monastery taught me to slow down and appreciate what I had. Moving to Siem Reap and becoming a tour guide changed my life — not because I left home behind, but because it let me share it.\n\nCambodia is so much more than Angkor Wat. It is the families who cook for you in the countryside, the villages on the Tonlé Sap, the long road across the Cardamom Mountains, and the young people building their futures here. When I started Cambodia Overland Travel, I wanted every trip to give something back to those places and people.\n\nThank you for travelling with us. We will plan every route ourselves, travel it with you, and make sure you leave with the same love for Cambodia that I have.",
-          "signature": "Lao\nFounder, Cambodia Overland Travel"
+          "text": "Every trip is planned by locals, travels every route we sell, and gives back to the communities we visit.",
+          "signature": "Lao — Founder"
         },
         "featuredNews": [
           {
             "source": "Cambodianess",
-            "date": "January 2024",
-            "title": "Social Media Trailblazer: Haklao’s Digital Campaign to Showcase Cambodia to the World",
-            "excerpt": "How a young Siem Reap tour guide used social media to share Cambodia’s destinations — and his Chevening journey to Bournemouth — with the world.",
+            "title": "Social Media Trailblazer: Haklao’s digital campaign",
             "url": "https://cambodianess.com/article/social-media-trailblazer-haklaos-digital-campaign-to-showcase-cambodia-to-the-world"
           },
           {
             "source": "Good Morning Cambodia",
-            "date": "October 2025",
-            "title": "Haklao Chheuy: a tour guide’s Cambodia beyond Angkor Wat",
-            "excerpt": "Lao joins the Good Morning Cambodia podcast to talk village life, the Cardamom Mountains, and a four-day Siem Reap itinerary that goes beyond the temples.",
+            "title": "Podcast: a tour guide’s Cambodia beyond Angkor Wat",
             "url": "https://gmcambodia.com/podcast-hub/haklao-chheuy/"
           },
           {
             "source": "Bournemouth University",
-            "date": "April 2022",
-            "title": "From Angkor Wat to Bournemouth – A Chevening Scholar’s Story",
-            "excerpt": "From a remote Cambodian village and a Buddhist monastery to a Chevening Scholarship in the UK — Lao’s first-person student story.",
+            "title": "From Angkor Wat to Bournemouth: a Chevening scholar’s story",
             "url": "https://microsites.bournemouth.ac.uk/student-blog/2022/04/14/from-angkor-wat-to-bournemouth-a-chevening-scholars-story/"
           }
         ],

@@ -9,9 +9,9 @@ import { DEFAULT_ABOUT } from './siteDefaults'
 import { mergeDefaults, registerContentType } from './contentStore'
 
 type TeamMember = { name: string; role: string; intro: string; img: string }
-type Founder = { eyebrow: string; name: string; fullName: string; role: string; bio: string; image: string; facts: string[] }
+type Founder = { eyebrow: string; name: string; fullName: string; role: string; bio: string; image: string }
 type FounderMessage = { eyebrow: string; title: string; text: string; signature: string }
-type NewsItem = { source: string; date: string; title: string; excerpt: string; url: string }
+type NewsItem = { source: string; title: string; url: string }
 
 const clone = <T,>(value: T): T => JSON.parse(JSON.stringify(value)) as T
 
@@ -206,49 +206,28 @@ export default function AboutPage() {
               <h2 id="ab-founder-title">{founder.name}</h2>
               <p className="ab__founder-role">{founder.fullName ? `${founder.fullName} · ${founder.role}` : founder.role}</p>
               <p className="ab__founder-bio">{founder.bio}</p>
-              {founder.facts?.length ? (
-                <ul className="ab__founder-facts">
-                  {founder.facts.map((fact, i) => <li key={i}>{fact}</li>)}
-                </ul>
+              <blockquote className="ab__founder-quote">
+                <p>{founderMessage.title}</p>
+                {founderMessage.text ? <span>{founderMessage.text}</span> : null}
+                {founderMessage.signature ? <cite>{founderMessage.signature}</cite> : null}
+              </blockquote>
+              {featuredNews.length ? (
+                <div className="ab__founder-press">
+                  <p className="eyebrow">In the news</p>
+                  <ul>
+                    {featuredNews.map((item, i) => (
+                      <li key={item.url || i}>
+                        <a href={item.url} target="_blank" rel="noopener noreferrer">
+                          <span>{item.source}</span>
+                          <strong>{item.title}</strong>
+                          <span aria-hidden="true">↗</span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               ) : null}
             </Reveal>
-          </div>
-        </section>
-
-        <section className="ab__message" aria-labelledby="ab-message-title">
-          <div className="ab__message-box">
-            <div className="ab__message-head">
-              <Reveal><p className="eyebrow">{founderMessage.eyebrow}</p></Reveal>
-              <Reveal delay={80}><h2 id="ab-message-title">{founderMessage.title}</h2></Reveal>
-            </div>
-            <Reveal className="ab__message-body" delay={140}>
-              {founderMessage.text.split(/\n\s*\n/).filter(Boolean).map((para, i) => <p key={i}>{para}</p>)}
-              {founderMessage.signature ? <p className="ab__message-sign">{founderMessage.signature}</p> : null}
-            </Reveal>
-          </div>
-        </section>
-
-        <section className="ab__news" aria-labelledby="ab-news-title">
-          <div className="ab__news-head">
-            <div>
-              <p className="eyebrow">In the news</p>
-              <Reveal><h2 id="ab-news-title">Featured stories</h2></Reveal>
-            </div>
-          </div>
-          <div className="ab__news-grid">
-            {featuredNews.map((item, i) => (
-              <Reveal key={item.url || i} delay={i * 90}>
-                <a className="ab__news-card" href={item.url} target="_blank" rel="noopener noreferrer">
-                  <span className="ab__news-meta">
-                    <span>{item.source}</span>
-                    {item.date ? <span>{item.date}</span> : null}
-                  </span>
-                  <h3>{item.title}</h3>
-                  {item.excerpt ? <p>{item.excerpt}</p> : null}
-                  <span className="ab__news-more">Read the story <span aria-hidden="true">↗</span></span>
-                </a>
-              </Reveal>
-            ))}
           </div>
         </section>
 

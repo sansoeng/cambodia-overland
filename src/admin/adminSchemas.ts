@@ -717,15 +717,8 @@ export const SCHEMAS: Record<string, ContentSchema> = {
           { key: 'name', label: 'Short name', type: 'text' },
           { key: 'fullName', label: 'Full name', type: 'text' },
           { key: 'role', label: 'Role', type: 'text' },
-          { key: 'bio', label: 'Short bio', type: 'textarea', rows: 4, wide: true },
+          { key: 'bio', label: 'Short bio', type: 'textarea', rows: 3, wide: true },
           { key: 'image', label: 'Portrait photo', type: 'image', aspect: '4 / 5', wide: true },
-          {
-            key: 'facts',
-            label: 'Highlights',
-            type: 'list',
-            itemLabel: 'highlight',
-            placeholder: 'e.g. Chevening Scholar',
-          },
         ],
       },
       {
@@ -734,16 +727,9 @@ export const SCHEMAS: Record<string, ContentSchema> = {
         type: 'group',
         fields: [
           { key: 'eyebrow', label: 'Small label', type: 'text' },
-          { key: 'title', label: 'Heading / quote', type: 'text', wide: true },
-          {
-            key: 'text',
-            label: 'Message',
-            type: 'textarea',
-            rows: 8,
-            wide: true,
-            hint: 'Separate paragraphs with a blank line.',
-          },
-          { key: 'signature', label: 'Sign-off', type: 'textarea', rows: 2, wide: true },
+          { key: 'title', label: 'Short quote', type: 'text', wide: true },
+          { key: 'text', label: 'One-line message', type: 'textarea', rows: 2, wide: true },
+          { key: 'signature', label: 'Sign-off', type: 'text', wide: true },
         ],
       },
       {
@@ -753,9 +739,7 @@ export const SCHEMAS: Record<string, ContentSchema> = {
         itemLabel: 'Article',
         itemFields: [
           { key: 'source', label: 'Publication', type: 'text' },
-          { key: 'date', label: 'Date', type: 'text' },
-          { key: 'title', label: 'Headline', type: 'text', wide: true },
-          { key: 'excerpt', label: 'Short summary', type: 'textarea', rows: 3, wide: true },
+          { key: 'title', label: 'Short headline', type: 'text', wide: true },
           { key: 'url', label: 'Article link', type: 'text', wide: true },
         ],
       },
