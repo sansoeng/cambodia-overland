@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom'
 import { PageHero } from './Hero'
 import SiteNav from './SiteNav'
 import { Footer } from './sections'
-import { Reveal, usePinRefresh, useSquircles } from './motion'
+import { Reveal, useFloatingLabel, usePinRefresh, useSquircles } from './motion'
 import { contact } from './ContactPage'
 import { apiUrl } from './apiBase'
 import { images } from './siteImages'
@@ -227,6 +227,39 @@ export default function CustomTripPage() {
 
 /* ------------------------------------------------------------------ Step 1: month filter + suggestions */
 
+/** Suggested-journey banner: its pill label tracks the cursor over the photo on fine pointers. */
+function SuggestionCard({ suggestion, onSelect }: { suggestion: TripSuggestion; onSelect: (id: string) => void }) {
+  const card = useRef<HTMLButtonElement>(null)
+  const media = useRef<HTMLDivElement>(null)
+  const label = useRef<HTMLDivElement>(null)
+  useFloatingLabel(card, label, media)
+  return (
+    <button
+      ref={card}
+      type="button"
+      className="ctrip-sug"
+      onClick={() => onSelect(suggestion.id)}
+      aria-label={`View details and customise ${suggestion.title}`}
+    >
+      <div className="ctrip-sug__img" ref={media}>
+        <img src={suggestion.img} alt={suggestion.alt} loading="lazy" />
+        <div className="ctrip-sug__overlay" aria-hidden="true">
+          <div className="ctrip-sug__label" ref={label}>
+            <span className="pill">View &amp; customise</span>
+            <span className="pill pill--icon">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" strokeWidth="1.5" /></svg>
+            </span>
+          </div>
+        </div>
+      </div>
+      <div className="ctrip-sug__meta">
+        <p>{suggestion.days} days · From USD {suggestion.price.toLocaleString('en-US')} pp · Best {suggestion.bestMonths}</p>
+        <h3>{suggestion.title}</h3>
+      </div>
+    </button>
+  )
+}
+
 function MonthPlanner({
   fromMonth,
   toMonth,
@@ -269,7 +302,7 @@ function MonthPlanner({
       </div>
 
       <div className="ctrip__suggest-head">
-        <p className="ctrip__suggest-title">
+        <p className="ctrip__suggest-title" aria-live="polite">
           {suggestions.length} suggested {suggestions.length === 1 ? 'journey' : 'journeys'} for {periodLabel}
         </p>
       </div>
@@ -277,29 +310,8 @@ function MonthPlanner({
       {suggestions.length ? (
         <div className="ctrip__suggestions">
           {suggestions.map((s, i) => (
-            <Reveal key={s.id} delay={(i % 3) * 80}>
-              <button
-                type="button"
-                className="ctrip-sug"
-                onClick={() => onSelect(s.id)}
-                aria-label={`View details and customise ${s.title}`}
-              >
-                <div className="ctrip-sug__img">
-                  <img src={s.img} alt={s.alt} loading="lazy" />
-                  <div className="ctrip-sug__overlay" aria-hidden="true">
-                    <div className="ctrip-sug__label">
-                      <span className="pill">View &amp; customise</span>
-                      <span className="pill pill--icon">
-                        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" strokeWidth="1.5" /></svg>
-                      </span>
-                    </div>
-                  </div>
-                </div>
-                <div className="ctrip-sug__meta">
-                  <p>{s.days} days · From USD {s.price.toLocaleString('en-US')} pp · Best {s.bestMonths}</p>
-                  <h3>{s.title}</h3>
-                </div>
-              </button>
+            <Reveal key={`${s.id}-${periodLabel}`} delay={(i % 3) * 80}>
+              <SuggestionCard suggestion={s} onSelect={onSelect} />
             </Reveal>
           ))}
         </div>
@@ -384,7 +396,9 @@ function TripDetail({
   )
   const [style, setStyle] = useState<TripStyleId>(suggestion.styleId)
   const [interests, setInterests] = useState<TripInterestId[]>([...suggestion.interests])
+  const [openDays, setOpenDays] = useState<Set<number>>(() => new Set(suggestion.itinerary[0] ? [suggestion.itinerary[0].day] : []))
   const [dialog, setDialog] = useState<TripDialog>('none')
+  const dayUid = useId()
   const triggerRef = useRef<HTMLButtonElement>(null)
 
   const openCustomise = useCallback(() => setDialog('customise'), [])
@@ -414,6 +428,14 @@ function TripDetail({
     setStyle(suggestion.styleId)
     setInterests([...suggestion.interests])
   }
+  const toggleDay = (day: number) => {
+    setOpenDays((prev) => {
+      const next = new Set(prev)
+      if (next.has(day)) next.delete(day)
+      else next.add(day)
+      return next
+    })
+  }
 
   const gallery = [
     { src: suggestion.img, alt: suggestion.alt },
@@ -423,12 +445,17 @@ function TripDetail({
     }),
   ].filter((g, i, list) => g.src && list.findIndex((x) => x.src === g.src) === i).slice(0, 3)
 
-  const facts = [
-    ['Duration', `${suggestion.days} days, ${suggestion.nights} nights`, 'M12 3.5a8.5 8.5 0 1 1 0 17 8.5 8.5 0 0 1 0-17ZM12 7.5V12l3 2'],
-    ['From', `USD ${suggestion.price.toLocaleString('en-US')} pp`, 'M3.5 12.2V4.5a1 1 0 0 1 1-1h7.7l8.3 8.3a1.5 1.5 0 0 1 0 2.1l-6.6 6.6a1.5 1.5 0 0 1-2.1 0l-8.3-8.3ZM8 8h.01'],
-    ['Best months', suggestion.bestMonths, 'M5 5.5h14a1 1 0 0 1 1 1V19a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6.5a1 1 0 0 1 1-1ZM4 10h16M8 3.5v4M16 3.5v4'],
-    ['Travel style', suggestion.styleLabel, 'M12 3.5a8.5 8.5 0 1 1 0 17 8.5 8.5 0 0 1 0-17ZM15.5 8.5l-2 5-5 2 2-5 5-2Z'],
-  ] as const
+  // One photo per itinerary day, following the same stop order as the journey (the last day stays at the final stop).
+  const dayPhotos = useMemo(() => {
+    const srcs: string[] = []
+    suggestion.stops.forEach((st) => {
+      const stop = STOP_LIBRARY[st.id]
+      if (stop) for (let n = 0; n < st.nights; n += 1) srcs.push(stop.img)
+    })
+    const lastStop = suggestion.stops.length ? STOP_LIBRARY[suggestion.stops[suggestion.stops.length - 1].id] : null
+    while (srcs.length < suggestion.days) srcs.push(lastStop?.img || suggestion.img)
+    return srcs
+  }, [suggestion])
 
   return (
     <>
@@ -439,19 +466,6 @@ function TripDetail({
         </button>
         <p className="eyebrow">Suggested journey · Planning for {periodLabel}</p>
         <h1>{suggestion.title}</h1>
-        <dl className="pd__facts">
-          {facts.map(([label, value, icon]) => (
-            <div className="pd__fact" key={label}>
-              <svg className="pd__fact-icon" viewBox="0 0 24 24" width={24} height={24} aria-hidden="true">
-                <path d={icon} fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-              <div>
-                <dt>{label}</dt>
-                <dd>{value}</dd>
-              </div>
-            </div>
-          ))}
-        </dl>
       </header>
 
       <div className="pd__gwrap">
@@ -471,22 +485,42 @@ function TripDetail({
           <hr />
           <h2 className="pd__h3">Suggested itinerary</h2>
           <div className="ctrip-days ctrip-days--pd">
-            {suggestion.itinerary.map((d) => (
-              <details className="ctrip-day" key={d.day} open={d.day === 1}>
-                <summary>
-                  <span className="ctrip-day__num">{String(d.day).padStart(2, '0')}</span>
-                  <span className="ctrip-day__title">
-                    <strong>{d.title}</strong>
-                    <span>{d.label}</span>
-                  </span>
-                  <span className="ctrip-day__chev" aria-hidden="true" />
-                </summary>
-                <div className="ctrip-day__body">
-                  <p>{d.text}</p>
-                  {d.meta && <p className="ctrip-day__meta">{d.meta}</p>}
-                </div>
-              </details>
-            ))}
+            {suggestion.itinerary.map((d, index) => {
+              const isOpen = openDays.has(d.day)
+              const btnId = `${dayUid}-day-${d.day}`
+              const panelId = `${dayUid}-day-panel-${d.day}`
+              return (
+                <article className={`ctrip-day${isOpen ? ' is-open' : ''}`} key={d.day}>
+                  <button
+                    type="button"
+                    id={btnId}
+                    className="ctrip-day__summary"
+                    aria-expanded={isOpen}
+                    aria-controls={panelId}
+                    onClick={() => toggleDay(d.day)}
+                  >
+                    <span className="ctrip-day__img" aria-hidden="true">
+                      <img src={dayPhotos[index] || suggestion.img} alt="" loading="lazy" />
+                    </span>
+                    <span className="ctrip-day__title">
+                      <span className="ctrip-day__eyebrow">Day {String(d.day).padStart(2, '0')} · {d.label}</span>
+                      <strong>{d.title}</strong>
+                      {d.meta && <span className="ctrip-day__peek">{d.meta}</span>}
+                    </span>
+                    <span className="ctrip-day__plus" aria-hidden="true">
+                      <svg viewBox="0 0 20 20" width="18" height="18" fill="none"><path d="M10 4v12M4 10h12" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>
+                    </span>
+                  </button>
+                  <div className={`ctrip-day__panel${isOpen ? ' is-open' : ''}`} id={panelId} role="region" aria-labelledby={btnId} inert={!isOpen}>
+                    <div className="ctrip-day__panel-inner">
+                      <div className="ctrip-day__body">
+                        <p>{d.text}</p>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              )
+            })}
           </div>
           <hr />
           <h2 className="pd__h3">What’s included</h2>
@@ -614,11 +648,11 @@ function CustomiseDialog({
               <div className="ctrip__builder">
                 <div className="ctrip__left">
                   <div className="ctrip__stops">
-                    {stops.map((stop) => {
+                    {stops.map((stop, index) => {
                       const entry = plan[stop.id]
                       const daysLabel = dayRangeLabel(journey.ranges[stop.id])
                       return (
-                        <article className={`ctrip-stop${entry.included ? '' : ' is-off'}`} key={stop.id}>
+                        <article className={`ctrip-stop${entry.included ? '' : ' is-off'}`} key={stop.id} style={{ '--i': index } as CSSProperties}>
                           <div className="ctrip-stop__img">
                             <img src={stop.img} alt={stop.alt} loading="lazy" />
                           </div>
@@ -649,7 +683,7 @@ function CustomiseDialog({
                                 disabled={!entry.included || entry.nights <= 1}
                                 onClick={() => onChangeNights(stop.id, -1)}
                               >−</button>
-                              <output>{entry.nights} {entry.nights === 1 ? 'night' : 'nights'}</output>
+                              <output key={entry.nights}>{entry.nights} {entry.nights === 1 ? 'night' : 'nights'}</output>
                               <button
                                 type="button"
                                 aria-label={`One more night in ${stop.name}`}
@@ -710,15 +744,15 @@ function CustomiseDialog({
                   </div>
                   <h3>Your journey</h3>
                   <p className="ctrip__stats" aria-live="polite">
-                    <strong>{journey.totalDays} days</strong> · <strong>{journey.totalNights} nights</strong> · {journey.included.length} of {stops.length} stops
+                    <strong key={`days-${journey.totalDays}`}>{journey.totalDays} days</strong> · <strong key={`nights-${journey.totalNights}`}>{journey.totalNights} nights</strong> · <span key={`stops-${journey.included.length}`} className="ctrip__stats-stops">{journey.included.length} of {stops.length} stops</span>
                   </p>
 
                   {journey.included.length ? (
                     <ol className="ctrip__route" aria-label="Stops in your customised journey">
-                      {journey.included.map((stop) => {
+                      {journey.included.map((stop, index) => {
                         const nights = plan[stop.id].nights
                         return (
-                          <li key={stop.id}>
+                          <li key={stop.id} style={{ '--i': index } as CSSProperties}>
                             <span className="ctrip__route-dot" aria-hidden="true" />
                             <div>
                               <strong>{stop.name}</strong>
@@ -743,7 +777,7 @@ function CustomiseDialog({
               <div className="bk__foot ctrip-dlg__foot">
                 <div className="bk__total">
                   <span>{journey.totalDays} days · {journey.totalNights} nights · {journey.included.length} of {stops.length} stops</span>
-                  <strong>{journey.included.length ? `from ${money(journey.estimate)} pp` : '—'}</strong>
+                  <strong key={journey.included.length ? `price-${journey.estimate}` : 'price-empty'}>{journey.included.length ? `from ${money(journey.estimate)} pp` : '—'}</strong>
                   <small>Rough guide price. No payment now — we confirm a firm quote for your dates.</small>
                 </div>
                 <button type="button" className="btn-split is-light bk__submit" disabled={!journey.included.length || !open} onClick={onSend}>

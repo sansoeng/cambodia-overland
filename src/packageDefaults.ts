@@ -18,12 +18,15 @@ export type PackageGoodToKnow = {
   iconKey: GoodToKnowIcon
 }
 
-export type PackageGuide = {
+export type PackageLeader = {
   name: string
   role: string
   bio: string
   img: string
 }
+
+/** Older saved content stored one `guide` object; it still maps to the first tour leader. */
+export type PackageGuide = PackageLeader
 
 export type RouteStop = {
   name: string
@@ -66,7 +69,8 @@ export type PackageDetailsData = {
   notIncluded: string[]
   stays: PackageStay[]
   goodToKnow: PackageGoodToKnow[]
-  guide: PackageGuide
+  leaders: PackageLeader[]
+  teamNote: string
   routeTitle: string
   routeStops: RouteStop[]
   highlights: Feature[]
@@ -88,6 +92,30 @@ export const GOOD_TO_KNOW_ICONS: Record<GoodToKnowIcon, string> = {
   accessibility:
     'M12 3.5a1.75 1.75 0 1 1 0 3.5 1.75 1.75 0 0 1 0-3.5ZM5 9l7 1 7-1M12 10v4.5M12 14.5l-3 6M12 14.5l3 6',
 }
+
+/** The hosts and guides on our Airbnb experience page, shown as a switcher on every package. */
+const TOUR_LEADERS: PackageLeader[] = [
+  {
+    name: 'Lao',
+    role: 'Lead guide & host',
+    bio: 'As a seasoned guide with 8 years of experience and a recognized social media travel content creator, I design adventures that capture the true spirit of Siem Reap. I also carry a Master’s Degree in Tourism Management from Bournemouth University. My team and I ensure a personalised and enlightening experience.',
+    img: images.leaders.lao,
+  },
+  {
+    name: 'Veasna',
+    role: 'Local guide & host',
+    bio: 'A friendly, knowledgeable local guide and host who knows the quietest corners and best photo spots around Angkor. Guests love how he brings the temples and their history to life, and he speaks excellent English.',
+    img: images.leaders.veasna,
+  },
+  {
+    name: 'Muniz',
+    role: 'Local guide',
+    bio: 'A fun, knowledgeable local guide who brings the temples and their history to life. Guests love his positivity, his patient storytelling and the great photos he takes along the way.',
+    img: images.leaders.muniz,
+  },
+]
+
+const TOUR_TEAM_NOTE = 'This tour is guided by one of the team: Li On, Sopheak, Veasna, Thou (Two), Lao, Muen, Sody, and Mony.'
 
 export const DEFAULT_DISCOVERY_DETAILS: Omit<PackageDetailsData, 'slug' | 'title' | 'price' | 'priceNumber' | 'dates' | 'days' | 'image'> = {
   durationLabel: '10 days, 9 nights',
@@ -172,12 +200,8 @@ export const DEFAULT_DISCOVERY_DETAILS: Omit<PackageDetailsData, 'slug' | 'title
       iconKey: 'accessibility',
     },
   ],
-  guide: {
-    name: 'Taimi',
-    role: 'Expert',
-    bio: 'Hi! My name is Taimi and I love all things travel. I have hosted many group trips over the years and am most known for my masterfully curated journeys through the temples of Angkor. Join me on my next adventure!',
-    img: images.guidePhoto,
-  },
+  leaders: TOUR_LEADERS,
+  teamNote: TOUR_TEAM_NOTE,
   routeTitle: 'Six stops,\none journey',
   routeStops: [
     { name: 'Siem Reap', days: 'Day 01–02', lon: 103.86, lat: 13.362, label: 'r', img: images.itineraryDays[1].main },
@@ -377,7 +401,8 @@ export const DEFAULT_KULEN_MEKONG_DETAILS: Omit<PackageDetailsData, 'slug' | 'ti
       iconKey: 'accessibility',
     },
   ],
-  guide: { ...DEFAULT_DISCOVERY_DETAILS.guide },
+  leaders: TOUR_LEADERS,
+  teamNote: TOUR_TEAM_NOTE,
   routeTitle: 'Five stops,\none river journey',
   routeStops: [
     { name: 'Siem Reap', days: 'Day 01 & 04', lon: 103.86, lat: 13.362, label: 'r', img: images.kulenMekong.siemReap },
@@ -504,12 +529,8 @@ export const DEFAULT_ANGKOR_SUNRISE_DETAILS: Omit<PackageDetailsData, 'slug' | '
       iconKey: 'accessibility',
     },
   ],
-  guide: {
-    name: 'Li On & team',
-    role: 'Local expert guides',
-    bio: 'A seasoned local guide with 8 years of experience, a Master’s degree in Tourism Management from Bournemouth University and a travel content creator. This tour is guided by one of the team: Li On, Sopheak, Veasna, Thou (Two), Lao, Muen, Sody or Mony.',
-    img: images.guidePhoto,
-  },
+  leaders: TOUR_LEADERS,
+  teamNote: TOUR_TEAM_NOTE,
   routeTitle: 'One morning,\nAngkor’s icons',
   routeStops: [
     { name: 'Siem Reap', days: '5:00 AM pick-up', lon: 103.86, lat: 13.362, label: 'r', img: images.angkorSunriseTour.cover },
@@ -613,7 +634,8 @@ export const DEFAULT_KULEN_JEEP_DETAILS: Omit<PackageDetailsData, 'slug' | 'titl
       iconKey: 'weather',
     },
   ],
-  guide: { ...DEFAULT_DISCOVERY_DETAILS.guide },
+  leaders: TOUR_LEADERS,
+  teamNote: TOUR_TEAM_NOTE,
   routeTitle: 'Three stops,\ntwo days off-grid',
   routeStops: [
     { name: 'Siem Reap', days: 'Day 01 & 02', lon: 103.86, lat: 13.362, label: 'r', img: images.kulenJeep.countryside },
@@ -680,6 +702,18 @@ export function parsePriceNumber(price: string, fallback = 1350): number {
   return Number.isFinite(parsed) && parsed > 0 ? parsed : fallback
 }
 
+const normalizeLeader = (value: Record<string, unknown> | undefined, fallback?: PackageLeader): PackageLeader | null => {
+  if (!value) return fallback ?? null
+  const name = typeof value.name === 'string' && value.name.trim() ? value.name.trim() : fallback?.name ?? ''
+  if (!name) return null
+  return {
+    name,
+    role: typeof value.role === 'string' && value.role.trim() ? value.role.trim() : fallback?.role ?? '',
+    bio: typeof value.bio === 'string' && value.bio.trim() ? value.bio.trim() : fallback?.bio ?? '',
+    img: typeof value.img === 'string' && value.img.trim() ? value.img.trim() : fallback?.img ?? '',
+  }
+}
+
 export function mergePackageDetails(
   raw: Record<string, unknown> | undefined,
   fallbackSlug = 'discovery',
@@ -739,13 +773,17 @@ export function mergePackageDetails(
         }))
     : []
 
-  const rawGuide = raw?.guide && typeof raw.guide === 'object' ? (raw.guide as Record<string, unknown>) : null
-  const guide: PackageGuide = {
-    name: typeof rawGuide?.name === 'string' && rawGuide.name.trim() ? rawGuide.name : defaults.guide.name,
-    role: typeof rawGuide?.role === 'string' && rawGuide.role.trim() ? rawGuide.role : defaults.guide.role,
-    bio: typeof rawGuide?.bio === 'string' && rawGuide.bio.trim() ? rawGuide.bio : defaults.guide.bio,
-    img: typeof rawGuide?.img === 'string' && rawGuide.img.trim() ? rawGuide.img : defaults.guide.img,
-  }
+  const rawLeaders = Array.isArray(raw?.leaders)
+    ? (raw.leaders as Record<string, unknown>[])
+        .map((leader, i) => normalizeLeader(leader, defaults.leaders[i]))
+        .filter((leader): leader is PackageLeader => leader !== null)
+    : []
+  const rawGuide =
+    raw?.guide && typeof raw.guide === 'object' && !Array.isArray(raw.guide)
+      ? normalizeLeader(raw.guide as Record<string, unknown>, defaults.leaders[0])
+      : null
+  const leaders = rawLeaders.length ? rawLeaders : rawGuide ? [rawGuide] : defaults.leaders
+  const teamNote = typeof raw?.teamNote === 'string' && raw.teamNote.trim() ? raw.teamNote.trim() : defaults.teamNote
 
   const rawStops = Array.isArray(raw?.routeStops)
     ? (raw.routeStops as Record<string, unknown>[])
@@ -817,7 +855,8 @@ export function mergePackageDetails(
     notIncluded: rawNotIncluded.length ? rawNotIncluded : defaults.notIncluded,
     stays: rawStays.length ? rawStays : defaults.stays,
     goodToKnow: rawGoodToKnow.length ? rawGoodToKnow : defaults.goodToKnow,
-    guide,
+    leaders,
+    teamNote,
     routeTitle:
       typeof raw?.routeTitle === 'string' && raw.routeTitle.trim() ? raw.routeTitle.trim() : defaults.routeTitle,
     routeStops: rawStops.length >= 2 ? rawStops : defaults.routeStops,

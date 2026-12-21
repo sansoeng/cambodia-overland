@@ -202,6 +202,7 @@ export const SCHEMAS: Record<string, ContentSchema> = {
           dates: 'Nov 2026 – Mar 2027',
           days: 5,
           featured: true,
+          badge: '',
           image: '/assets/83bf1.webp',
           durationLabel: '5 days, 4 nights',
           groupSize: '8–22 travellers',
@@ -213,7 +214,8 @@ export const SCHEMAS: Record<string, ContentSchema> = {
           notIncluded: DEFAULT_DISCOVERY_DETAILS.notIncluded,
           stays: [],
           goodToKnow: DEFAULT_DISCOVERY_DETAILS.goodToKnow,
-          guide: DEFAULT_DISCOVERY_DETAILS.guide,
+          leaders: DEFAULT_DISCOVERY_DETAILS.leaders,
+          teamNote: DEFAULT_DISCOVERY_DETAILS.teamNote,
           routeTitle: DEFAULT_DISCOVERY_DETAILS.routeTitle,
           routeStops: DEFAULT_DISCOVERY_DETAILS.routeStops,
           highlights: [],
@@ -228,7 +230,7 @@ export const SCHEMAS: Record<string, ContentSchema> = {
         id: 'basic',
         title: 'Tour card & basics',
         hint: 'Shown on the homepage carousel, Tours list, and top of the package page.',
-        keys: ['title', 'type', 'style', 'price', 'dates', 'days', 'featured', 'image', 'slug'],
+        keys: ['title', 'type', 'style', 'price', 'dates', 'days', 'featured', 'badge', 'image', 'slug'],
       },
       {
         id: 'facts',
@@ -262,9 +264,9 @@ export const SCHEMAS: Record<string, ContentSchema> = {
       },
       {
         id: 'guide',
-        title: 'Guide, route map & tips',
-        hint: 'Meet your guide card, Good to know grid, and interactive Cambodia route map.',
-        keys: ['guide', 'goodToKnow', 'routeTitle', 'routeStops'],
+        title: 'Tour leaders, route map & tips',
+        hint: 'Meet your guides switcher, Good to know grid, and interactive Cambodia route map.',
+        keys: ['leaders', 'teamNote', 'goodToKnow', 'routeTitle', 'routeStops'],
       },
       {
         id: 'booking',
@@ -298,6 +300,7 @@ export const SCHEMAS: Record<string, ContentSchema> = {
       { key: 'dates', label: 'Departure dates', type: 'text', placeholder: 'e.g. 29 Nov – 8 Dec 2026' },
       { key: 'days', label: 'Length (days)', type: 'number' },
       { key: 'featured', label: 'Feature on homepage carousel', type: 'boolean' },
+      { key: 'badge', label: 'Banner tag (optional)', type: 'text', placeholder: 'e.g. Best Seller Tour', hint: 'Short tag overlaid on the top-left of the tour card photo.' },
       { key: 'image', label: 'Tour card photo', type: 'image', aspect: '4 / 5', wide: true },
       { key: 'slug', label: 'Web address name', type: 'text', hint: 'Auto-filled from the tour name if left blank (e.g. discovery).' },
 
@@ -383,15 +386,25 @@ export const SCHEMAS: Record<string, ContentSchema> = {
       },
 
       {
-        key: 'guide',
-        label: 'Meet your guide',
-        type: 'group',
-        fields: [
-          { key: 'name', label: 'Guide name', type: 'text' },
-          { key: 'role', label: 'Title / role', type: 'text', placeholder: 'e.g. Expert' },
+        key: 'leaders',
+        label: 'Tour leaders',
+        type: 'objectList',
+        itemLabel: 'Tour leader',
+        hint: 'Shown in "Meet your guides" as a photo switcher. Add 2–3 leaders.',
+        itemFields: [
+          { key: 'name', label: 'Name', type: 'text' },
+          { key: 'role', label: 'Title / role', type: 'text', placeholder: 'e.g. Lead guide & host' },
           { key: 'bio', label: 'Short bio', type: 'textarea', rows: 4, wide: true },
-          { key: 'img', label: 'Guide portrait photo', type: 'image', aspect: '1 / 1', wide: true },
+          { key: 'img', label: 'Portrait photo', type: 'image', aspect: '1 / 1', wide: true },
         ],
+      },
+      {
+        key: 'teamNote',
+        label: 'Wider team note (optional)',
+        type: 'textarea',
+        rows: 2,
+        wide: true,
+        hint: 'Small line under the bio, e.g. “This tour is guided by one of the team: …”.',
       },
       {
         key: 'goodToKnow',

@@ -51,12 +51,12 @@ const values: Feature[] = [
   { img: images.about.values[2], alt: 'Rainforest hills of the Cardamom Mountains', eyebrow: 'What we believe', title: 'Leave it better.', text: 'A share of every booking supports village schools, forest protection in the Cardamoms and the families who welcome us into their homes.' },
 ]
 
-/* Placeholder team: replace names, roles and intros with your own people (photos live in siteImages.ts → about.team). */
+/* Team: names, roles and intros live here; portraits are in siteImages.ts → about.team. */
 const team = [
-  { name: 'Sokha Chan', role: 'Founder & lead guide', intro: 'Grew up in a village outside Siem Reap and began guiding at Angkor as a teenager. Twelve years on, he still knows the quietest path to every temple.' },
-  { name: 'Sreymom Kim', role: 'Trip specialist', intro: 'Plans every route and answers every message herself. She knows each homestay family by name, and exactly which dishes to ask them for.' },
-  { name: 'Dara Pich', role: 'Driver & dirt-bike guide', intro: 'Knows the red-dirt back roads to the Cardamom Mountains better than any map, and keeps every bike and van running perfectly.' },
-  { name: 'Channary Ouk', role: 'Community & homestays', intro: 'Works with our partner villages so every visit is fair and welcome, from school mornings to evening meals with host families.' },
+  { name: 'Lao', role: 'Founder', intro: 'A seasoned guide with eight years of experience and a Master’s in Tourism Management from Bournemouth University. Lao founded Cambodia Overland Travel to share the true spirit of Siem Reap and Cambodia with travellers.' },
+  { name: 'Seyha', role: 'Group leader & dirt bike operations specialist', intro: 'Leads our group adventures and keeps our dirt bike fleet and routes running smoothly, from trail planning to day-to-day operations.' },
+  { name: 'Borith', role: 'Group leader', intro: 'Leads travellers across Cambodia’s temples, countryside and communities, making sure every journey runs smoothly from start to finish.' },
+  { name: 'JoJo', role: 'IT specialist', intro: 'Looks after our website, booking systems and digital tools so travellers can plan and book their Cambodia adventure with ease.' },
 ].map((m, i) => ({ ...m, img: images.about.team[i] }))
 
 let aboutHero = images.about.hero

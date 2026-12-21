@@ -183,41 +183,64 @@ export function StickyFeatures({ features, id }: { features: Feature[]; id?: str
   )
 }
 
+const FINE_POINTER_QUERY = '(hover: hover) and (pointer: fine)'
+
 /**
  * Tengile MalaMala action-card label: follows the cursor vertically inside the card media
- * (clamped to its bounds) and stays under the pointer while the page scrolls. Desktop pointers only.
+ * (clamped to its bounds), gliding smoothly, and stays under the pointer while the page scrolls.
+ * Fine pointers at every window width get the tracking; touch devices keep the static label.
  */
 export function useFloatingLabel(card: RefObject<HTMLElement | null>, label: RefObject<HTMLElement | null>, bounds: RefObject<HTMLElement | null>, inset = 18) {
   useEffect(() => {
     const el = card.current
     const lab = label.current
     if (!el || !lab) return
-    const mq = window.matchMedia('(hover: hover) and (min-width: 1024px)')
+    const mq = window.matchMedia(FINE_POINTER_QUERY)
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)')
     let y = 0
     let top = 0
+    let listeningScroll = false
     const clamp = (v: number) => {
       const h = bounds.current?.offsetHeight ?? el.offsetHeight
-      return Math.min(Math.max(v, inset), h - lab.offsetHeight - inset)
+      return Math.min(Math.max(v, inset), Math.max(inset, h - lab.offsetHeight - inset))
+    }
+    const glide = gsap.quickTo(lab, 'y', { duration: 0.26, ease: 'power3.out' })
+    const setTarget = (v: number) => {
+      y = clamp(v)
+      if (reduce.matches) gsap.set(lab, { y })
+      else glide(y)
     }
     const onScroll = () => {
       const t = el.getBoundingClientRect().top
-      y = clamp(y - (t - top))
+      const drift = t - top
       top = t
-      gsap.set(lab, { y })
+      if (drift) setTarget(y - drift)
     }
     const onMove = (e: MouseEvent) => {
-      if (!mq.matches) return
+      if (!mq.matches || reduce.matches) return
       const r = el.getBoundingClientRect()
       top = r.top
-      y = clamp(e.clientY - r.top - lab.offsetHeight / 2)
-      gsap.set(lab, { y })
+      setTarget(e.clientY - r.top - lab.offsetHeight / 2)
     }
     const onEnter = (e: MouseEvent) => {
+      if (!mq.matches || reduce.matches) return
       onMove(e)
-      window.addEventListener('scroll', onScroll, { passive: true })
+      if (!listeningScroll) {
+        window.addEventListener('scroll', onScroll, { passive: true })
+        listeningScroll = true
+      }
     }
-    const onLeave = () => window.removeEventListener('scroll', onScroll)
-    const onMq = () => { if (!mq.matches) gsap.set(lab, { clearProps: 'transform' }) }
+    const onLeave = () => {
+      if (!listeningScroll) return
+      window.removeEventListener('scroll', onScroll)
+      listeningScroll = false
+    }
+    const onMq = () => {
+      if (mq.matches) return
+      onLeave()
+      gsap.killTweensOf(lab)
+      gsap.set(lab, { clearProps: 'transform' })
+    }
     el.addEventListener('mouseenter', onEnter)
     el.addEventListener('mousemove', onMove)
     el.addEventListener('mouseleave', onLeave)
@@ -228,6 +251,7 @@ export function useFloatingLabel(card: RefObject<HTMLElement | null>, label: Ref
       el.removeEventListener('mouseleave', onLeave)
       mq.removeEventListener('change', onMq)
       window.removeEventListener('scroll', onScroll)
+      gsap.killTweensOf(lab)
       gsap.set(lab, { clearProps: 'transform' })
     }
   }, [card, label, bounds, inset])

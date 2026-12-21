@@ -237,15 +237,15 @@ function seedIfEmpty(db: DatabaseSync) {
   const seedFile = candidates.find((p) => fs.existsSync(p))
   if (!seedFile) return
 
-  const existingTypes = new Set(
-    (db.prepare('SELECT DISTINCT type FROM documents').all() as { type: string }[]).map((r) => r.type),
+  const existingIds = new Set(
+    (db.prepare('SELECT id FROM documents').all() as { id: string }[]).map((r) => r.id),
   )
 
   try {
     const raw = JSON.parse(fs.readFileSync(seedFile, 'utf8')) as {
       documents?: Array<{ type: string; slug: string; sort?: number; data: Record<string, unknown> }>
     }
-    const docs = (raw.documents ?? []).filter((doc) => !existingTypes.has(doc.type))
+    const docs = (raw.documents ?? []).filter((doc) => !existingIds.has(`${doc.type}:${doc.slug}`))
     if (!docs.length) return
     const now = nowIso()
     const stmt = db.prepare(`

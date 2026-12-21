@@ -1,5 +1,5 @@
 {
-  "exportedAt": "2026-12-21T04:28:11.689Z",
+  "exportedAt": "2026-12-21T05:12:16.651Z",
   "documents": [
     {
       "type": "homepage",
@@ -87,27 +87,27 @@
         ],
         "team": [
           {
-            "name": "Sokha Chan",
-            "role": "Founder & lead guide",
-            "intro": "Grew up in a village outside Siem Reap and began guiding at Angkor as a teenager. Twelve years on, he still knows the quietest path to every temple.",
-            "img": "/assets/team-1.webp"
+            "name": "Lao",
+            "role": "Founder",
+            "intro": "A seasoned guide with eight years of experience and a Master’s in Tourism Management from Bournemouth University. Lao founded Cambodia Overland Travel to share the true spirit of Siem Reap and Cambodia with travellers.",
+            "img": "/assets/leader-lao.webp"
           },
           {
-            "name": "Sreymom Kim",
-            "role": "Trip specialist",
-            "intro": "Plans every route and answers every message herself. She knows each homestay family by name, and exactly which dishes to ask them for.",
+            "name": "Seyha",
+            "role": "Group leader & dirt bike operations specialist",
+            "intro": "Leads our group adventures and keeps our dirt bike fleet and routes running smoothly, from trail planning to day-to-day operations.",
             "img": "/assets/team-2.webp"
           },
           {
-            "name": "Dara Pich",
-            "role": "Driver & dirt-bike guide",
-            "intro": "Knows the red-dirt back roads to the Cardamom Mountains better than any map, and keeps every bike and van running perfectly.",
+            "name": "Borith",
+            "role": "Group leader",
+            "intro": "Leads travellers across Cambodia’s temples, countryside and communities, making sure every journey runs smoothly from start to finish.",
             "img": "/assets/team-3.webp"
           },
           {
-            "name": "Channary Ouk",
-            "role": "Community & homestays",
-            "intro": "Works with our partner villages so every visit is fair and welcome, from school mornings to evening meals with host families.",
+            "name": "JoJo",
+            "role": "IT specialist",
+            "intro": "Looks after our website, booking systems and digital tools so travellers can plan and book their Cambodia adventure with ease.",
             "img": "/assets/team-4.webp"
           }
         ]
@@ -162,8 +162,199 @@
     },
     {
       "type": "tours",
-      "slug": "discovery",
+      "slug": "angkor-sunrise",
       "sort": 0,
+      "data": {
+        "slug": "angkor-sunrise",
+        "image": "/assets/25a6c.webp",
+        "type": "Day Tour",
+        "title": "Angkor Wat Sunrise\nTour by Tuk Tuk",
+        "price": "$45",
+        "dates": "Daily departures",
+        "days": 1,
+        "style": "day",
+        "featured": true,
+        "badge": "Best Seller Tour",
+        "durationLabel": "1 day · 6 hours",
+        "groupSize": "Up to 8 guests",
+        "activityLevel": "Light",
+        "bookingNote": "No payment now. We confirm availability first.",
+        "overview": "Catch the sunrise over Angkor Wat on a personalised tuk-tuk tour from Siem Reap. Your local guide picks you up from your hotel at 5:00 AM, leads you through the highlights of Angkor Wat, pauses for coffee at a local cafe run by a woman from the area, then continues to Ta Prohm, the Victory Gate of Angkor Thom, quiet Preah Palilay and the stone faces of Bayon before riding back to your hotel around 11:00 AM. Group booking discounts: 30% off for 3+ guests, 35% off for 4–5 guests, 45% off for 6 guests and 50% off for 7–8 guests.",
+        "gallery": [
+          {
+            "src": "/assets/149a7.webp",
+            "alt": "Sunrise behind Angkor Wat reflected in the lotus pond"
+          },
+          {
+            "src": "/assets/cam-monks-angkor.webp",
+            "alt": "Monks walking towards Angkor Wat"
+          },
+          {
+            "src": "/assets/cc9ad.webp",
+            "alt": "Exploring the galleries of Angkor Wat"
+          },
+          {
+            "src": "/assets/blog-guide-angkor-park.webp",
+            "alt": "Aerial view of Angkor Archaeological Park at dawn"
+          },
+          {
+            "src": "/assets/a40d9.webp",
+            "alt": "Temple in the forest near Angkor Thom"
+          }
+        ],
+        "included": [
+          "Hotel pick-up & drop-off in Siem Reap",
+          "Tuk-tuk transport & public transit fares",
+          "Local guide throughout the morning"
+        ],
+        "notIncluded": [
+          "Angkor Archaeological Park entrance tickets",
+          "Food & drinks",
+          "Tips & personal expenses",
+          "Travel insurance"
+        ],
+        "stays": [
+          {
+            "img": "/assets/blog-guide-angkor-park.webp",
+            "name": "No overnight stay",
+            "place": "Siem Reap",
+            "nights": "5:00 – 11:00 AM",
+            "note": "Hotel pick-up and drop-off are included; you are back by 11:00 AM.",
+            "details": "This is a sunrise day tour with no overnight accommodation. We pick you up from your Siem Reap hotel at 5:00 AM and drop you back after the tour around 11:00 AM. Please share your accommodation details after booking so we can arrange the pick-up."
+          }
+        ],
+        "goodToKnow": [
+          {
+            "title": "Group size",
+            "text": "Private groups of up to 8 guests. Discounts: 30% off for 3+, 35% for 4–5, 45% for 6 and 50% for 7–8 guests.",
+            "iconKey": "group"
+          },
+          {
+            "title": "Activity level",
+            "text": "Light and beginner-friendly. Early 5:00 AM start, walking on uneven temple paths and some steps.",
+            "iconKey": "activity"
+          },
+          {
+            "title": "Tickets & meals",
+            "text": "Angkor entrance tickets, food and drinks are not included. Bring a packed breakfast or grab something at the coffee stop.",
+            "iconKey": "packing"
+          },
+          {
+            "title": "Weather & cancellation",
+            "text": "Sunrise is weather dependent. Free cancellation at least 1 day before the start time for a full refund.",
+            "iconKey": "weather"
+          },
+          {
+            "title": "Accessibility",
+            "text": "Step-free bathroom available. Guests aged 18 and up can attend; message us for any accessibility needs.",
+            "iconKey": "accessibility"
+          }
+        ],
+        "leaders": [
+          {
+            "name": "Lao",
+            "role": "Lead guide & host",
+            "bio": "As a seasoned guide with 8 years of experience and a recognized social media travel content creator, I design adventures that capture the true spirit of Siem Reap. I also carry a Master’s Degree in Tourism Management from Bournemouth University. My team and I ensure a personalised and enlightening experience.",
+            "img": "/assets/leader-lao.webp"
+          },
+          {
+            "name": "Veasna",
+            "role": "Local guide & host",
+            "bio": "A friendly, knowledgeable local guide and host who knows the quietest corners and best photo spots around Angkor. Guests love how he brings the temples and their history to life, and he speaks excellent English.",
+            "img": "/assets/leader-veasna.webp"
+          },
+          {
+            "name": "Muniz",
+            "role": "Local guide",
+            "bio": "A fun, knowledgeable local guide who brings the temples and their history to life. Guests love his positivity, his patient storytelling and the great photos he takes along the way.",
+            "img": "/assets/leader-muniz.webp"
+          }
+        ],
+        "teamNote": "This tour is guided by one of the team: Li On, Sopheak, Veasna, Thou (Two), Lao, Muen, Sody, and Mony.",
+        "routeTitle": "One morning,\nAngkor’s icons",
+        "routeStops": [
+          {
+            "name": "Siem Reap",
+            "days": "5:00 AM pick-up",
+            "lon": 103.86,
+            "lat": 13.362,
+            "label": "r",
+            "img": "/assets/25a6c.webp"
+          },
+          {
+            "name": "Angkor Wat",
+            "days": "Sunrise",
+            "lon": 103.867,
+            "lat": 13.412,
+            "label": "l",
+            "img": "/assets/149a7.webp"
+          },
+          {
+            "name": "Ta Prohm",
+            "days": "Morning",
+            "lon": 103.879,
+            "lat": 13.435,
+            "label": "r",
+            "img": "/assets/cc9ad.webp"
+          },
+          {
+            "name": "Angkor Thom & Bayon",
+            "days": "Morning",
+            "lon": 103.859,
+            "lat": 13.443,
+            "label": "l",
+            "img": "/assets/a40d9.webp"
+          }
+        ],
+        "highlights": [
+          {
+            "img": "/assets/149a7.webp",
+            "eyebrow": "Trip highlight",
+            "alt": "Sunrise behind Angkor Wat reflected in the lotus pond",
+            "title": "Angkor Wat sunrise",
+            "text": "Hotel pick-up at 5:00 AM, then watch the first light over the towers of Angkor Wat from the lotus pond"
+          },
+          {
+            "img": "/assets/cc9ad.webp",
+            "eyebrow": "Trip highlight",
+            "alt": "Exploring the galleries of Angkor Wat",
+            "title": "Angkor Wat & Ta Prohm",
+            "text": "Walk through the highlights of Angkor Wat, pause for coffee at a local cafe and explore Ta Prohm’s tree-root ruins"
+          },
+          {
+            "img": "/assets/a40d9.webp",
+            "eyebrow": "Trip highlight",
+            "alt": "Temple in the forest near Angkor Thom",
+            "title": "Angkor Thom & Bayon",
+            "text": "Enter Angkor Thom by the Victory Gate, seek out quiet Preah Palilay and finish among the stone faces of Bayon"
+          }
+        ],
+        "itineraryIntroImg": "/assets/cam-monks-angkor.webp",
+        "itineraryDays": [
+          {
+            "layout": "v",
+            "img": "/assets/cc9ad.webp",
+            "img2": "/assets/cam-monks-angkor.webp",
+            "place": "Angkor Wat Sunrise & Temples by Tuk Tuk",
+            "text": "Hotel pick-up at 5:00 AM, sunrise at Angkor Wat, then Ta Prohm, Angkor Thom, Preah Palilay and Bayon by tuk-tuk.",
+            "details": "Start with a 5:00 AM pick-up from your Siem Reap hotel. Relax by the moat of Angkor Wat as the sun rises (weather dependent), then explore the highlights of this 12th-century temple. Take a quick coffee break at a local cafe run by a woman from the area before visiting Ta Prohm, known for its entwined tree roots and Tomb Raider scenes. Continue to the Angkor Thom complex through the Victory Gate, explore the quieter Preah Palilay if time and energy allow, and finish at Bayon Temple with its serene stone faces and detailed bas-reliefs. Then enjoy a cool tuk-tuk ride back to your hotel around 11:00 AM. Meals: breakfast not included · Transport: tuk-tuk · Accommodation: not included."
+          }
+        ],
+        "bookingDepartures": [
+          "Daily — 5:00 AM hotel pickup",
+          "Other dates in 2026–27",
+          "A private group booking"
+        ],
+        "bookingRooms": [
+          "No room needed (day tour)",
+          "Not sure yet"
+        ]
+      }
+    },
+    {
+      "type": "tours",
+      "slug": "discovery",
+      "sort": 1,
       "data": {
         "slug": "discovery",
         "image": "/assets/83bf1.webp",
@@ -282,12 +473,27 @@
             "iconKey": "accessibility"
           }
         ],
-        "guide": {
-          "name": "Taimi",
-          "role": "Expert",
-          "bio": "Hi! My name is Taimi and I love all things travel. I have hosted many group trips over the years and am most known for my masterfully curated journeys through the temples of Angkor. Join me on my next adventure!",
-          "img": "/assets/59c1e.webp"
-        },
+        "leaders": [
+          {
+            "name": "Lao",
+            "role": "Lead guide & host",
+            "bio": "As a seasoned guide with 8 years of experience and a recognized social media travel content creator, I design adventures that capture the true spirit of Siem Reap. I also carry a Master’s Degree in Tourism Management from Bournemouth University. My team and I ensure a personalised and enlightening experience.",
+            "img": "/assets/leader-lao.webp"
+          },
+          {
+            "name": "Veasna",
+            "role": "Local guide & host",
+            "bio": "A friendly, knowledgeable local guide and host who knows the quietest corners and best photo spots around Angkor. Guests love how he brings the temples and their history to life, and he speaks excellent English.",
+            "img": "/assets/leader-veasna.webp"
+          },
+          {
+            "name": "Muniz",
+            "role": "Local guide",
+            "bio": "A fun, knowledgeable local guide who brings the temples and their history to life. Guests love his positivity, his patient storytelling and the great photos he takes along the way.",
+            "img": "/assets/leader-muniz.webp"
+          }
+        ],
+        "teamNote": "This tour is guided by one of the team: Li On, Sopheak, Veasna, Thou (Two), Lao, Muen, Sody, and Mony.",
         "routeTitle": "Six stops,\none journey",
         "routeStops": [
           {
@@ -453,7 +659,7 @@
     {
       "type": "tours",
       "slug": "kulen-mekong",
-      "sort": 1,
+      "sort": 2,
       "data": {
         "slug": "kulen-mekong",
         "image": "/assets/trip/hl-waterfall.webp",
@@ -556,12 +762,27 @@
             "iconKey": "accessibility"
           }
         ],
-        "guide": {
-          "name": "Taimi",
-          "role": "Expert",
-          "bio": "Hi! My name is Taimi and I love all things travel. I have hosted many group trips over the years and am most known for my masterfully curated journeys through the temples of Angkor. Join me on my next adventure!",
-          "img": "/assets/59c1e.webp"
-        },
+        "leaders": [
+          {
+            "name": "Lao",
+            "role": "Lead guide & host",
+            "bio": "As a seasoned guide with 8 years of experience and a recognized social media travel content creator, I design adventures that capture the true spirit of Siem Reap. I also carry a Master’s Degree in Tourism Management from Bournemouth University. My team and I ensure a personalised and enlightening experience.",
+            "img": "/assets/leader-lao.webp"
+          },
+          {
+            "name": "Veasna",
+            "role": "Local guide & host",
+            "bio": "A friendly, knowledgeable local guide and host who knows the quietest corners and best photo spots around Angkor. Guests love how he brings the temples and their history to life, and he speaks excellent English.",
+            "img": "/assets/leader-veasna.webp"
+          },
+          {
+            "name": "Muniz",
+            "role": "Local guide",
+            "bio": "A fun, knowledgeable local guide who brings the temples and their history to life. Guests love his positivity, his patient storytelling and the great photos he takes along the way.",
+            "img": "/assets/leader-muniz.webp"
+          }
+        ],
+        "teamNote": "This tour is guided by one of the team: Li On, Sopheak, Veasna, Thou (Two), Lao, Muen, Sody, and Mony.",
         "routeTitle": "Five stops,\none river journey",
         "routeStops": [
           {
@@ -676,7 +897,7 @@
     {
       "type": "tours",
       "slug": "phnom-kulen-jeep",
-      "sort": 2,
+      "sort": 3,
       "data": {
         "slug": "phnom-kulen-jeep",
         "image": "/assets/trip/day8-cloud-river.webp",
@@ -765,12 +986,27 @@
             "iconKey": "weather"
           }
         ],
-        "guide": {
-          "name": "Taimi",
-          "role": "Expert",
-          "bio": "Hi! My name is Taimi and I love all things travel. I have hosted many group trips over the years and am most known for my masterfully curated journeys through the temples of Angkor. Join me on my next adventure!",
-          "img": "/assets/59c1e.webp"
-        },
+        "leaders": [
+          {
+            "name": "Lao",
+            "role": "Lead guide & host",
+            "bio": "As a seasoned guide with 8 years of experience and a recognized social media travel content creator, I design adventures that capture the true spirit of Siem Reap. I also carry a Master’s Degree in Tourism Management from Bournemouth University. My team and I ensure a personalised and enlightening experience.",
+            "img": "/assets/leader-lao.webp"
+          },
+          {
+            "name": "Veasna",
+            "role": "Local guide & host",
+            "bio": "A friendly, knowledgeable local guide and host who knows the quietest corners and best photo spots around Angkor. Guests love how he brings the temples and their history to life, and he speaks excellent English.",
+            "img": "/assets/leader-veasna.webp"
+          },
+          {
+            "name": "Muniz",
+            "role": "Local guide",
+            "bio": "A fun, knowledgeable local guide who brings the temples and their history to life. Guests love his positivity, his patient storytelling and the great photos he takes along the way.",
+            "img": "/assets/leader-muniz.webp"
+          }
+        ],
+        "teamNote": "This tour is guided by one of the team: Li On, Sopheak, Veasna, Thou (Two), Lao, Muen, Sody, and Mony.",
         "routeTitle": "Three stops,\ntwo days off-grid",
         "routeStops": [
           {
@@ -854,7 +1090,7 @@
     {
       "type": "tours",
       "slug": "photography",
-      "sort": 3,
+      "sort": 4,
       "data": {
         "slug": "photography",
         "image": "/assets/7563c.webp",
@@ -870,7 +1106,7 @@
     {
       "type": "tours",
       "slug": "secret-siem-reap",
-      "sort": 4,
+      "sort": 5,
       "data": {
         "slug": "secret-siem-reap",
         "image": "/assets/b351f.webp",
@@ -886,7 +1122,7 @@
     {
       "type": "tours",
       "slug": "tonle-sap",
-      "sort": 5,
+      "sort": 6,
       "data": {
         "slug": "tonle-sap",
         "image": "/assets/cam-stilt-village.webp",
@@ -902,7 +1138,7 @@
     {
       "type": "tours",
       "slug": "phnom-penh",
-      "sort": 6,
+      "sort": 7,
       "data": {
         "slug": "phnom-penh",
         "image": "/assets/cam-phnom-penh.webp",
@@ -918,7 +1154,7 @@
     {
       "type": "tours",
       "slug": "cardamom",
-      "sort": 7,
+      "sort": 8,
       "data": {
         "slug": "cardamom",
         "image": "/assets/cam-cardamom.webp",
@@ -934,7 +1170,7 @@
     {
       "type": "tours",
       "slug": "northern-trails",
-      "sort": 8,
+      "sort": 9,
       "data": {
         "slug": "northern-trails",
         "image": "/assets/cam-rice-field.webp",
@@ -950,7 +1186,7 @@
     {
       "type": "tours",
       "slug": "cardamom-enduro",
-      "sort": 9,
+      "sort": 10,
       "data": {
         "slug": "cardamom-enduro",
         "image": "/assets/cam-river-homes.webp",
@@ -961,181 +1197,6 @@
         "days": 4,
         "style": "dirt-bike",
         "featured": false
-      }
-    },
-    {
-      "type": "tours",
-      "slug": "angkor-sunrise",
-      "sort": 10,
-      "data": {
-        "slug": "angkor-sunrise",
-        "image": "/assets/25a6c.webp",
-        "type": "Day Tour",
-        "title": "Angkor Wat Sunrise\nTour by Tuk Tuk",
-        "price": "$45",
-        "dates": "Daily departures",
-        "days": 1,
-        "style": "day",
-        "featured": false,
-        "durationLabel": "1 day · 6 hours",
-        "groupSize": "Up to 8 guests",
-        "activityLevel": "Light",
-        "bookingNote": "No payment now. We confirm availability first.",
-        "overview": "Catch the sunrise over Angkor Wat on a personalised tuk-tuk tour from Siem Reap. Your local guide picks you up from your hotel at 5:00 AM, leads you through the highlights of Angkor Wat, pauses for coffee at a local cafe run by a woman from the area, then continues to Ta Prohm, the Victory Gate of Angkor Thom, quiet Preah Palilay and the stone faces of Bayon before riding back to your hotel around 11:00 AM. Group booking discounts: 30% off for 3+ guests, 35% off for 4–5 guests, 45% off for 6 guests and 50% off for 7–8 guests.",
-        "gallery": [
-          {
-            "src": "/assets/149a7.webp",
-            "alt": "Sunrise behind Angkor Wat reflected in the lotus pond"
-          },
-          {
-            "src": "/assets/cam-monks-angkor.webp",
-            "alt": "Monks walking towards Angkor Wat"
-          },
-          {
-            "src": "/assets/cc9ad.webp",
-            "alt": "Exploring the galleries of Angkor Wat"
-          },
-          {
-            "src": "/assets/blog-guide-angkor-park.webp",
-            "alt": "Aerial view of Angkor Archaeological Park at dawn"
-          },
-          {
-            "src": "/assets/a40d9.webp",
-            "alt": "Temple in the forest near Angkor Thom"
-          }
-        ],
-        "included": [
-          "Hotel pick-up & drop-off in Siem Reap",
-          "Tuk-tuk transport & public transit fares",
-          "Local guide throughout the morning"
-        ],
-        "notIncluded": [
-          "Angkor Archaeological Park entrance tickets",
-          "Food & drinks",
-          "Tips & personal expenses",
-          "Travel insurance"
-        ],
-        "stays": [
-          {
-            "img": "/assets/blog-guide-angkor-park.webp",
-            "name": "No overnight stay",
-            "place": "Siem Reap",
-            "nights": "5:00 – 11:00 AM",
-            "note": "Hotel pick-up and drop-off are included; you are back by 11:00 AM.",
-            "details": "This is a sunrise day tour with no overnight accommodation. We pick you up from your Siem Reap hotel at 5:00 AM and drop you back after the tour around 11:00 AM. Please share your accommodation details after booking so we can arrange the pick-up."
-          }
-        ],
-        "goodToKnow": [
-          {
-            "title": "Group size",
-            "text": "Private groups of up to 8 guests. Discounts: 30% off for 3+, 35% for 4–5, 45% for 6 and 50% for 7–8 guests.",
-            "iconKey": "group"
-          },
-          {
-            "title": "Activity level",
-            "text": "Light and beginner-friendly. Early 5:00 AM start, walking on uneven temple paths and some steps.",
-            "iconKey": "activity"
-          },
-          {
-            "title": "Tickets & meals",
-            "text": "Angkor entrance tickets, food and drinks are not included. Bring a packed breakfast or grab something at the coffee stop.",
-            "iconKey": "packing"
-          },
-          {
-            "title": "Weather & cancellation",
-            "text": "Sunrise is weather dependent. Free cancellation at least 1 day before the start time for a full refund.",
-            "iconKey": "weather"
-          },
-          {
-            "title": "Accessibility",
-            "text": "Step-free bathroom available. Guests aged 18 and up can attend; message us for any accessibility needs.",
-            "iconKey": "accessibility"
-          }
-        ],
-        "guide": {
-          "name": "Li On & team",
-          "role": "Local expert guides",
-          "bio": "A seasoned local guide with 8 years of experience, a Master’s degree in Tourism Management from Bournemouth University and a travel content creator. This tour is guided by one of the team: Li On, Sopheak, Veasna, Thou (Two), Lao, Muen, Sody or Mony.",
-          "img": "/assets/59c1e.webp"
-        },
-        "routeTitle": "One morning,\nAngkor’s icons",
-        "routeStops": [
-          {
-            "name": "Siem Reap",
-            "days": "5:00 AM pick-up",
-            "lon": 103.86,
-            "lat": 13.362,
-            "label": "r",
-            "img": "/assets/25a6c.webp"
-          },
-          {
-            "name": "Angkor Wat",
-            "days": "Sunrise",
-            "lon": 103.867,
-            "lat": 13.412,
-            "label": "l",
-            "img": "/assets/149a7.webp"
-          },
-          {
-            "name": "Ta Prohm",
-            "days": "Morning",
-            "lon": 103.879,
-            "lat": 13.435,
-            "label": "r",
-            "img": "/assets/cc9ad.webp"
-          },
-          {
-            "name": "Angkor Thom & Bayon",
-            "days": "Morning",
-            "lon": 103.859,
-            "lat": 13.443,
-            "label": "l",
-            "img": "/assets/a40d9.webp"
-          }
-        ],
-        "highlights": [
-          {
-            "img": "/assets/149a7.webp",
-            "eyebrow": "Trip highlight",
-            "alt": "Sunrise behind Angkor Wat reflected in the lotus pond",
-            "title": "Angkor Wat sunrise",
-            "text": "Hotel pick-up at 5:00 AM, then watch the first light over the towers of Angkor Wat from the lotus pond"
-          },
-          {
-            "img": "/assets/cc9ad.webp",
-            "eyebrow": "Trip highlight",
-            "alt": "Exploring the galleries of Angkor Wat",
-            "title": "Angkor Wat & Ta Prohm",
-            "text": "Walk through the highlights of Angkor Wat, pause for coffee at a local cafe and explore Ta Prohm’s tree-root ruins"
-          },
-          {
-            "img": "/assets/a40d9.webp",
-            "eyebrow": "Trip highlight",
-            "alt": "Temple in the forest near Angkor Thom",
-            "title": "Angkor Thom & Bayon",
-            "text": "Enter Angkor Thom by the Victory Gate, seek out quiet Preah Palilay and finish among the stone faces of Bayon"
-          }
-        ],
-        "itineraryIntroImg": "/assets/cam-monks-angkor.webp",
-        "itineraryDays": [
-          {
-            "layout": "v",
-            "img": "/assets/cc9ad.webp",
-            "img2": "/assets/cam-monks-angkor.webp",
-            "place": "Angkor Wat Sunrise & Temples by Tuk Tuk",
-            "text": "Hotel pick-up at 5:00 AM, sunrise at Angkor Wat, then Ta Prohm, Angkor Thom, Preah Palilay and Bayon by tuk-tuk.",
-            "details": "Start with a 5:00 AM pick-up from your Siem Reap hotel. Relax by the moat of Angkor Wat as the sun rises (weather dependent), then explore the highlights of this 12th-century temple. Take a quick coffee break at a local cafe run by a woman from the area before visiting Ta Prohm, known for its entwined tree roots and Tomb Raider scenes. Continue to the Angkor Thom complex through the Victory Gate, explore the quieter Preah Palilay if time and energy allow, and finish at Bayon Temple with its serene stone faces and detailed bas-reliefs. Then enjoy a cool tuk-tuk ride back to your hotel around 11:00 AM. Meals: breakfast not included · Transport: tuk-tuk · Accommodation: not included."
-          }
-        ],
-        "bookingDepartures": [
-          "Daily — 5:00 AM hotel pickup",
-          "Other dates in 2026–27",
-          "A private group booking"
-        ],
-        "bookingRooms": [
-          "No room needed (day tour)",
-          "Not sure yet"
-        ]
       }
     },
     {

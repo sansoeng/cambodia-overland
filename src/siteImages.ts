@@ -106,12 +106,12 @@ export const images = {
       a('cam-cardamom.webp'),           // What we believe: Leave it better
     ],
     responsible: a('cam-rice-field.webp'), // "Travel with integrity" highlight
-    /* Meet the team portraits (placeholders — swap in real photos of your team, same order as the names in AboutPage.tsx) */
+    /* Meet the team portraits (Lao uses his real photo; team-2–4 are placeholders until real portraits are uploaded) */
     team: [
-      a('team-1.webp'), // Sokha Chan, founder & lead guide
-      a('team-2.webp'), // Sreymom Kim, trip specialist
-      a('team-3.webp'), // Dara Pich, driver & dirt-bike guide
-      a('team-4.webp'), // Channary Ouk, community & homestays
+      a('leader-lao.webp'), // Lao, founder
+      a('team-2.webp'), // Seyha, group leader & dirt bike operations specialist (placeholder)
+      a('team-3.webp'), // Borith, group leader (placeholder)
+      a('team-4.webp'), // JoJo, IT specialist (placeholder)
     ],
   },
 
@@ -133,8 +133,12 @@ export const images = {
 
   /* Trip details page */
   tripGallery: [a('cc9ad.webp'), a('25a6c.webp'), a('a40d9.webp'), a('7563c.webp'), a('83bf1.webp')],
-  guidePhoto: a('59c1e.webp'),       // Your guide
-  reviewerPhoto: a('59c1e.webp'),    // Review cards avatar
+  /* Tour leaders — "Meet your guides" switcher on every package page */
+  leaders: {
+    lao: a('leader-lao.webp'),         // Lao, lead guide & host
+    veasna: a('leader-veasna.webp'),   // Veasna, local guide & host
+    muniz: a('leader-muniz.webp'),     // Muniz, local guide (monogram placeholder until a portrait is uploaded)
+  },
   tripHighlights: [
     a('trip/hl-bats.webp'),          // Phnom Sampov bats at dusk
     a('trip/hl-waterfall.webp'),     // Tatai River waterfall

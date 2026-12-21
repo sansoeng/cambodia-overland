@@ -55,6 +55,7 @@ try {
   })
 
   const defaultTours = [
+    { slug: 'angkor-sunrise', image: images.tours.angkorSunrise, type: 'Day Tour', title: 'Angkor Wat Sunrise\nTour by Tuk Tuk', price: '$45', dates: 'Daily departures', days: 1, style: 'day', featured: true, badge: 'Best Seller Tour', ...DEFAULT_ANGKOR_SUNRISE_DETAILS },
     { slug: 'discovery', image: images.tours.discovery, type: 'Adventure', title: 'Cambodia Discovery:\nTemples to Rainforests', price: '$1,350', dates: '29 Nov – 8 Dec 2026', days: 10, style: 'group', featured: true, ...DEFAULT_DISCOVERY_DETAILS },
     { slug: 'kulen-mekong', image: images.tours.kulenMekong, type: 'Culture & Nature', title: 'Kulen & Mekong\nAdventure', price: '$485', dates: 'Nov 2026 – Mar 2027', days: 4, style: 'group', featured: true, ...DEFAULT_KULEN_MEKONG_DETAILS },
     { slug: 'phnom-kulen-jeep', image: images.tours.kulenJeep, type: 'Adventure', title: 'Phnom Kulen\nby Vintage Jeep', price: 'On request', dates: 'On request', days: 2, style: 'group', featured: true, ...DEFAULT_KULEN_JEEP_DETAILS },
@@ -65,7 +66,6 @@ try {
     { slug: 'cardamom', image: images.tours.cardamom, type: 'Trekking', title: 'Cardamom Mountains:\nRainforest Trek', price: '$1,120', dates: 'Oct 3–9, 2027', days: 7, style: 'group', featured: true },
     { slug: 'northern-trails', image: images.tours.northernTrails, type: 'Dirt Bike', title: 'Northern Trails:\nDirt Bike Adventure', price: '$890', dates: 'Jan 10–14, 2027', days: 5, style: 'dirt-bike', featured: false },
     { slug: 'cardamom-enduro', image: images.tours.cardamomEnduro, type: 'Dirt Bike', title: 'Cardamom Enduro:\nJungle Dirt Bike Tour', price: '$760', dates: 'Feb 14–17, 2027', days: 4, style: 'dirt-bike', featured: false },
-    { slug: 'angkor-sunrise', image: images.tours.angkorSunrise, type: 'Day Tour', title: 'Angkor Wat Sunrise\nTour by Tuk Tuk', price: '$45', dates: 'Daily departures', days: 1, style: 'day', featured: false, ...DEFAULT_ANGKOR_SUNRISE_DETAILS },
     { slug: 'banteay-srei', image: images.tours.banteaySrei, type: 'Day Tour', title: 'Banteay Srei &\nCountryside Day Tour', price: '$75', dates: 'Daily departures', days: 1, style: 'day', featured: false },
   ]
 

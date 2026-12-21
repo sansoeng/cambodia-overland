@@ -8,7 +8,7 @@ import { blogPosts, type BlogPost } from './blogPosts'
 
 /** Tour style, used by the Tour Packages filter. */
 export type TourStyle = 'group' | 'dirt-bike' | 'day'
-export type Tour = { id: string; image: string; type: string; title: ReactNode; price: string; dates: string; days: number; style: TourStyle; featured?: boolean }
+export type Tour = { id: string; image: string; type: string; title: ReactNode; price: string; dates: string; days: number; style: TourStyle; featured?: boolean; badge?: string }
 
 const renderLines = (value: unknown): ReactNode => {
   if (typeof value !== 'string') return value as ReactNode
@@ -23,6 +23,7 @@ const renderLines = (value: unknown): ReactNode => {
 }
 
 export const defaultTours = [
+  { id: 'angkor-sunrise', image: images.tours.angkorSunrise, type: 'Day Tour', title: 'Angkor Wat Sunrise\nTour by Tuk Tuk', price: '$45', dates: 'Daily departures', days: 1, style: 'day' as TourStyle, featured: true, badge: 'Best Seller Tour' },
   { id: 'discovery', image: images.tours.discovery, type: 'Adventure', title: 'Cambodia Discovery:\nTemples to Rainforests', price: '$1,350', dates: 'Nov 29 – Dec 8, 2026', days: 10, style: 'group' as TourStyle, featured: true },
   { id: 'kulen-mekong', image: images.tours.kulenMekong, type: 'Culture & Nature', title: 'Kulen & Mekong\nAdventure', price: '$485', dates: 'Nov 2026 – Mar 2027', days: 4, style: 'group' as TourStyle, featured: true },
   { id: 'phnom-kulen-jeep', image: images.tours.kulenJeep, type: 'Adventure', title: 'Phnom Kulen\nby Vintage Jeep', price: 'On request', dates: 'On request', days: 2, style: 'group' as TourStyle, featured: true },
@@ -33,7 +34,6 @@ export const defaultTours = [
   { id: 'cardamom', image: images.tours.cardamom, type: 'Trekking', title: 'Cardamom Mountains:\nRainforest Trek', price: '$1,120', dates: 'Oct 3–9, 2027', days: 7, style: 'group' as TourStyle, featured: true },
   { id: 'northern-trails', image: images.tours.northernTrails, type: 'Dirt Bike', title: 'Northern Trails:\nDirt Bike Adventure', price: '$890', dates: 'Jan 10–14, 2027', days: 5, style: 'dirt-bike' as TourStyle, featured: false },
   { id: 'cardamom-enduro', image: images.tours.cardamomEnduro, type: 'Dirt Bike', title: 'Cardamom Enduro:\nJungle Dirt Bike Tour', price: '$760', dates: 'Feb 14–17, 2027', days: 4, style: 'dirt-bike' as TourStyle, featured: false },
-  { id: 'angkor-sunrise', image: images.tours.angkorSunrise, type: 'Day Tour', title: 'Angkor Wat Sunrise\nTour by Tuk Tuk', price: '$45', dates: 'Daily departures', days: 1, style: 'day' as TourStyle, featured: false },
   { id: 'banteay-srei', image: images.tours.banteaySrei, type: 'Day Tour', title: 'Banteay Srei &\nCountryside Day Tour', price: '$75', dates: 'Daily departures', days: 1, style: 'day' as TourStyle, featured: false },
 ]
 
@@ -59,6 +59,7 @@ registerContentType('tours', (items) => {
       days: Number(item.days ?? 1),
       style: (item.style as TourStyle) || 'group',
       featured: Boolean(item.featured),
+      badge: typeof item.badge === 'string' && item.badge.trim() ? item.badge.trim() : undefined,
     }
   })
   const nextFeatured = mapped.filter((t) => t.featured)
@@ -80,6 +81,7 @@ export function TourCard({ tour, showLength = false, datePrefix = 'from ' }: { t
     <a className="pillar" href={tour.id ? `#/package/${encodeURIComponent(tour.id)}` : '#/package'} ref={card}>
       <div className="pillar__img" ref={media} data-squircle="44">
         <img src={tour.image} alt="" loading="lazy" />
+        {tour.badge && <span className="pillar__badge">{tour.badge}</span>}
         <div className="pillar__overlay" aria-hidden="true">
           <div className="pillar__label" ref={label}>
             <span className="pill">{hasFromPrice ? `From ${tour.price}` : tour.price}</span>

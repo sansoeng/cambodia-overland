@@ -74,31 +74,31 @@ export const DEFAULT_ABOUT = {
   ],
   team: [
     {
-      name: 'Sokha Chan',
-      role: 'Founder & lead guide',
+      name: 'Lao',
+      role: 'Founder',
       intro:
-        'Grew up in a village outside Siem Reap and began guiding at Angkor as a teenager. Twelve years on, he still knows the quietest path to every temple.',
+        'A seasoned guide with eight years of experience and a Master’s in Tourism Management from Bournemouth University. Lao founded Cambodia Overland Travel to share the true spirit of Siem Reap and Cambodia with travellers.',
       img: images.about.team[0],
     },
     {
-      name: 'Sreymom Kim',
-      role: 'Trip specialist',
+      name: 'Seyha',
+      role: 'Group leader & dirt bike operations specialist',
       intro:
-        'Plans every route and answers every message herself. She knows each homestay family by name, and exactly which dishes to ask them for.',
+        'Leads our group adventures and keeps our dirt bike fleet and routes running smoothly, from trail planning to day-to-day operations.',
       img: images.about.team[1],
     },
     {
-      name: 'Dara Pich',
-      role: 'Driver & dirt-bike guide',
+      name: 'Borith',
+      role: 'Group leader',
       intro:
-        'Knows the red-dirt back roads to the Cardamom Mountains better than any map, and keeps every bike and van running perfectly.',
+        'Leads travellers across Cambodia’s temples, countryside and communities, making sure every journey runs smoothly from start to finish.',
       img: images.about.team[2],
     },
     {
-      name: 'Channary Ouk',
-      role: 'Community & homestays',
+      name: 'JoJo',
+      role: 'IT specialist',
       intro:
-        'Works with our partner villages so every visit is fair and welcome, from school mornings to evening meals with host families.',
+        'Looks after our website, booking systems and digital tools so travellers can plan and book their Cambodia adventure with ease.',
       img: images.about.team[3],
     },
   ],

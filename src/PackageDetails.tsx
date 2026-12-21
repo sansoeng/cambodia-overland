@@ -29,6 +29,7 @@ import {
   GOOD_TO_KNOW_ICONS,
   mergePackageDetails,
   type ItineraryDay,
+  type PackageLeader,
   type PackageStay,
 } from './packageDefaults'
 
@@ -781,6 +782,56 @@ function StayDialog({
   )
 }
 
+/** Airbnb-style "Meet your hosts": a circular photo switcher above a profile card and bio. */
+function TourLeaders({ leaders, teamNote }: { leaders: PackageLeader[]; teamNote?: string }) {
+  const [active, setActive] = useState(0)
+  const list = leaders.filter((leader) => leader.name)
+  const signature = list.map((leader) => leader.name).join('|')
+  useEffect(() => setActive(0), [signature])
+  if (!list.length) return null
+  const index = Math.min(active, list.length - 1)
+  const leader = list[index]
+  return (
+    <section className="pd-leaders" aria-labelledby="pd-guide-title">
+      <div className="pd__guide-head">
+        <h2 className="pd__h3 pd__guide-title" id="pd-guide-title">
+          Meet your guide{list.length > 1 ? 's' : ''}
+        </h2>
+        {list.length > 1 && (
+          <div className="pd__guide-switcher" role="tablist" aria-label="Tour leaders">
+            {list.map((item, i) => (
+              <button
+                key={item.name}
+                type="button"
+                role="tab"
+                aria-selected={i === index}
+                aria-label={`${item.name}, ${item.role}`}
+                className={`pd__guide-pick${i === index ? ' is-active' : ''}`}
+                onClick={() => setActive(i)}
+              >
+                <img src={item.img} alt="" />
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+      <div className="pd__guide">
+        <div className="pd__guide-card" key={leader.name}>
+          <div className="pd__avatar">
+            <img src={leader.img} alt={leader.name} />
+          </div>
+          <h3>{leader.name}</h3>
+          <p>{leader.role}</p>
+        </div>
+        <div className="pd__guide-bio" aria-live="polite">
+          <p key={leader.name} className="pd__guide-copy">{leader.bio}</p>
+          {teamNote && <p className="pd__guide-team">{teamNote}</p>}
+        </div>
+      </div>
+    </section>
+  )
+}
+
 export default function PackageDetails({ slug = 'discovery' }: { slug?: string }) {
   const rootRef = useRef<HTMLDivElement>(null)
   useSquircles(rootRef)
@@ -942,19 +993,7 @@ export default function PackageDetails({ slug = 'discovery' }: { slug?: string }
             </section>
             <hr />
 
-            <h2 className="pd__h3 pd__guide-title">Meet your guide</h2>
-            <div className="pd__guide">
-              <div className="pd__guide-card">
-                <div className="pd__avatar">
-                  <img src={pkg.guide.img} alt={pkg.guide.name} />
-                </div>
-                <h3>{pkg.guide.name}</h3>
-                <p>{pkg.guide.role}</p>
-              </div>
-              <div className="pd__guide-bio">
-                <p>{pkg.guide.bio}</p>
-              </div>
-            </div>
+            <TourLeaders leaders={pkg.leaders} teamNote={pkg.teamNote} />
           </div>
 
           <aside className="pd__book">
