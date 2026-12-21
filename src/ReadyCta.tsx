@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef } from 'react'
 import { homeCopy } from './siteDefaults'
 import { images } from './siteImages'
+import { PillButton } from './sections'
 
 /*
  * Homepage CTA — "Ready to experience Cambodia?" — rebuilt from Tidescape's pinned CTA.
@@ -221,6 +222,7 @@ export function ReadyCta() {
             <figure
               key={photo.key}
               className={`ready__img ready__img--${photo.key}`}
+              data-squircle="44"
               ref={(el) => { photos.current[photo.key] = el }}
             >
               <img src={photo.src} alt={photo.alt} loading="lazy" draggable={false} />
@@ -234,15 +236,7 @@ export function ReadyCta() {
             </h2>
             <div className="ready__copy">
               <p>{homeCopy.readyIntro}</p>
-              <a className="ready__cta" href="#/customize">
-                <span className="ready__cta-row">
-                  <svg viewBox="0 0 14 19" width="14" height="19" fill="none" aria-hidden="true">
-                    <path d="M1.25 1.5v12h11.33" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                    <path d="m8.75 9.5 4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                  <span>{homeCopy.readyCta || 'Customise your trip'}</span>
-                </span>
-              </a>
+              <PillButton href="#/customize" className="ready__cta">{homeCopy.readyCta || 'Customise your trip'}</PillButton>
             </div>
           </div>
         </div>

@@ -924,31 +924,24 @@ html.lenis { scroll-behavior: auto; }
 /* Home — "Ready to experience Cambodia?": pinned CTA rebuilt from Tidescape's scroll trigger.
    JS adds .is-animated on desktop/tablet (not reduced motion); the stage sticks for four spacer blocks
    while the corner photos and centre copy are spring-driven. Without JS/motion the static layout shows. */
-.ready { --ready-pad: clamp(24px, 5.6svh, 50px); --ready-img-h: min(380px, 42.2svh); position: relative; padding: calc(100 * var(--u)) 20px; background: var(--color-background-alt); color: var(--color-primary); }
+.ready { --ready-pad: clamp(24px, 5.6svh, 50px); --ready-img-h: min(380px, 42.2svh); position: relative; padding: calc(100 * var(--u)) 20px; color: var(--color-primary); }
 .ready__pin { position: relative; display: flex; justify-content: center; }
 .ready__stage { position: relative; width: 100%; max-width: 1600px; height: calc(100svh - 2 * var(--ready-pad)); min-height: 520px; margin: 0 auto; overflow: clip; }
 .ready.is-animated .ready__pin { position: sticky; top: 0; z-index: 1; height: 100svh; padding: var(--ready-pad) 0; }
 .ready.is-animated .ready__stage { height: 100%; min-height: 0; }
 .ready__spacer { display: none; }
 .ready.is-animated .ready__spacer { display: block; height: 35svh; }
-.ready__img { position: absolute; z-index: 2; width: 28%; max-width: 350px; height: var(--ready-img-h); margin: 0; overflow: hidden; border-radius: 24px; background: color-mix(in srgb, var(--color-primary) 8%, var(--color-background-alt)); pointer-events: none; }
+.ready__img { position: absolute; z-index: 2; width: 28%; max-width: 350px; height: var(--ready-img-h); margin: 0; overflow: hidden; border-radius: 44px; background: var(--color-background-alt); pointer-events: none; }
 .ready__img img { display: block; width: 100%; height: 100%; object-fit: cover; user-select: none; }
 .ready__img--tl { top: 0; left: 0; }
 .ready__img--tr { top: 0; right: 0; }
 .ready__img--bl { bottom: 0; left: 0; }
 .ready__img--br { bottom: 0; right: 0; }
 .ready__center { position: absolute; inset: 0; z-index: 3; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; padding: 0 16px; text-align: center; pointer-events: none; }
-.ready__title { width: 100%; max-width: 850px; margin: 0; font: 500 clamp(38px, 80 / 1440 * 100vw, 88px)/1.16 var(--font-medium); letter-spacing: -.035em; text-wrap: balance; }
+.ready__title { width: 100%; max-width: 850px; margin: 0; font-family: var(--font-medium); font-weight: 500; font-size: var(--fs-title); line-height: 1.1; letter-spacing: -.03em; text-wrap: balance; }
 .ready__copy { display: flex; flex-direction: column; align-items: center; gap: 30px; width: 100%; max-width: 650px; }
-.ready__copy p { margin: 0; font-size: clamp(16px, 20 / 1440 * 100vw, 20px); line-height: 1.5; color: color-mix(in srgb, var(--color-primary) 82%, var(--color-grey)); text-wrap: balance; }
-.ready__cta { pointer-events: auto; display: inline-flex; flex-direction: column; align-items: stretch; padding: 0 0 3px; border-bottom: 2px solid currentColor; color: var(--color-primary); text-decoration: none; font: 500 clamp(15px, 19 / 1440 * 100vw, 19px)/1 var(--font-medium); letter-spacing: .005em; text-transform: uppercase; }
-.ready__cta-row { display: inline-flex; align-items: center; gap: 8px; }
-.ready__cta-row svg { flex: none; width: 13px; height: 17px; color: #E85118; transition: transform .35s cubic-bezier(.2, .8, .2, 1); }
-@media (hover: hover) {
-  .ready__cta:hover .ready__cta-row svg { transform: translate(3px, -2px); }
-}
-.ready__cta:active .ready__cta-row svg { transform: translate(1px, -1px); }
-.ready__cta:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 5px; border-radius: 4px; }
+.ready__copy p { margin: 0; font-size: var(--fs-paragraph); line-height: 1.55; color: var(--color-grey); text-wrap: balance; }
+.ready__cta { pointer-events: auto; }
 .ready.is-animated .ready__img, .ready.is-animated .ready__center { will-change: transform; }
 .ready.is-animated .ready__center { will-change: transform, opacity; }
 @media (min-width: 810px) and (max-width: 1199px) {
@@ -956,7 +949,7 @@ html.lenis { scroll-behavior: auto; }
   .ready__img { height: min(280px, 38svh); }
   .ready.is-animated .ready__spacer { height: 30svh; }
   .ready__center { gap: 16px; }
-  .ready__title { max-width: 480px; font-size: clamp(40px, 52 / 1024 * 100vw, 54px); }
+  .ready__title { max-width: 620px; }
   .ready__copy { max-width: 430px; gap: 28px; }
 }
 @media (max-width: 809px) {
@@ -968,10 +961,8 @@ html.lenis { scroll-behavior: auto; }
   .ready__img--tr { order: 1; }
   .ready__center { position: relative; inset: auto; order: 2; gap: 16px; padding: 0 4px; pointer-events: auto; }
   .ready__img--bl { order: 3; }
-  .ready__title { max-width: 100%; font-size: clamp(32px, 9.2vw, 44px); line-height: 1.2; }
+  .ready__title { max-width: 100%; }
   .ready__copy { max-width: 100%; gap: 28px; }
-  .ready__copy p { font-size: clamp(16px, 4.4vw, 18px); line-height: 1.45; }
-  .ready__cta { font-size: 17px; }
 }
 
 /* Customise page (#/customize) — the full trip builder and request form. */
