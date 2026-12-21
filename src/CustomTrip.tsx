@@ -2,7 +2,6 @@ import { useCallback, useEffect, useId, useMemo, useRef, useState, type CSSPrope
 import { createPortal } from 'react-dom'
 import { PageHero } from './Hero'
 import SiteNav from './SiteNav'
-import { Footer } from './sections'
 import { Reveal, useFloatingLabel, usePinRefresh, useSquircles } from './motion'
 import { contact } from './ContactPage'
 import { apiUrl } from './apiBase'
@@ -11,7 +10,6 @@ import { homeCopy } from './siteDefaults'
 import { lockScroll, scrollToTarget } from './smooth'
 import {
   CUSTOM_TRIP_STOPS,
-  MONTHS,
   SAMPLE_DAYS,
   SAMPLE_HIGHLIGHTS,
   SAMPLE_NIGHTS,
@@ -62,19 +60,28 @@ const headingLines = () => {
   return [lines[0] || 'Cambodia Discovery,', lines[1] || 'made yours.'] as const
 }
 
-const monthsInRange = (from: number, to: number) => {
-  const out: number[] = []
-  if (from <= to) {
-    for (let m = from; m <= to; m += 1) out.push(m)
-  } else {
-    for (let m = from; m <= 12; m += 1) out.push(m)
-    for (let m = 1; m <= to; m += 1) out.push(m)
+/* Four season filters, styled like the Tour Packages listing filters. */
+type TripPeriod = { id: string; label: string; period: string; months: number[] }
+const TRIP_PERIODS: TripPeriod[] = [
+  { id: 'jan-mar', label: 'Jan – Mar', period: 'January – March', months: [1, 2, 3] },
+  { id: 'apr-jul', label: 'Apr – Jul', period: 'April – July', months: [4, 5, 6, 7] },
+  { id: 'aug-oct', label: 'Aug – Oct', period: 'August – October', months: [8, 9, 10] },
+  { id: 'nov-dec', label: 'Nov – Dec', period: 'November – December', months: [11, 12] },
+]
+const PERIOD_KEY = 'cambodia_customize_period'
+const readPeriodIndex = () => {
+  try {
+    const i = Number(sessionStorage.getItem(PERIOD_KEY))
+    return Number.isInteger(i) && i >= 0 && i < TRIP_PERIODS.length ? i : 0
+  } catch {
+    return 0
   }
-  return out
 }
-
-const periodLabelFor = (from: number, to: number) =>
-  from === to ? MONTHS[from - 1] : `${MONTHS[from - 1]} – ${MONTHS[to - 1]}`
+const rememberPeriodIndex = (index: number) => {
+  try {
+    sessionStorage.setItem(PERIOD_KEY, String(index))
+  } catch {}
+}
 
 const sampleMeta = (
   <ul className="ctrip__meta" aria-label="Sample journey at a glance">
@@ -159,36 +166,57 @@ export function CustomTripHighlights() {
 
 /* ------------------------------------------------------------------ Customise page */
 
-/** #/customize — pick travel months, choose a suggested journey, edit its details and send it. */
-export default function CustomTripPage() {
+/** Short Contact Us block under the customiser (replaces the full scrolling site footer on this page). */
+function CustomTripContact() {
+  return (
+    <footer className="ctrip-contact" id="contact" aria-labelledby="ctrip-contact-title">
+      <div className="ctrip-contact__inner">
+        <div className="ctrip-contact__intro">
+          <p className="eyebrow">Questions about your trip?</p>
+          <h2 id="ctrip-contact-title">Contact Us</h2>
+          <p>Tell us your dates and we’ll help shape the route. We usually reply within one working day.</p>
+        </div>
+        <dl className="ctrip-contact__details">
+          <div><dt>Email</dt><dd><a href={`mailto:${contact.email}`}>{contact.email}</a></dd></div>
+          <div><dt>Phone</dt><dd><a href={contact.phoneHref}>{contact.phone}</a></dd></div>
+          <div><dt>WhatsApp</dt><dd><a href={contact.whatsapp} target="_blank" rel="noopener noreferrer">{contact.whatsappDisplay}</a></dd></div>
+        </dl>
+      </div>
+      <div className="ctrip-contact__bar">
+        <p>© 2026 Cambodia Overland · All rights reserved.</p>
+        <nav className="ctrip-contact__links" aria-label="Contact and legal">
+          <a href="#/contact">Contact page</a>
+          <a href="#/privacy">Privacy Policy</a>
+          <a href="#/terms">Terms &amp; Conditions</a>
+        </nav>
+        <button type="button" className="ctrip-contact__top" onClick={() => scrollToTarget(0)}>Back to top</button>
+      </div>
+    </footer>
+  )
+}
+
+/** #/customize and #/customize/<suggestion-id> — pick travel dates, choose a suggested journey, edit and send it. */
+export default function CustomTripPage({ slug }: { slug?: string }) {
   const root = useRef<HTMLDivElement>(null)
   useSquircles(root)
   usePinRefresh()
   const lines = headingLines()
-  const [fromMonth, setFromMonth] = useState(1)
-  const [toMonth, setToMonth] = useState(4)
-  const [selectedId, setSelectedId] = useState<string | null>(null)
-
-  const periodLabel = periodLabelFor(fromMonth, toMonth)
-  const months = monthsInRange(fromMonth, toMonth)
-  const suggestions = TRIP_SUGGESTIONS.filter((s) => s.months.some((m) => months.includes(m)))
-  const selected = selectedId ? TRIP_SUGGESTIONS.find((s) => s.id === selectedId) ?? null : null
-
-  const scrollToWorkspace = () => {
-    window.setTimeout(() => {
-      const el = document.getElementById('ctrip-workspace')
-      if (el) scrollToTarget(Math.max(0, el.getBoundingClientRect().top + window.scrollY - 84))
-    }, 60)
+  const [periodIndex, setPeriodIndexState] = useState(readPeriodIndex)
+  const setPeriodIndex = (index: number) => {
+    setPeriodIndexState(index)
+    rememberPeriodIndex(index)
   }
 
+  const period = TRIP_PERIODS[periodIndex] ?? TRIP_PERIODS[0]
+  const suggestions = TRIP_SUGGESTIONS.filter((s) => s.months.some((m) => period.months.includes(m)))
+  const selected = slug ? TRIP_SUGGESTIONS.find((s) => s.id === slug) ?? null : null
+
+  // Real hash routes: the app's page transition (and browser Back) handles the planner ↔ journey detail switch.
   const openSuggestion = (id: string) => {
-    setSelectedId(id)
-    window.setTimeout(() => scrollToTarget(0), 60)
+    window.location.hash = `#/customize/${encodeURIComponent(id)}`
   }
-
   const closeSuggestion = () => {
-    setSelectedId(null)
-    scrollToWorkspace()
+    window.location.hash = '#/customize'
   }
 
   return (
@@ -205,22 +233,20 @@ export default function CustomTripPage() {
       )}
       <main>
         {selected ? (
-          <TripDetail key={selected.id} suggestion={selected} periodLabel={periodLabel} onBack={closeSuggestion} />
+          <TripDetail key={selected.id} suggestion={selected} periodLabel={period.period} onBack={closeSuggestion} />
         ) : (
           <section className="ctrip ctrip--page" id="ctrip-workspace" aria-label="Customise your Cambodia journey">
             <MonthPlanner
-              fromMonth={fromMonth}
-              toMonth={toMonth}
-              periodLabel={periodLabel}
+              periodIndex={periodIndex}
+              periodLabel={period.period}
               suggestions={suggestions}
-              onFromChange={setFromMonth}
-              onToChange={setToMonth}
+              onPeriodChange={setPeriodIndex}
               onSelect={openSuggestion}
             />
           </section>
         )}
       </main>
-      <Footer />
+      <CustomTripContact />
     </div>
   )
 }
@@ -252,29 +278,22 @@ function SuggestionCard({ suggestion, onSelect }: { suggestion: TripSuggestion; 
           </div>
         </div>
       </div>
-      <div className="ctrip-sug__meta">
-        <p>{suggestion.days} days · From USD {suggestion.price.toLocaleString('en-US')} pp · Best {suggestion.bestMonths}</p>
-        <h3>{suggestion.title}</h3>
-      </div>
+      <h3>{suggestion.title}</h3>
     </button>
   )
 }
 
 function MonthPlanner({
-  fromMonth,
-  toMonth,
+  periodIndex,
   periodLabel,
   suggestions,
-  onFromChange,
-  onToChange,
+  onPeriodChange,
   onSelect,
 }: {
-  fromMonth: number
-  toMonth: number
+  periodIndex: number
   periodLabel: string
   suggestions: TripSuggestion[]
-  onFromChange: (month: number) => void
-  onToChange: (month: number) => void
+  onPeriodChange: (index: number) => void
   onSelect: (id: string) => void
 }) {
   return (
@@ -284,20 +303,17 @@ function MonthPlanner({
           <p className="eyebrow">Step 1 · Choose your months</p>
           <h2>When would you like to travel?</h2>
         </div>
-        <div className="ctrip__months" role="group" aria-label="Preferred travel months">
-          <label className="ctrip-month">
-            <span>From</span>
-            <select value={fromMonth} onChange={(e) => onFromChange(Number(e.target.value))}>
-              {MONTHS.map((m, i) => <option key={m} value={i + 1}>{m}</option>)}
-            </select>
-          </label>
-          <span className="ctrip__months-sep" aria-hidden="true">–</span>
-          <label className="ctrip-month">
-            <span>To</span>
-            <select value={toMonth} onChange={(e) => onToChange(Number(e.target.value))}>
-              {MONTHS.map((m, i) => <option key={m} value={i + 1}>{m}</option>)}
-            </select>
-          </label>
+        <div className="ctrip__filterbar" role="group" aria-label="Preferred travel period">
+          {TRIP_PERIODS.map((p, i) => (
+            <button
+              key={p.id}
+              type="button"
+              className="ctrip__filter"
+              aria-pressed={periodIndex === i}
+              aria-label={p.period}
+              onClick={() => onPeriodChange(i)}
+            >{p.label}</button>
+          ))}
         </div>
       </div>
 
@@ -317,8 +333,8 @@ function MonthPlanner({
         </div>
       ) : (
         <div className="ctrip__nosug">
-          <p>No sample journeys match those months yet.</p>
-          <button type="button" onClick={() => { onFromChange(1); onToChange(12) }}>Show all months</button>
+          <p>No sample journeys match this period yet.</p>
+          <button type="button" onClick={() => onPeriodChange(0)}>View January – March</button>
         </div>
       )}
     </>

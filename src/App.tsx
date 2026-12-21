@@ -422,14 +422,16 @@ export default function App() {
     '#/privacy': PrivacyPage,
     '#/terms': TermsPage,
   }
-  // Story articles live at #/stories/<slug>, region pages at #/regions/<slug>, tour packages at #/package/<slug>.
-  const isDynamic = route.startsWith('#/stories/') || route.startsWith('#/regions/') || route.startsWith('#/package/')
+  // Story articles live at #/stories/<slug>, tour packages at #/package/<slug>, regions at #/regions/<slug>,
+  // and suggested journeys at #/customize/<suggestion-id> so the app transition runs on planner ↔ detail.
+  const isDynamic = route.startsWith('#/stories/') || route.startsWith('#/regions/') || route.startsWith('#/package/') || route.startsWith('#/customize/')
   const Page = isDynamic ? null : pages[route] ?? Home
   return (
     <>
       {Page ? <Page key={route} />
         : route.startsWith('#/package/') ? <PackageDetails key={route} slug={decodeURIComponent(route.slice('#/package/'.length))} />
         : route.startsWith('#/regions/') ? <RegionPage key={route} slug={decodeURIComponent(route.slice('#/regions/'.length))} />
+        : route.startsWith('#/customize/') ? <CustomTripPage key={route} slug={decodeURIComponent(route.slice('#/customize/'.length))} />
         : <BlogPostPage key={route} slug={decodeURIComponent(route.slice('#/stories/'.length))} />}
       {isStaging && <StagingBadge />}
       <div className="ptx" ref={overlay} aria-hidden="true">
