@@ -1,5 +1,6 @@
-import { useId, useRef, useState, type FormEvent } from 'react'
+import { useId, useRef, useState, type CSSProperties, type FormEvent } from 'react'
 import { PageHero } from './Hero'
+import SiteNav from './SiteNav'
 import { Footer } from './sections'
 import { Reveal, usePinRefresh, useSquircles } from './motion'
 import { contact } from './ContactPage'
@@ -14,6 +15,7 @@ import {
   SAMPLE_HIGHLIGHTS,
   SAMPLE_NIGHTS,
   SAMPLE_PRICE_PER_PERSON,
+  STOP_LIBRARY,
   TRIP_INTERESTS,
   TRIP_STYLES,
   TRIP_SUGGESTIONS,
@@ -173,7 +175,7 @@ export default function CustomTripPage() {
 
   const openSuggestion = (id: string) => {
     setSelectedId(id)
-    scrollToWorkspace()
+    window.setTimeout(() => scrollToTarget(0), 60)
   }
 
   const closeSuggestion = () => {
@@ -182,18 +184,22 @@ export default function CustomTripPage() {
   }
 
   return (
-    <div className="listing ctrip-page" ref={root} data-bg-root>
-      <PageHero
-        img={images.about.hero}
-        alt="Monks in saffron robes at Angkor"
-        lines={[lines[0], lines[1]]}
-        intro={homeCopy.customIntro}
-      />
+    <div className={`listing ctrip-page${selected ? ' ctrip-detail-page' : ''}`} ref={root} data-bg-root>
+      {selected ? (
+        <SiteNav tone="dark" />
+      ) : (
+        <PageHero
+          img={images.about.hero}
+          alt="Monks in saffron robes at Angkor"
+          lines={[lines[0], lines[1]]}
+          intro={homeCopy.customIntro}
+        />
+      )}
       <main>
-        <section className="ctrip ctrip--page" id="ctrip-workspace" aria-label="Customise your Cambodia journey">
-          {selected ? (
-            <TripDetail key={selected.id} suggestion={selected} periodLabel={periodLabel} onBack={closeSuggestion} />
-          ) : (
+        {selected ? (
+          <TripDetail key={selected.id} suggestion={selected} periodLabel={periodLabel} onBack={closeSuggestion} />
+        ) : (
+          <section className="ctrip ctrip--page" id="ctrip-workspace" aria-label="Customise your Cambodia journey">
             <MonthPlanner
               fromMonth={fromMonth}
               toMonth={toMonth}
@@ -203,8 +209,8 @@ export default function CustomTripPage() {
               onToChange={setToMonth}
               onSelect={openSuggestion}
             />
-          )}
-        </section>
+          </section>
+        )}
       </main>
       <Footer />
     </div>
@@ -258,13 +264,12 @@ function MonthPlanner({
         <p className="ctrip__suggest-title">
           {suggestions.length} suggested {suggestions.length === 1 ? 'journey' : 'journeys'} for {periodLabel}
         </p>
-        <p className="ctrip__suggest-hint">Pick one to see the day-by-day plan, then make it yours.</p>
       </div>
 
       {suggestions.length ? (
         <div className="ctrip__suggestions">
           {suggestions.map((s, i) => (
-            <Reveal key={s.id} delay={(i % 2) * 80}>
+            <Reveal key={s.id} delay={(i % 3) * 80}>
               <button
                 type="button"
                 className="ctrip-sug"
@@ -273,25 +278,18 @@ function MonthPlanner({
               >
                 <div className="ctrip-sug__img">
                   <img src={s.img} alt={s.alt} loading="lazy" />
-                  <span className="ctrip-sug__badge">{s.days} days · {s.nights} nights</span>
-                </div>
-                <div className="ctrip-sug__body">
-                  <p className="ctrip-sug__meta">From USD {s.price.toLocaleString('en-US')} pp · Best {s.bestMonths}</p>
-                  <h3>{s.title}</h3>
-                  <p className="ctrip-sug__route">{s.route.join(' · ')}</p>
-                  <p className="ctrip-sug__text">{s.summary}</p>
-                  <ul className="ctrip-sug__tags" aria-label="Journey highlights">
-                    {s.highlights.slice(0, 3).map((h) => <li key={h}>{h}</li>)}
-                  </ul>
-                  <div className="ctrip-sug__foot">
-                    <span className="ctrip-sug__style">{s.styleLabel}</span>
-                    <span className="btn-split ctrip-sug__cta" aria-hidden="true">
-                      <span className="btn-split__label">View &amp; customise</span>
-                      <span className="btn-split__icon">
-                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                  <div className="ctrip-sug__overlay" aria-hidden="true">
+                    <div className="ctrip-sug__label">
+                      <span className="pill">View &amp; customise</span>
+                      <span className="pill pill--icon">
+                        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" strokeWidth="1.5" /></svg>
                       </span>
-                    </span>
+                    </div>
                   </div>
+                </div>
+                <div className="ctrip-sug__meta">
+                  <p>{s.days} days · From USD {s.price.toLocaleString('en-US')} pp · Best {s.bestMonths}</p>
+                  <h3>{s.title}</h3>
                 </div>
               </button>
             </Reveal>
@@ -318,40 +316,67 @@ function TripDetail({
   periodLabel: string
   onBack: () => void
 }) {
+  const gallery = [
+    { src: suggestion.img, alt: suggestion.alt },
+    ...suggestion.stops.map((st) => {
+      const stop = STOP_LIBRARY[st.id]
+      return { src: stop.img, alt: stop.alt }
+    }),
+  ].filter((g, i, list) => g.src && list.findIndex((x) => x.src === g.src) === i).slice(0, 3)
+
+  const facts = [
+    ['Duration', `${suggestion.days} days, ${suggestion.nights} nights`, 'M12 3.5a8.5 8.5 0 1 1 0 17 8.5 8.5 0 0 1 0-17ZM12 7.5V12l3 2'],
+    ['From', `USD ${suggestion.price.toLocaleString('en-US')} pp`, 'M3.5 12.2V4.5a1 1 0 0 1 1-1h7.7l8.3 8.3a1.5 1.5 0 0 1 0 2.1l-6.6 6.6a1.5 1.5 0 0 1-2.1 0l-8.3-8.3ZM8 8h.01'],
+    ['Best months', suggestion.bestMonths, 'M5 5.5h14a1 1 0 0 1 1 1V19a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6.5a1 1 0 0 1 1-1ZM4 10h16M8 3.5v4M16 3.5v4'],
+    ['Travel style', suggestion.styleLabel, 'M12 3.5a8.5 8.5 0 1 1 0 17 8.5 8.5 0 0 1 0-17ZM15.5 8.5l-2 5-5 2 2-5 5-2Z'],
+  ] as const
+
+  const scrollToEditor = () => {
+    const el = document.getElementById('ctrip-editor')
+    if (el) scrollToTarget(Math.max(0, el.getBoundingClientRect().top + window.scrollY - 90))
+  }
+
   return (
     <>
-      <div className="ctrip__detailbar">
-        <button type="button" className="ctrip__back" onClick={onBack}>
+      <header className="pd__head ctrip-pd__head">
+        <button type="button" className="ctrip__back ctrip-pd__back" onClick={onBack}>
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M14 8H3M7 4 3 8l4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
           All suggestions
         </button>
-        <p className="ctrip__period">Planning for {periodLabel}</p>
+        <p className="eyebrow">Suggested journey · Planning for {periodLabel}</p>
+        <h1>{suggestion.title}</h1>
+        <dl className="pd__facts">
+          {facts.map(([label, value, icon]) => (
+            <div className="pd__fact" key={label}>
+              <svg className="pd__fact-icon" viewBox="0 0 24 24" width={24} height={24} aria-hidden="true">
+                <path d={icon} fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+              <div>
+                <dt>{label}</dt>
+                <dd>{value}</dd>
+              </div>
+            </div>
+          ))}
+        </dl>
+      </header>
+
+      <div className="pd__gwrap">
+        <div className="pd__gallery ctrip-pd__gallery" aria-hidden="true">
+          {gallery.map((g, i) => (
+            <div className={`pd__gbtn is-${i + 1}`} key={`${g.src}-${i}`}>
+              <img src={g.src} alt={g.alt} />
+            </div>
+          ))}
+        </div>
       </div>
 
-      <div className="ctrip__detailhead">
-        <div>
-          <p className="eyebrow">Suggested journey · {suggestion.days} days / {suggestion.nights} nights</p>
-          <h2>{suggestion.title}</h2>
-          <p className="ctrip__detailintro">{suggestion.summary}</p>
-          <p className="ctrip__detailroute">{suggestion.route.join(' · ')}</p>
-          <ul className="ctrip__meta">
-            <li>From USD {suggestion.price.toLocaleString('en-US')} pp</li>
-            <li>{suggestion.styleLabel}</li>
-            <li>Best {suggestion.bestMonths}</li>
-          </ul>
-        </div>
-        <div className="ctrip__detailimg">
-          <img src={suggestion.img} alt={suggestion.alt} />
-        </div>
-      </div>
-
-      <div className="ctrip__plangrid">
-        <div className="ctrip__itinerary">
-          <div className="ctrip__secthead">
-            <h3>Suggested day-by-day plan</h3>
-            <p>Open any day for the details. It’s a starting point — edit it below.</p>
-          </div>
-          <div className="ctrip__days">
+      <div className="pd__body ctrip-pd__body">
+        <div className="pd__main ctrip-pd__main">
+          <p className="pd__label">Journey Overview</p>
+          <p className="pd__lead">{suggestion.summary}</p>
+          <hr />
+          <h2 className="pd__h3">Suggested itinerary</h2>
+          <div className="ctrip-days ctrip-days--pd">
             {suggestion.itinerary.map((d) => (
               <details className="ctrip-day" key={d.day} open={d.day === 1}>
                 <summary>
@@ -369,31 +394,60 @@ function TripDetail({
               </details>
             ))}
           </div>
+          <hr />
+          <h2 className="pd__h3">What’s included</h2>
+          <Reveal>
+            <ul className="pd__list">
+              {suggestion.included.map((item, i) => (
+                <li key={item} style={{ '--i': i } as CSSProperties}>
+                  <svg className="pd__check" viewBox="0 0 28 28" width={28} height={28} aria-hidden="true">
+                    <circle cx="14" cy="14" r="13" pathLength={1} />
+                    <path d="M9 14.5l3.2 3.2L19 11" pathLength={1} />
+                  </svg>
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </Reveal>
         </div>
 
-        <aside className="ctrip__included" aria-label="What is included">
-          <h3>What’s included</h3>
-          <ul>
-            {suggestion.included.map((item) => <li key={item}>{item}</li>)}
-          </ul>
-          <div className="ctrip__included-note">
-            <span>Sample price</span>
-            <strong>USD {suggestion.price.toLocaleString('en-US')} pp</strong>
-            <small>Based on {suggestion.nights} nights. Your final quote depends on your dates, hotels and group size.</small>
+        <aside className="pd__book ctrip-pd__book" aria-label="Plan summary">
+          <div className="pd__price">
+            <div>
+              <strong>from USD {suggestion.price.toLocaleString('en-US')}</strong>
+              <span>per person</span>
+            </div>
+            <em>{suggestion.days} days</em>
           </div>
+          <div className="pd__date">
+            <svg className="pd__date-svg" viewBox="0 0 24 24" width={40} height={40} fill="none" aria-hidden="true">
+              <path d="M5 5.5h14a1 1 0 0 1 1 1V19a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6.5a1 1 0 0 1 1-1ZM4 10h16M8 3.5v4M16 3.5v4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+            <div>
+              <span>Best months</span>
+              <strong>{suggestion.bestMonths}</strong>
+            </div>
+          </div>
+          <button type="button" className="btn-split ctrip-pd__cta" onClick={scrollToEditor}>
+            <span className="btn-split__label">Customise this trip</span>
+            <span className="btn-split__icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
+            </span>
+          </button>
+          <small>Change stops, nights and style below. No payment now.</small>
         </aside>
       </div>
 
-      <div className="ctrip__editor">
+      <section className="ctrip__editor ctrip-pd__editor" id="ctrip-editor" aria-labelledby="ctrip-editor-title">
         <div className="ctrip__editor-head">
           <div>
             <p className="eyebrow">Step 2 · Make it yours</p>
-            <h3>Edit the details and send it to us</h3>
+            <h2 id="ctrip-editor-title">Customise this trip</h2>
           </div>
           <p>Turn stops on or off, change nights, pick your style and interests — we’ll tailor the plan around you.</p>
         </div>
         <SuggestionBuilder suggestion={suggestion} periodLabel={periodLabel} />
-      </div>
+      </section>
     </>
   )
 }
@@ -592,11 +646,6 @@ function SuggestionBuilder({ suggestion, periodLabel }: { suggestion: TripSugges
   return (
     <div className="ctrip__builder">
       <Reveal className="ctrip__left">
-        <div className="ctrip__col-head">
-          <h3>Your stops and nights</h3>
-          <p>Turn stops on or off, and add as many nights as you like.</p>
-        </div>
-
         <div className="ctrip__stops">
           {stops.map((stop) => {
             const entry = plan[stop.id]

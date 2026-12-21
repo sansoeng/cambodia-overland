@@ -220,7 +220,7 @@ export const TRIP_SUGGESTIONS: TripSuggestion[] = [
     days: 8,
     nights: 7,
     price: 743,
-    styleLabel: 'Culture, Nature & Countryside',
+    styleLabel: 'Culture & nature',
     styleId: 'comfort',
     interests: ['temples', 'rainforest', 'villages'],
     months: [11, 12, 1, 2, 3, 4],
