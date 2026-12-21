@@ -10,7 +10,7 @@ import { mergeDefaults, registerContentType } from './contentStore'
 
 type TeamMember = { name: string; role: string; intro: string; img: string }
 type Founder = { eyebrow: string; name: string; fullName: string; role: string; bio: string; image: string }
-type FounderMessage = { eyebrow: string; title: string; text: string; signature: string }
+type FounderMessage = { title: string; text: string; signature: string }
 type NewsItem = { source: string; title: string; url: string }
 
 const clone = <T,>(value: T): T => JSON.parse(JSON.stringify(value)) as T

@@ -57,7 +57,6 @@ export const DEFAULT_ABOUT = {
     image: images.about.founder,
   },
   founderMessage: {
-    eyebrow: 'A message from founder Lao',
     title: '“Travel with us, and you travel with Cambodia.”',
     text: 'Every trip is planned by locals, travels every route we sell, and gives back to the communities we visit.',
     signature: 'Lao — Founder',
