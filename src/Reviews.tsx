@@ -11,11 +11,11 @@ export type Review = { name: string; from: string; text: string }
 // Real guest reviews from the Angkor Wat Sunrise Tour by Tuk Tuk on Airbnb:
 // https://www.airbnb.com/experiences/4357283
 export const reviews: Review[] = [
-  { name: 'Sue', from: 'Seaforth, Australia', text: 'Vaesna was such a great tour guide. He knew all the perfect places to get the best photos and even took some for us. He had so much knowledge, could answer all our questions and spoke perfect English. If you haven’t been to Angkor Wat yet I’d highly recommend the sunrise tour, when you arrive it’s so dark you can’t see anything then as the sun comes up it’s all revealed and it’s spectacular.' },
-  { name: 'Tanya', from: 'Sydney, Australia', text: 'Really loved our tour with Muniz! He was super informative and answered every question we had with positivity. He was very respectful towards us and to others in tours, let us take our time and had very good English to understand. He also takes great pictures, we have so many great memories photographed! Would highly recommend to anyone visiting Angkor Wat' },
-  { name: 'Riccardo', from: 'Dubai, United Arab Emirates', text: 'A magnificent tour, 5 stars! Our guide Muniz was FANTASTIC: very knowledgeable and well prepared, and so much fun to be around. He brought the temples and their history to life and made the whole morning special. The tuk-tuk ride was great too, comfortable and a lovely way to see Angkor. Highly recommended to anyone visiting Siem Reap!' },
-  { name: 'William', from: 'San Francisco, CA', text: 'Fantastic tour. The Temples are a must see and this was the perfect way to see them. Everything was organized and well structured. Our guide was very friendly and knowledgeable. And the sites were amazing. Highly recommend.' },
-  { name: 'Jennifer', from: 'Sydney, Australia', text: 'Amazing to see the sun rise over Angkor Wat. We were very well informed and looked after by our guide, Veasna, as we explored a number of the temples. Would highly recommend.' },
+  { name: 'Sue', from: 'Seaforth, Australia', text: 'Vaesna was such a great tour guide. He knew all the perfect places to get the best photos and even took some for us. If you haven’t been to Angkor Wat yet I’d highly recommend the sunrise tour.' },
+  { name: 'Tanya', from: 'Sydney, Australia', text: 'Really loved our tour with Muniz! He was super informative and respectful, and he even took great pictures for us. Would highly recommend to anyone visiting Angkor Wat.' },
+  { name: 'Riccardo', from: 'Dubai, United Arab Emirates', text: 'A magnificent tour, 5 stars! Our guide Muniz brought the temples and their history to life and made the whole morning special. The tuk-tuk ride was great too.' },
+  { name: 'William', from: 'San Francisco, CA', text: 'Fantastic tour. The temples are a must-see and this was the perfect way to see them. Everything was organized and our guide was very friendly and knowledgeable.' },
+  { name: 'Jennifer', from: 'Sydney, Australia', text: 'Amazing to see the sun rise over Angkor Wat. Our guide Veasna was very informative and looked after us as we explored the temples. Would highly recommend.' },
 ]
 
 registerContentType('reviews', (items) => {

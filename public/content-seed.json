@@ -1,5 +1,5 @@
 {
-  "exportedAt": "2026-12-21T07:46:19.589Z",
+  "exportedAt": "2026-12-21T07:52:26.503Z",
   "documents": [
     {
       "type": "homepage",
@@ -48,6 +48,48 @@
         "title": "About Cambodia Overland",
         "statement": "We are a Cambodian team of guides, drivers and trip planners showing travellers the country we love.",
         "heroImage": "/assets/cam-monks-angkor.webp",
+        "founder": {
+          "eyebrow": "Our founder",
+          "name": "Lao",
+          "fullName": "Hak Lao Chheuy",
+          "role": "Founder & lead guide",
+          "bio": "Lao grew up in a farming village near the Thai border in Banteay Meanchey, studied under a tamarind tree and spent four years living at a Buddhist monastery in Sisophon. He moved to Siem Reap after high school, became a licensed tour guide in 2016, and later earned a Chevening Scholarship for a Master’s in Tourism Management at Bournemouth University. Through Cambodia Overland Travel, he shares the Cambodia he knows and loves — beyond the postcard of Angkor Wat.",
+          "image": "/assets/leader-lao.webp",
+          "facts": [
+            "Licensed tour guide in Siem Reap",
+            "Chevening Scholar",
+            "MSc Tourism Management, Bournemouth University"
+          ]
+        },
+        "founderMessage": {
+          "eyebrow": "A message from founder Lao",
+          "title": "“Travel with us, and you travel with Cambodia.”",
+          "text": "I grew up in a small farming village near the Thai border, where school was a long bike ride away and life was simple. Living at a monastery taught me to slow down and appreciate what I had. Moving to Siem Reap and becoming a tour guide changed my life — not because I left home behind, but because it let me share it.\n\nCambodia is so much more than Angkor Wat. It is the families who cook for you in the countryside, the villages on the Tonlé Sap, the long road across the Cardamom Mountains, and the young people building their futures here. When I started Cambodia Overland Travel, I wanted every trip to give something back to those places and people.\n\nThank you for travelling with us. We will plan every route ourselves, travel it with you, and make sure you leave with the same love for Cambodia that I have.",
+          "signature": "Lao\nFounder, Cambodia Overland Travel"
+        },
+        "featuredNews": [
+          {
+            "source": "Cambodianess",
+            "date": "January 2024",
+            "title": "Social Media Trailblazer: Haklao’s Digital Campaign to Showcase Cambodia to the World",
+            "excerpt": "How a young Siem Reap tour guide used social media to share Cambodia’s destinations — and his Chevening journey to Bournemouth — with the world.",
+            "url": "https://cambodianess.com/article/social-media-trailblazer-haklaos-digital-campaign-to-showcase-cambodia-to-the-world"
+          },
+          {
+            "source": "Good Morning Cambodia",
+            "date": "October 2025",
+            "title": "Haklao Chheuy: a tour guide’s Cambodia beyond Angkor Wat",
+            "excerpt": "Lao joins the Good Morning Cambodia podcast to talk village life, the Cardamom Mountains, and a four-day Siem Reap itinerary that goes beyond the temples.",
+            "url": "https://gmcambodia.com/podcast-hub/haklao-chheuy/"
+          },
+          {
+            "source": "Bournemouth University",
+            "date": "April 2022",
+            "title": "From Angkor Wat to Bournemouth – A Chevening Scholar’s Story",
+            "excerpt": "From a remote Cambodian village and a Buddhist monastery to a Chevening Scholarship in the UK — Lao’s first-person student story.",
+            "url": "https://microsites.bournemouth.ac.uk/student-blog/2022/04/14/from-angkor-wat-to-bournemouth-a-chevening-scholars-story/"
+          }
+        ],
         "stats": [
           {
             "value": 12,
@@ -90,12 +132,6 @@
         ],
         "team": [
           {
-            "name": "Lao",
-            "role": "Founder",
-            "intro": "A seasoned guide with eight years of experience and a Master’s in Tourism Management from Bournemouth University. Lao founded Cambodia Overland Travel to share the true spirit of Siem Reap and Cambodia with travellers.",
-            "img": "/assets/leader-lao.webp"
-          },
-          {
             "name": "Seyha",
             "role": "Group leader & dirt bike operations specialist",
             "intro": "Leads our group adventures and keeps our dirt bike fleet and routes running smoothly, from trail planning to day-to-day operations.",
@@ -105,13 +141,19 @@
             "name": "Borith",
             "role": "Group leader",
             "intro": "Leads travellers across Cambodia’s temples, countryside and communities, making sure every journey runs smoothly from start to finish.",
-            "img": "/assets/team-3.webp"
+            "img": ""
           },
           {
             "name": "JoJo",
             "role": "IT specialist",
             "intro": "Looks after our website, booking systems and digital tools so travellers can plan and book their Cambodia adventure with ease.",
-            "img": "/assets/team-4.webp"
+            "img": ""
+          },
+          {
+            "name": "Driver",
+            "role": "Local driver",
+            "intro": "Gets our travellers safely from airports, towns and trailheads to the places in between — and always knows the best roadside stop for lunch.",
+            "img": ""
           }
         ]
       }
@@ -1823,7 +1865,7 @@
         "slug": "sue",
         "name": "Sue",
         "from": "Seaforth, Australia",
-        "text": "Vaesna was such a great tour guide. He knew all the perfect places to get the best photos and even took some for us. He had so much knowledge, could answer all our questions and spoke perfect English. If you haven’t been to Angkor Wat yet I’d highly recommend the sunrise tour, when you arrive it’s so dark you can’t see anything then as the sun comes up it’s all revealed and it’s spectacular."
+        "text": "Vaesna was such a great tour guide. He knew all the perfect places to get the best photos and even took some for us. If you haven’t been to Angkor Wat yet I’d highly recommend the sunrise tour."
       }
     },
     {
@@ -1834,7 +1876,7 @@
         "slug": "tanya",
         "name": "Tanya",
         "from": "Sydney, Australia",
-        "text": "Really loved our tour with Muniz! He was super informative and answered every question we had with positivity. He was very respectful towards us and to others in tours, let us take our time and had very good English to understand. He also takes great pictures, we have so many great memories photographed! Would highly recommend to anyone visiting Angkor Wat"
+        "text": "Really loved our tour with Muniz! He was super informative and respectful, and he even took great pictures for us. Would highly recommend to anyone visiting Angkor Wat."
       }
     },
     {
@@ -1845,7 +1887,7 @@
         "slug": "riccardo",
         "name": "Riccardo",
         "from": "Dubai, United Arab Emirates",
-        "text": "A magnificent tour, 5 stars! Our guide Muniz was FANTASTIC: very knowledgeable and well prepared, and so much fun to be around. He brought the temples and their history to life and made the whole morning special. The tuk-tuk ride was great too, comfortable and a lovely way to see Angkor. Highly recommended to anyone visiting Siem Reap!"
+        "text": "A magnificent tour, 5 stars! Our guide Muniz brought the temples and their history to life and made the whole morning special. The tuk-tuk ride was great too."
       }
     },
     {
@@ -1856,7 +1898,7 @@
         "slug": "william",
         "name": "William",
         "from": "San Francisco, CA",
-        "text": "Fantastic tour. The Temples are a must see and this was the perfect way to see them. Everything was organized and well structured. Our guide was very friendly and knowledgeable. And the sites were amazing. Highly recommend."
+        "text": "Fantastic tour. The temples are a must-see and this was the perfect way to see them. Everything was organized and our guide was very friendly and knowledgeable."
       }
     },
     {
@@ -1867,7 +1909,7 @@
         "slug": "jennifer",
         "name": "Jennifer",
         "from": "Sydney, Australia",
-        "text": "Amazing to see the sun rise over Angkor Wat. We were very well informed and looked after by our guide, Veasna, as we explored a number of the temples. Would highly recommend."
+        "text": "Amazing to see the sun rise over Angkor Wat. Our guide Veasna was very informative and looked after us as we explored the temples. Would highly recommend."
       }
     },
     {
