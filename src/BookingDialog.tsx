@@ -14,11 +14,21 @@ import { apiUrl } from './apiBase'
  */
 
 export type BookingTripInfo = {
+  id?: string
   name: string
   dates: string
   length: string
   price: number
   img: string
+  isDayTour?: boolean
+}
+
+const sunriseDiscountRate = (travellers: number) => {
+  if (travellers >= 7) return 0.5
+  if (travellers === 6) return 0.45
+  if (travellers >= 4) return 0.35
+  if (travellers >= 3) return 0.3
+  return 0
 }
 
 const defaultTrip: BookingTripInfo = {
@@ -32,7 +42,10 @@ const defaultDepartures = [`${defaultTrip.dates} (group departure)`, 'Other date
 const defaultRooms = ['Twin or double share', 'Single room (supplement applies)', 'Not sure yet']
 const MAX_TRAVELLERS = 16
 const ACCESS_KEY = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY as string | undefined
-const money = (n: number) => `$${n.toLocaleString('en-US')}`
+const money = (n: number) => {
+  const rounded = Math.round(n * 100) / 100
+  return `$${rounded.toLocaleString('en-US', Number.isInteger(rounded) ? undefined : { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
+}
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms))
 /* The loading animation shows for at least this long, so the hand-off to the check mark never flickers. */
 const MIN_LOADING_MS = 1200
@@ -145,13 +158,25 @@ function BookingDialog({
     }
     if (f.get('botcheck')) return // honeypot ticked: a bot, drop silently
 
+    const isDayTour = Boolean(trip.isDayTour || (rooms.length === 1 && /no room/i.test(rooms[0])))
+    const departureValue = v('departure') || trip.dates
+    const roomValue = isDayTour ? 'No room needed (day tour)' : v('room')
     const hasPrice = trip.price > 0
+    const discountRate = trip.id === 'angkor-sunrise' ? sunriseDiscountRate(travellers) : 0
+    const rawTotal = travellers * trip.price
+    const finalTotal = rawTotal * (1 - discountRate)
+    const unitFinal = trip.price * (1 - discountRate)
+    const totalLabel = hasPrice
+      ? discountRate > 0
+        ? `from ${money(finalTotal)} (${Math.round(discountRate * 100)}% group discount: ${travellers} × ${money(unitFinal)}, was ${money(rawTotal)})`
+        : `from ${money(rawTotal)} (${travellers} × ${money(trip.price)})`
+      : 'Price on request'
     const details = {
       Trip: trip.name,
-      Departure: v('departure'),
+      [isDayTour ? 'Preferred date' : 'Departure']: departureValue,
       Travellers: String(travellers),
-      Room: v('room'),
-      'Estimated total': hasPrice ? `from ${money(travellers * trip.price)} (${travellers} × ${money(trip.price)})` : 'Price on request',
+      ...(isDayTour ? {} : { Room: roomValue }),
+      'Estimated total': totalLabel,
       Name: v('name'),
       Email: v('email'),
       Phone: v('phone') || '—',
@@ -172,10 +197,10 @@ function BookingDialog({
           email: v('email'),
           phone: v('phone') || undefined,
           trip: trip.name,
-          departure: v('departure'),
-          room: v('room'),
+          departure: departureValue,
+          room: roomValue,
           travellers,
-          estimatedTotal: hasPrice ? `from ${money(travellers * trip.price)}` : 'Price on request',
+          estimatedTotal: hasPrice ? `from ${money(finalTotal)}` : 'Price on request',
           message: v('message') || undefined,
           source: window.location.href,
         }),
@@ -226,6 +251,12 @@ function BookingDialog({
   })
   const err = (name: Field) => errors[name] && <span className="ct__err" id={`${uid}-${name}-err`}>{errors[name]}</span>
   const sending = status.kind === 'sending'
+  const isSunrise = trip.id === 'angkor-sunrise'
+  const isDayTour = Boolean(trip.isDayTour || (rooms.length === 1 && /no room/i.test(rooms[0])))
+  const discountRate = isSunrise ? sunriseDiscountRate(travellers) : 0
+  const rawTotal = travellers * trip.price
+  const finalTotal = rawTotal * (1 - discountRate)
+  const unitFinal = trip.price * (1 - discountRate)
 
   return createPortal(
     <div ref={rootRef} className={`pd-dlg bk${open ? ' is-open' : ''}`} inert={!open} onClick={onClose}>
@@ -297,22 +328,38 @@ function BookingDialog({
                       <output aria-live="polite">{travellers} {travellers === 1 ? 'traveller' : 'travellers'}</output>
                       <button type="button" aria-label="Add a traveller" disabled={travellers >= MAX_TRAVELLERS} onClick={() => setTravellers((n) => Math.min(MAX_TRAVELLERS, n + 1))}>+</button>
                     </div>
+                    {isSunrise && (
+                      <span className={`bk__discount-hint${discountRate > 0 ? ' is-active' : ''}`} aria-live="polite">
+                        {discountRate > 0
+                          ? `${Math.round(discountRate * 100)}% group discount applied (${money(unitFinal)} pp)`
+                          : '3+ travellers save 30–50%'}
+                      </span>
+                    )}
                   </div>
-                  <label className="ct__field ct__field--full" htmlFor={`${uid}-departure`}>
-                    <span>Departure</span>
-                    <select id={`${uid}-departure`} name="departure" defaultValue={departures[0]}>
-                      {departures.map((d) => <option key={d}>{d}</option>)}
-                    </select>
-                  </label>
-                  <label className="ct__field ct__field--full" htmlFor={`${uid}-room`}>
-                    <span>Room</span>
-                    <select id={`${uid}-room`} name="room" defaultValue={rooms[0]}>
-                      {rooms.map((r) => <option key={r}>{r}</option>)}
-                    </select>
-                  </label>
+                  {isDayTour ? (
+                    <label className="ct__field ct__field--full" htmlFor={`${uid}-departure`}>
+                      <span>Preferred date <em>(optional)</em></span>
+                      <input id={`${uid}-departure`} name="departure" type="date" />
+                    </label>
+                  ) : (
+                    <>
+                      <label className="ct__field ct__field--full" htmlFor={`${uid}-departure`}>
+                        <span>Departure</span>
+                        <select id={`${uid}-departure`} name="departure" defaultValue={departures[0]}>
+                          {departures.map((d) => <option key={d}>{d}</option>)}
+                        </select>
+                      </label>
+                      <label className="ct__field ct__field--full" htmlFor={`${uid}-room`}>
+                        <span>Room</span>
+                        <select id={`${uid}-room`} name="room" defaultValue={rooms[0]}>
+                          {rooms.map((r) => <option key={r}>{r}</option>)}
+                        </select>
+                      </label>
+                    </>
+                  )}
                   <label className="ct__field ct__field--full" htmlFor={`${uid}-message`}>
                     <span>Anything we should know? <em>(optional)</em></span>
-                    <textarea id={`${uid}-message`} name="message" rows={4} placeholder="Dietary needs, celebrations, questions about the trip…" />
+                    <textarea id={`${uid}-message`} name="message" rows={2} placeholder="Dietary needs, celebrations, questions about the trip…" />
                   </label>
                   {/* Honeypot for spam bots: hidden from people and screen readers. */}
                   <input type="checkbox" name="botcheck" className="bk__hp" tabIndex={-1} autoComplete="off" aria-hidden="true" />
@@ -324,8 +371,18 @@ function BookingDialog({
 
                 <div className="bk__foot">
                   <div className="bk__total">
-                    <span>Estimated total</span>
-                    <strong>{trip.price > 0 ? `from ${money(travellers * trip.price)}` : 'Price on request'}</strong>
+                    <span>
+                      Estimated total
+                      {discountRate > 0 && <em className="bk__discount-tag">−{Math.round(discountRate * 100)}%</em>}
+                    </span>
+                    <strong>
+                      {trip.price > 0 ? (
+                        <>
+                          {discountRate > 0 && <s className="bk__total-was">{money(rawTotal)}</s>}
+                          {`from ${money(finalTotal)}`}
+                        </>
+                      ) : 'Price on request'}
+                    </strong>
                     <small>No payment now. We confirm availability and the final price first.</small>
                   </div>
                   <button type="submit" className="btn-split is-light bk__submit" disabled={sending}>

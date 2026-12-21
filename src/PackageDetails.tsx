@@ -873,11 +873,13 @@ export default function PackageDetails({ slug = 'discovery' }: { slug?: string }
   return (
     <BookingProvider
       trip={{
+        id: slug,
         name: pkg.title.replace(/\n/g, ' '),
         dates: pkg.dates,
         length: `${pkg.days} ${pkg.days === 1 ? 'day' : 'days'}`,
         price: pkg.priceNumber,
         img: pkg.image,
+        isDayTour: pkg.days === 1,
       }}
       departures={pkg.bookingDepartures}
       rooms={pkg.bookingRooms}
@@ -997,6 +999,12 @@ export default function PackageDetails({ slug = 'discovery' }: { slug?: string }
           </div>
 
           <aside className="pd__book">
+            {slug === 'angkor-sunrise' && (
+              <div className="pd__deal">
+                <strong>Group discount · up to 50% off</strong>
+                <span>3+: 30% · 4–5: 35% · 6: 45% · 7–8: 50%</span>
+              </div>
+            )}
             <div className="pd__price">
               <div>
                 <strong>{pkg.price.trim().startsWith('$') ? `from ${pkg.price}` : pkg.price}</strong>

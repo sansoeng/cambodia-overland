@@ -342,9 +342,9 @@ export default function App() {
       root.classList.remove('ptx-covered')
       // One frame for the new page to paint under the panel, then lift it.
       requestAnimationFrame(() => {
-        gsap.to(logo.current, { y: -28, autoAlpha: 0, duration: 0.55, ease: 'power2.in' })
+        gsap.to(logo.current, { y: -22, autoAlpha: 0, duration: 0.26, ease: 'power2.in' })
         gsap.to(el, {
-          clipPath: 'inset(0% 0% 100% 0%)', duration: 0.8, ease: 'power2.inOut',
+          clipPath: 'inset(0% 0% 100% 0%)', duration: 0.42, ease: 'power2.inOut',
           onUpdate() { if (this.progress() >= 0.3) root.classList.remove('is-page-loading') },
           onComplete: () => {
             root.classList.remove('is-page-loading')
@@ -391,18 +391,18 @@ export default function App() {
           requestAnimationFrame(() => requestAnimationFrame(() => { heroReady().then(reveal) }))
         },
       })
-        .to(el, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.8, ease: 'power2.inOut' }, 0)
+        .to(el, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.42, ease: 'power2.inOut' }, 0)
         // Fully covered: hide the page underneath so only the panel and logo are drawn during the build.
-        .call(() => root.classList.add('ptx-covered'), undefined, 0.8)
-        .to(peak, { y: 0, duration: 0.9, ease: 'expo.out' }, 0.36)
-        .to(sunrise, { y: 0, duration: 1.05, ease: 'power3.out' }, 0.5)
-        .to(sunrise, { x: 0, duration: 1.05, ease: 'sine.out' }, 0.5)
-        .to(sun, { fill: LP.colors.sun, duration: 0.9, ease: 'power1.inOut' }, 0.5)
-        .to(glow, { autoAlpha: 1, scale: 1, duration: 0.6, ease: 'power2.out' }, 0.62)
-        .to(glow, { autoAlpha: 0, scale: 1.25, duration: 0.45, ease: 'power1.in' }, 1.15)
-        .to(l1, { y: 0, duration: 0.6, ease: 'expo.out', stagger: 0.03 }, 0.66)
-        .to(l2, { y: 0, duration: 0.6, ease: 'expo.out', stagger: 0.03 }, 0.78)
-        .to({}, { duration: 0.08 })
+        .call(() => root.classList.add('ptx-covered'), undefined, 0.42)
+        .to(peak, { y: 0, duration: 0.45, ease: 'expo.out' }, 0.15)
+        .to(sunrise, { y: 0, duration: 0.5, ease: 'power3.out' }, 0.2)
+        .to(sunrise, { x: 0, duration: 0.5, ease: 'sine.out' }, 0.2)
+        .to(sun, { fill: LP.colors.sun, duration: 0.45, ease: 'power1.inOut' }, 0.2)
+        .to(glow, { autoAlpha: 1, scale: 1, duration: 0.28, ease: 'power2.out' }, 0.24)
+        .to(glow, { autoAlpha: 0, scale: 1.25, duration: 0.22, ease: 'power1.in' }, 0.52)
+        .to(l1, { y: 0, duration: 0.3, ease: 'expo.out', stagger: 0.015 }, 0.28)
+        .to(l2, { y: 0, duration: 0.3, ease: 'expo.out', stagger: 0.015 }, 0.34)
+        .to({}, { duration: 0.02 })
     }
     window.addEventListener('hashchange', on)
     return () => window.removeEventListener('hashchange', on)

@@ -81,7 +81,12 @@ export function TourCard({ tour, showLength = false, datePrefix = 'from ', spotl
     <a className={`pillar${spotlight ? ' pillar--spotlight' : ''}`} href={tour.id ? `#/package/${encodeURIComponent(tour.id)}` : '#/package'} ref={card}>
       <div className="pillar__img" ref={media} data-squircle="44">
         <img src={tour.image} alt="" loading="lazy" />
-        {tour.badge && <span className="pillar__badge">{tour.badge}</span>}
+        {(tour.badge || tour.id === 'angkor-sunrise') && (
+          <div className="pillar__badges">
+            {tour.badge && <span className="pillar__badge">{tour.badge}</span>}
+            {tour.id === 'angkor-sunrise' && <span className="pillar__badge pillar__badge--deal">Up to 50% off</span>}
+          </div>
+        )}
         <div className="pillar__overlay" aria-hidden="true">
           <div className="pillar__label" ref={label}>
             <span className="pill">{hasFromPrice ? `From ${tour.price}` : tour.price}</span>
