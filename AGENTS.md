@@ -23,6 +23,11 @@ guides, editorial stories, an about page, ethical-tourism page, contact, and leg
 This project is **not** affiliated with `~/Desktop/BCE` (Battambang Construction & Engineering), even
 though both share the same Figma Make scaffold, Tailwind v4, and port defaults. Do not cross-edit.
 
+> **Mandatory workflow (from 2026-12-21):** every update — feature, fix, content, design, animation,
+> docs or config — must be verified, committed, version-bumped/tagged and pushed to **staging**
+> automatically. Never leave verified work only in the working tree, and never wait for a separate
+> "push" request. Production (`main`) still requires explicit user approval. See §7–§8.
+
 ---
 
 ## 2. Commands
@@ -227,6 +232,12 @@ Full details, secrets and the cutover checklist: [`docs/CLOUDFLARE.md`](docs/CLO
   `CLOUDFLARE_API_KEY`, `CLOUDFLARE_EMAIL`, `CLOUDFLARE_ACCOUNT_ID`, optional
   `VITE_WEB3FORMS_ACCESS_KEY`.
 - **Manual deploy:** `pnpm deploy:staging` / `pnpm deploy`.
+- **Mandatory staging auto-push (from 2026-12-21):** Every update to this repo — feature, bug fix,
+  copy/content, design/animation, docs or config — MUST be verified, committed, version-bumped/tagged
+  per the release rules, and pushed to `origin staging` automatically. Do not stop at local edits and
+  do not wait for a separate "push" instruction. Staging (`staging.cambodiaoverlandtravel.com`) is
+  the default integration/review target. `main` / production is only updated on explicit user
+  approval.
 - **Do not push to `main` casually** — it deploys production. Use the `staging` branch for anything
   unverified; staging is live at `staging.cambodiaoverlandtravel.com`.
 - **Legacy:** production used to be served by GitHub Pages. The apex and `www` were cut over to this
@@ -239,6 +250,9 @@ Full details, secrets and the cutover checklist: [`docs/CLOUDFLARE.md`](docs/CLO
 
 ## 8. Working agreements
 
+- **Always push updates to staging.** Every change — no matter how small — ends with a commit on
+  `staging`, a version bump + annotated tag, `git push origin staging` and the tag, and a CI/live
+  staging check. Never leave verified work sitting only in the working tree.
 - Verify in the browser before claiming a UI change works. Check the console for errors and confirm
   the page title, not just a 200 status.
 - Prefer small, targeted edits. This is a design-heavy codebase; keep the existing naming
