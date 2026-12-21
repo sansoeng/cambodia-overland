@@ -1,13 +1,24 @@
 import { Fragment, useMemo, useState, type CSSProperties } from 'react'
 import { Reveal } from './motion'
-import { cambodiaPath, lakePath, project } from './cambodiaGeo'
-import { DEFAULT_DISCOVERY_DETAILS, type RouteStop } from './packageDefaults'
+import {
+  cambodiaPath,
+  lakePath,
+  mekongPath,
+  project,
+  provincesPath,
+  tonleSapRiverPath,
+} from './cambodiaGeo'
+import { ANGKOR_VIEWBOX, AngkorMapBase, projectAngkor } from './angkorMap'
+import { DEFAULT_DISCOVERY_DETAILS, type RouteMapKind, type RouteStop } from './packageDefaults'
 
 /*
- * "Your route": a plain list of stops beside a quiet map of Cambodia (true outline from Natural Earth).
+ * "Your route": a plain list of stops beside a quiet map of Cambodia (true outline from Natural Earth)
+ * or, for Siem Reap day tours, an illustrated map of Angkor Archaeological Park.
  * On reveal the route draws once and the pins fade in; hovering a stop (list or pin) shows its name and a photo above it.
  */
 export type Stop = RouteStop
+
+const CAMBODIA_VIEWBOX = { x: 20, y: 18, w: 560, h: 472 }
 
 // Catmull-Rom spline through the stops, as cubic Béziers.
 function smooth(pts: [number, number][]) {
@@ -23,12 +34,18 @@ function smooth(pts: [number, number][]) {
 export default function RouteMap({
   title = DEFAULT_DISCOVERY_DETAILS.routeTitle,
   stops = DEFAULT_DISCOVERY_DETAILS.routeStops,
+  map = 'cambodia',
 }: {
   title?: string
   stops?: Stop[]
+  map?: RouteMapKind
 }) {
   const [active, setActive] = useState<number | null>(null)
-  const pts = useMemo(() => stops.map((s) => project([s.lon, s.lat])), [stops])
+  const box = map === 'angkor' ? ANGKOR_VIEWBOX : CAMBODIA_VIEWBOX
+  const pts = useMemo(
+    () => stops.map((s) => (map === 'angkor' ? projectAngkor([s.lon, s.lat]) : project([s.lon, s.lat]))),
+    [stops, map],
+  )
   const route = useMemo(() => (pts.length >= 2 ? smooth(pts) : ''), [pts])
   const hover = (i: number | null) => () => setActive(i)
   const titleLines = title.split('\n')
@@ -63,11 +80,31 @@ export default function RouteMap({
       </Reveal>
 
       <Reveal className="rm__mapwrap">
-        <figure className="rm__map" data-squircle="44">
+        <figure className={`rm__map rm__map--${map}`} data-squircle="44">
           <div className="rm__canvas">
-          <svg viewBox="20 18 560 472" role="img" aria-label={`Map of the route through Cambodia: ${stops.map((s) => s.name).join(', ')}`}>
-            <path className="rm__kh" d={cambodiaPath} />
-            <path className="rm__lake" d={lakePath} />
+          <svg
+            viewBox={`${box.x} ${box.y} ${box.w} ${box.h}`}
+            role="img"
+            aria-label={
+              map === 'angkor'
+                ? `Map of the route through Angkor Archaeological Park: ${stops.map((s) => s.name).join(', ')}`
+                : `Map of the route through Cambodia: ${stops.map((s) => s.name).join(', ')}`
+            }
+          >
+            {map === 'angkor' ? (
+              <AngkorMapBase />
+            ) : (
+              <>
+                <path className="rm__kh" d={cambodiaPath} />
+                <path className="rm__provinces" d={provincesPath} />
+                <path className="rm__lake" d={lakePath} />
+                <path className="rm__waterline" d={mekongPath} />
+                <path className="rm__waterline rm__waterline--thin" d={tonleSapRiverPath} />
+                <text className="rm__maplabel rm__maplabel--water" x={223} y={278} textAnchor="middle">Tonlé Sap</text>
+                <text className="rm__maplabel rm__maplabel--water" transform="translate(411 238) rotate(78)" textAnchor="middle">Mekong</text>
+              </>
+            )}
+            {map === 'angkor' && <path className="rm__route-halo" d={route} />}
             <path className="rm__route" d={route} pathLength={1} />
             {stops.map((s, i) => {
               const [x, y] = pts[i]
@@ -87,17 +124,24 @@ export default function RouteMap({
               )
             })}
           </svg>
-          {/* Photo cards sit above each pin (positioned in % of the 560×472 viewBox) and fade in on hover. */}
-          {stops.map((s, i) => (
-            <div
-              key={s.name}
-              className={`rm__card${active === i ? ' is-active' : ''}`}
-              style={{ left: `${((pts[i][0] - 20) / 560) * 100}%`, top: `${((pts[i][1] - 18) / 472) * 100}%` }}
-              aria-hidden="true"
-            >
-              <img src={s.img} alt="" loading="lazy" />
-            </div>
-          ))}
+          {/* Photo cards sit above each pin (positioned in % of the 560×472 viewBox) and fade in on hover.
+              Pins near the top of the Angkor map flip the card below so it is never clipped. */}
+          {stops.map((s, i) => {
+            const below = map === 'angkor' && pts[i][1] < 165
+            return (
+              <div
+                key={s.name}
+                className={`rm__card${below ? ' is-below' : ''}${active === i ? ' is-active' : ''}`}
+                style={{
+                  left: `${((pts[i][0] - box.x) / box.w) * 100}%`,
+                  top: `${((pts[i][1] - box.y) / box.h) * 100}%`,
+                }}
+                aria-hidden="true"
+              >
+                <img src={s.img} alt="" loading="lazy" />
+              </div>
+            )
+          })}
           </div>
         </figure>
       </Reveal>

@@ -65,7 +65,7 @@ function Tours() {
         <CarouselArrows edge={edge} step={step} label="tours" />
       </div>
       <div className="pillars carousel-track" ref={track}>
-        {tours.map((tour) => <TourCard key={tour.id} tour={tour} datePrefix="" />)}
+        {tours.map((tour) => <TourCard key={tour.id} tour={tour} datePrefix="" spotlight={Boolean(tour.badge)} />)}
       </div>
       <div className="section-more">
         <PillButton href="#/tours">{homeCopy.toursCta}</PillButton>

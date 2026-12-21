@@ -70,7 +70,7 @@ registerContentType('tours', (items) => {
 })
 
 /* Tengile MalaMala hover: a pill label follows the cursor over the image and slides up from a mask. */
-export function TourCard({ tour, showLength = false, datePrefix = 'from ' }: { tour: Tour; showLength?: boolean; datePrefix?: string }) {
+export function TourCard({ tour, showLength = false, datePrefix = 'from ', spotlight = false }: { tour: Tour; showLength?: boolean; datePrefix?: string; spotlight?: boolean }) {
   const card = useRef<HTMLAnchorElement>(null)
   const media = useRef<HTMLDivElement>(null)
   const label = useRef<HTMLDivElement>(null)
@@ -78,7 +78,7 @@ export function TourCard({ tour, showLength = false, datePrefix = 'from ' }: { t
   const hasFromPrice = tour.price.trim().startsWith('$')
   const showDatePrefix = !/^(On request|Daily)/i.test(tour.dates)
   return (
-    <a className="pillar" href={tour.id ? `#/package/${encodeURIComponent(tour.id)}` : '#/package'} ref={card}>
+    <a className={`pillar${spotlight ? ' pillar--spotlight' : ''}`} href={tour.id ? `#/package/${encodeURIComponent(tour.id)}` : '#/package'} ref={card}>
       <div className="pillar__img" ref={media} data-squircle="44">
         <img src={tour.image} alt="" loading="lazy" />
         {tour.badge && <span className="pillar__badge">{tour.badge}</span>}

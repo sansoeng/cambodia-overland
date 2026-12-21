@@ -47,7 +47,7 @@ export const images = {
     tonleSap: a('cam-stilt-village.webp'), // Tonlé Sap: Floating Villages
     phnomPenh: a('cam-phnom-penh.webp'), // Phnom Penh & the Mekong Riverside
     cardamom: a('cam-cardamom.webp'),    // Cardamom Mountains: Rainforest Trek
-    kulenMekong: a('trip/hl-waterfall.webp'), // Kulen & Mekong Adventure
+    kulenMekong: a('trip/kulen-mekong-waterfall-aerial.webp'), // Kulen & Mekong Adventure
     kulenJeep: a('trip/day8-cloud-river.webp'), // Phnom Kulen by Vintage Jeep
     /* Tour Packages page only (placeholders) */
     northernTrails: a('cam-rice-field.webp'),   // Northern Trails: Dirt Bike Adventure
@@ -164,12 +164,18 @@ export const images = {
 
   /* Kulen & Mekong Adventure package */
   kulenMekong: {
-    waterfall: a('trip/hl-waterfall.webp'),      // Phnom Kulen Waterfall
-    sunrise: a('trip/hl-cloud-sunrise.webp'),    // Sunrise over the forested hills
-    kayak: a('trip/day6-kayak.webp'),            // Kayaking downstream to Koh Han
-    mekong: a('day8-mekong.webp'),               // Mekong River near Kratie
-    lodge: a('trip/day7-cabin.webp'),            // Beng Mealea Lodge
-    siemReap: a('a40d9.webp'),                   // Angkor Wat at sunrise, Siem Reap
+    waterfallAerial: a('trip/kulen-mekong-waterfall-aerial.webp'), // Kulen Waterfall seen from above
+    waterfall: a('trip/kulen-mekong-waterfall.webp'),              // Kulen Waterfall cascading into its pool
+    waterfallClose: a('trip/kulen-mekong-waterfall-close.webp'),   // Close-up of Kulen Waterfall
+    kayak: a('trip/kulen-mekong-kayak.webp'),                      // Kayaks lined up at the Koh Han sandbar camp
+    river: a('trip/kulen-mekong-river.webp'),                      // The Mekong River winding past sandy banks
+    campAerial: a('trip/kulen-mekong-camp-aerial.webp'),           // Aerial view of the Koh Han camp and boats
+    campTents: a('trip/kulen-mekong-camp-tents.webp'),             // Tents lined up on the Koh Han sandbar
+    floodedForest: a('trip/kulen-mekong-flooded-forest.webp'),     // Flooded forest along the Mekong
+    birds: a('trip/kulen-mekong-birds.webp'),                      // Waterbirds roosting in flooded trees
+    sandbarCamp: a('trip/kulen-mekong-sandbar-camp.webp'),         // Sandbar camp between two river channels
+    campLife: a('trip/kulen-mekong-camp-life.webp'),               // Campers relaxing on the sandbar
+    campSunset: a('trip/kulen-mekong-camp-sunset.webp'),           // Late light over the sandbar camp
   },
 
   /* Angkor Wat Sunrise Tour by Tuk Tuk package */

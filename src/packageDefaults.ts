@@ -37,6 +37,8 @@ export type RouteStop = {
   img: string
 }
 
+export type RouteMapKind = 'cambodia' | 'angkor'
+
 export type ItineraryDay = {
   layout: 'h' | 'v' | 'w'
   img: string
@@ -72,6 +74,7 @@ export type PackageDetailsData = {
   leaders: PackageLeader[]
   teamNote: string
   routeTitle: string
+  routeMap: RouteMapKind
   routeStops: RouteStop[]
   highlights: Feature[]
   itineraryIntroImg: string
@@ -203,6 +206,7 @@ export const DEFAULT_DISCOVERY_DETAILS: Omit<PackageDetailsData, 'slug' | 'title
   leaders: TOUR_LEADERS,
   teamNote: TOUR_TEAM_NOTE,
   routeTitle: 'Six stops,\none journey',
+  routeMap: 'cambodia',
   routeStops: [
     { name: 'Siem Reap', days: 'Day 01–02', lon: 103.86, lat: 13.362, label: 'r', img: images.itineraryDays[1].main },
     { name: 'Battambang', days: 'Day 03–04', lon: 103.198, lat: 13.095, label: 'l', img: images.itineraryDays[3].main },
@@ -336,11 +340,18 @@ export const DEFAULT_KULEN_MEKONG_DETAILS: Omit<PackageDetailsData, 'slug' | 'ti
   overview:
     'This four-day journey pairs the sacred plateau of Phnom Kulen with the wild waterways of the upper Mekong. Travel from Siem Reap by minivan and easy-rider motorbike, camp beneath the forest near Kulen Waterfall, kayak downstream to the community campsite at Koh Han, visit Sopheakmit Waterfall and overnight at Beng Mealea Lodge before returning to Siem Reap.',
   gallery: [
-    { src: images.kulenMekong.waterfall, alt: 'Kulen Waterfall cascading through the jungle' },
-    { src: images.kulenMekong.kayak, alt: 'Kayaking downstream to Koh Han' },
-    { src: images.kulenMekong.mekong, alt: 'The Mekong River near Kratie' },
-    { src: images.kulenMekong.sunrise, alt: 'Sunrise over the forested hills of Phnom Kulen' },
-    { src: images.kulenMekong.lodge, alt: 'Garden lodge near Beng Mealea' },
+    { src: images.kulenMekong.waterfall, alt: 'Kulen Waterfall cascading into its jungle pool' },
+    { src: images.kulenMekong.kayak, alt: 'Kayaks lined up on the sandbar beside the tents at Koh Han' },
+    { src: images.kulenMekong.river, alt: 'The Mekong River winding past sandy banks and forest' },
+    { src: images.kulenMekong.waterfallAerial, alt: 'Aerial view of Kulen Waterfall surrounded by jungle' },
+    { src: images.kulenMekong.waterfallClose, alt: 'Close-up of the cascades at Kulen Waterfall' },
+    { src: images.kulenMekong.campAerial, alt: 'Aerial view of the tent camp and boats on the Koh Han sandbar' },
+    { src: images.kulenMekong.campTents, alt: 'A row of tents on the sandy riverbank at Koh Han' },
+    { src: images.kulenMekong.floodedForest, alt: 'Flooded forest and calm channels along the Mekong' },
+    { src: images.kulenMekong.birds, alt: 'Waterbirds roosting in the flooded trees near Koh Han' },
+    { src: images.kulenMekong.sandbarCamp, alt: 'Camp set up on a narrow sandbar between two river channels' },
+    { src: images.kulenMekong.campLife, alt: 'Travellers relaxing beside the tents on the sandbar' },
+    { src: images.kulenMekong.campSunset, alt: 'Late afternoon light over the Koh Han sandbar camp' },
   ],
   included: [
     'Meals as specified in the itinerary',
@@ -351,7 +362,7 @@ export const DEFAULT_KULEN_MEKONG_DETAILS: Omit<PackageDetailsData, 'slug' | 'ti
   notIncluded: ['International flights', 'Visa fees', 'Travel insurance', 'Tips & personal expenses'],
   stays: [
     {
-      img: images.kulenMekong.sunrise,
+      img: images.kulenMekong.waterfallAerial,
       name: 'Phnom Kulen campsite',
       place: 'Phnom Kulen National Park',
       nights: 'Night 1',
@@ -360,7 +371,7 @@ export const DEFAULT_KULEN_MEKONG_DETAILS: Omit<PackageDetailsData, 'slug' | 'ti
         'After a day exploring hidden temples, the Sacred Reclining Buddha and Kulen Waterfall, settle in for a night camping inside Phnom Kulen National Park. Bring swimwear for the waterfall and a light layer for the cool evening.',
     },
     {
-      img: images.kulenMekong.kayak,
+      img: images.kulenMekong.campAerial,
       name: 'Koh Han community campsite',
       place: 'Koh Han',
       nights: 'Night 2',
@@ -369,7 +380,7 @@ export const DEFAULT_KULEN_MEKONG_DETAILS: Omit<PackageDetailsData, 'slug' | 'ti
         'Everything is set up by the community members of Koh Han before you arrive. Your bags are transferred by boat while you kayak downstream for about two hours, with stops for swimming and refreshing. Dinner is prepared by the local community and served under the stars.',
     },
     {
-      img: images.kulenMekong.lodge,
+      img: images.kulenMekong.floodedForest,
       name: 'Beng Mealea Lodge',
       place: 'Beng Mealea',
       nights: 'Night 3',
@@ -404,42 +415,43 @@ export const DEFAULT_KULEN_MEKONG_DETAILS: Omit<PackageDetailsData, 'slug' | 'ti
   leaders: TOUR_LEADERS,
   teamNote: TOUR_TEAM_NOTE,
   routeTitle: 'Five stops,\none river journey',
+  routeMap: 'cambodia',
   routeStops: [
-    { name: 'Siem Reap', days: 'Day 01 & 04', lon: 103.86, lat: 13.362, label: 'r', img: images.kulenMekong.siemReap },
+    { name: 'Siem Reap', days: 'Day 01 & 04', lon: 103.86, lat: 13.362, label: 'r', img: images.kulenMekong.waterfallClose },
     { name: 'Phnom Kulen', days: 'Day 01–02', lon: 104.11, lat: 13.58, label: 'l', img: images.kulenMekong.waterfall },
     { name: 'Koh Han', days: 'Day 02–03', lon: 105.98, lat: 13.73, label: 'r', img: images.kulenMekong.kayak },
-    { name: 'Sopheakmit Waterfall', days: 'Day 03', lon: 105.97, lat: 14.05, label: 'l', img: images.kulenMekong.mekong },
-    { name: 'Beng Mealea Lodge', days: 'Day 03', lon: 104.23, lat: 13.47, label: 'r', img: images.kulenMekong.lodge },
+    { name: 'Sopheakmit Waterfall', days: 'Day 03', lon: 105.97, lat: 14.05, label: 'l', img: images.kulenMekong.river },
+    { name: 'Beng Mealea Lodge', days: 'Day 03', lon: 104.23, lat: 13.47, label: 'r', img: images.kulenMekong.floodedForest },
   ],
   highlights: [
     {
       img: images.kulenMekong.waterfall,
       eyebrow: 'Trip highlight',
-      alt: 'Tiered waterfall surrounded by jungle',
+      alt: 'Kulen Waterfall cascading into its jungle pool',
       title: 'Phnom Kulen Waterfall',
       text: 'Explore hidden temples and the Sacred Reclining Buddha by easy-rider motorbike, then swim beneath Kulen Waterfall',
     },
     {
       img: images.kulenMekong.kayak,
       eyebrow: 'Trip highlight',
-      alt: 'Two kayaks paddling down a forest river',
+      alt: 'Kayaks lined up on the sandbar beside the tents at Koh Han',
       title: 'Koh Han kayaking',
       text: 'Paddle downstream to a community-run riverside camp, swim in the Mekong and fall asleep under the stars',
     },
     {
-      img: images.kulenMekong.mekong,
+      img: images.kulenMekong.river,
       eyebrow: 'Trip highlight',
-      alt: 'Boats on the Mekong River near Kratie',
+      alt: 'The Mekong River winding past sandy banks and forest',
       title: 'Mekong & Sopheakmit',
       text: 'Follow the Mekong downstream to the thundering Sopheakmit Waterfall, then overnight at Beng Mealea Lodge',
     },
   ],
-  itineraryIntroImg: images.kulenMekong.sunrise,
+  itineraryIntroImg: images.kulenMekong.waterfallAerial,
   itineraryDays: [
     {
       layout: 'v',
       img: images.kulenMekong.waterfall,
-      img2: images.kulenMekong.sunrise,
+      img2: images.kulenMekong.waterfallClose,
       place: 'Phnom Kulen National Park',
       text: 'Rice-noodle breakfast at Preah Dak, hidden temples by easy-rider motorbike, Kulen Waterfall and a night camping.',
       details:
@@ -455,8 +467,8 @@ export const DEFAULT_KULEN_MEKONG_DETAILS: Omit<PackageDetailsData, 'slug' | 'ti
     },
     {
       layout: 'v',
-      img: images.kulenMekong.mekong,
-      img2: images.kulenMekong.lodge,
+      img: images.kulenMekong.river,
+      img2: images.kulenMekong.floodedForest,
       place: 'Sopheakmit Waterfall & Beng Mealea Lodge',
       text: 'Cruise to Sopheakmit Waterfall, then continue to a garden lodge near Beng Mealea.',
       details:
@@ -464,7 +476,7 @@ export const DEFAULT_KULEN_MEKONG_DETAILS: Omit<PackageDetailsData, 'slug' | 'ti
     },
     {
       layout: 'h',
-      img: images.kulenMekong.siemReap,
+      img: images.kulenMekong.campSunset,
       place: 'Siem Reap',
       text: 'A one-hour drive back to Siem Reap after breakfast.',
       details:
@@ -532,6 +544,7 @@ export const DEFAULT_ANGKOR_SUNRISE_DETAILS: Omit<PackageDetailsData, 'slug' | '
   leaders: TOUR_LEADERS,
   teamNote: TOUR_TEAM_NOTE,
   routeTitle: 'One morning,\nAngkor’s icons',
+  routeMap: 'angkor',
   routeStops: [
     { name: 'Siem Reap', days: '5:00 AM pick-up', lon: 103.86, lat: 13.362, label: 'r', img: images.angkorSunriseTour.cover },
     { name: 'Angkor Wat', days: 'Sunrise', lon: 103.867, lat: 13.412, label: 'l', img: images.angkorSunriseTour.sunrise },
@@ -637,6 +650,7 @@ export const DEFAULT_KULEN_JEEP_DETAILS: Omit<PackageDetailsData, 'slug' | 'titl
   leaders: TOUR_LEADERS,
   teamNote: TOUR_TEAM_NOTE,
   routeTitle: 'Three stops,\ntwo days off-grid',
+  routeMap: 'cambodia',
   routeStops: [
     { name: 'Siem Reap', days: 'Day 01 & 02', lon: 103.86, lat: 13.362, label: 'r', img: images.kulenJeep.countryside },
     { name: 'Beng Mealea', days: 'Day 01', lon: 104.23, lat: 13.47, label: 'r', img: images.kulenJeep.bengMealea },
@@ -785,6 +799,9 @@ export function mergePackageDetails(
   const leaders = rawLeaders.length ? rawLeaders : rawGuide ? [rawGuide] : defaults.leaders
   const teamNote = typeof raw?.teamNote === 'string' && raw.teamNote.trim() ? raw.teamNote.trim() : defaults.teamNote
 
+  const routeMap: RouteMapKind =
+    raw?.routeMap === 'angkor' ? 'angkor' : raw?.routeMap === 'cambodia' ? 'cambodia' : defaults.routeMap
+
   const rawStops = Array.isArray(raw?.routeStops)
     ? (raw.routeStops as Record<string, unknown>[])
         .filter((s) => s && typeof s.name === 'string' && s.name.trim() && Number.isFinite(Number(s.lon)) && Number.isFinite(Number(s.lat)))
@@ -859,6 +876,7 @@ export function mergePackageDetails(
     teamNote,
     routeTitle:
       typeof raw?.routeTitle === 'string' && raw.routeTitle.trim() ? raw.routeTitle.trim() : defaults.routeTitle,
+    routeMap,
     routeStops: rawStops.length >= 2 ? rawStops : defaults.routeStops,
     highlights: rawHighlights.length ? rawHighlights : defaults.highlights,
     itineraryIntroImg:

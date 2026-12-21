@@ -241,6 +241,9 @@ html.lenis { scroll-behavior: auto; }
 /* Room inside the scroll area for the staggered cards so their lower edge isn't clipped. */
 .pillars.carousel-track { padding-bottom: 148px; margin-bottom: -140px; }
 .pillar { flex: none; width: calc(30% - 12px); display: flex; flex-direction: column; gap: 20px; scroll-snap-align: start; }
+/* The promoted "Best Seller Tour" card on the home carousel runs slightly larger than its neighbours. */
+.pillar.pillar--spotlight { width: calc(36% - 12px); }
+.pillar--spotlight .pillar__meta { gap: 10px; }
 .pillar__img { aspect-ratio: 3 / 4; overflow: hidden; border-radius: 44px; }
 .pillar__img { position: relative; }
 .pillar__img img { width: 100%; height: 100%; object-fit: cover; }
@@ -1357,10 +1360,12 @@ html.lenis { scroll-behavior: auto; }
 @media (max-width: 1023px) {
   /* Tablets show just over two cards per carousel, close to the desktop card size. */
   .story, .pillar { width: calc(42% - 12px); }
+  .pillar.pillar--spotlight { width: calc(50% - 12px); }
 }
 @media (max-width: 760px) {
   .carousel-arrows button { width: 44px; height: 44px; }
   .story, .pillar { width: 86%; }
+  .pillar.pillar--spotlight { width: 92%; }
 }
 
 /* Reviews: Airbnb layout (rating heading, clamped review cards, "Show all reviews", sort + search dialog). */
@@ -1415,7 +1420,12 @@ html.lenis { scroll-behavior: auto; }
 .rm__map { margin: 0; padding: calc(32 * var(--u)); border-radius: 44px; background: var(--color-background-alt); overflow: hidden; }
 .rm__map svg { display: block; width: 100%; height: auto; overflow: visible; }
 .rm__kh { fill: var(--color-background); stroke: color-mix(in srgb, var(--color-primary) 22%, transparent); stroke-width: 1; stroke-linejoin: round; }
-.rm__lake { fill: color-mix(in srgb, var(--color-primary) 7%, var(--color-background)); }
+.rm__provinces { fill: none; stroke: color-mix(in srgb, var(--color-primary) 10%, transparent); stroke-width: .5; stroke-linejoin: round; stroke-linecap: round; }
+.rm__lake { fill: color-mix(in srgb, #4b9891 18%, var(--color-background)); stroke: color-mix(in srgb, #2f7a76 36%, transparent); stroke-width: .8; stroke-linejoin: round; }
+.rm__waterline { fill: none; stroke: color-mix(in srgb, #3d8b93 62%, var(--color-background)); stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
+.rm__waterline--thin { stroke-width: .95; }
+.rm__maplabel { font: 500 8px var(--font-medium); letter-spacing: .04em; fill: color-mix(in srgb, var(--color-primary) 68%, var(--color-grey)); paint-order: stroke; stroke: var(--color-background-alt); stroke-width: 2.4px; stroke-linejoin: round; pointer-events: none; user-select: none; }
+.rm__maplabel--water { font-family: var(--font-regular); font-style: italic; letter-spacing: .02em; fill: color-mix(in srgb, #2e7a75 72%, var(--color-primary)); stroke: none; }
 .rm__route { fill: none; stroke: var(--color-primary); stroke-width: 1.8; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
 .rise.is-in .rm__route { stroke-dashoffset: 0; transition: stroke-dashoffset 1.8s cubic-bezier(.65, 0, .35, 1) .3s; }
 .rm__pin { cursor: default; }
@@ -1429,6 +1439,29 @@ html.lenis { scroll-behavior: auto; }
 .rm__card { position: absolute; z-index: 2; width: clamp(120px, 13vw, 180px); aspect-ratio: 4 / 3; overflow: hidden; border-radius: 16px; background: var(--color-background); box-shadow: 0 14px 34px rgb(9 32 26 / .22); pointer-events: none; opacity: 0; transform: translate(-50%, calc(-100% - 10px)) scale(.92); transform-origin: 50% 100%; transition: opacity .25s ease, transform .4s cubic-bezier(.2, .8, .2, 1); }
 .rm__card.is-active { opacity: 1; transform: translate(-50%, calc(-100% - 20px)) scale(1); }
 .rm__card img { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* Angkor Park map (Siem Reap day tours): water, roads, temple outlines and names in the site palette. */
+.rm__map--angkor {
+  --rm-angkor-water: color-mix(in srgb, #4b9891 26%, var(--color-background));
+  --rm-angkor-water-line: color-mix(in srgb, #2f7a76 42%, transparent);
+  --rm-angkor-land: color-mix(in srgb, #b4825a 15%, var(--color-background));
+  --rm-angkor-line: color-mix(in srgb, #8d6242 48%, var(--color-background-alt));
+  --rm-angkor-road: color-mix(in srgb, #8d6242 46%, var(--color-background-alt));
+}
+.rm__angkor-water { fill: var(--rm-angkor-water); stroke: var(--rm-angkor-water-line); stroke-width: .9; }
+.rm__angkor-river { fill: none; stroke: color-mix(in srgb, #3d8b93 45%, var(--color-background-alt)); stroke-width: 4.5; stroke-linecap: round; opacity: .75; }
+.rm__angkor-ground { fill: var(--rm-angkor-land); stroke: var(--rm-angkor-line); stroke-width: 1; stroke-linejoin: round; }
+.rm__angkor-island { fill: var(--rm-angkor-land); stroke: var(--rm-angkor-line); stroke-width: .6; }
+.rm__angkor-gallery { fill: none; stroke: color-mix(in srgb, var(--rm-angkor-line) 72%, transparent); stroke-width: .8; }
+.rm__angkor-temple { fill: var(--rm-angkor-line); opacity: .82; }
+.rm__angkor-road { fill: none; stroke: var(--rm-angkor-road); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.rm__angkor-road--minor { stroke-width: 1.05; opacity: .72; }
+.rm__angkor-label { font: 500 8px var(--font-medium); letter-spacing: .02em; fill: color-mix(in srgb, var(--color-primary) 78%, var(--color-grey)); paint-order: stroke; stroke: var(--color-background-alt); stroke-width: 2.4px; stroke-linejoin: round; pointer-events: none; user-select: none; }
+.rm__angkor-label--major { font-size: 10.5px; letter-spacing: .04em; fill: var(--color-primary); }
+.rm__angkor-label--water { font-family: var(--font-regular); font-style: italic; letter-spacing: .02em; fill: color-mix(in srgb, #2e7a75 72%, var(--color-primary)); stroke: none; }
+.rm__route-halo { fill: none; stroke: var(--color-background-alt); stroke-width: 4.8; stroke-linecap: round; stroke-linejoin: round; opacity: .9; }
+.rm__map--angkor .rm__route { stroke-width: 2.1; }
+.rm__card.is-below { transform: translate(-50%, 14px) scale(.92); transform-origin: 50% 0; }
+.rm__card.is-below.is-active { transform: translate(-50%, 24px) scale(1); }
 
 /* ---------- FAQ: title left, accordion right ---------- */
 .faq { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: calc(80 * var(--u)); padding: calc(40 * var(--u)) var(--pad) calc(140 * var(--u)); }
@@ -1460,6 +1493,11 @@ html.lenis { scroll-behavior: auto; }
 @media (max-width: 760px) {
   .rm__map { border-radius: 28px; padding: 16px; }
   .rm__lab { font-size: 20px; stroke-width: 6px; }
+  .rm__maplabel { font-size: 13px; stroke-width: 3px; }
+  .rm__maplabel--water { stroke: none; }
+  .rm__angkor-label { font-size: 13px; stroke-width: 3px; }
+  .rm__angkor-label--major { font-size: 16px; }
+  .rm__angkor-label--water { font-size: 12px; stroke: none; }
   .faq__q { padding: 22px 0; }
   .faq__icon { width: 34px; height: 34px; }
   .faq__a p { padding-right: 0; }

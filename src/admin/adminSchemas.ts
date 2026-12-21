@@ -226,6 +226,7 @@ export const SCHEMAS: Record<string, ContentSchema> = {
           leaders: DEFAULT_DISCOVERY_DETAILS.leaders,
           teamNote: DEFAULT_DISCOVERY_DETAILS.teamNote,
           routeTitle: DEFAULT_DISCOVERY_DETAILS.routeTitle,
+          routeMap: DEFAULT_DISCOVERY_DETAILS.routeMap,
           routeStops: DEFAULT_DISCOVERY_DETAILS.routeStops,
           highlights: [],
           itineraryIntroImg: DEFAULT_DISCOVERY_DETAILS.itineraryIntroImg,
@@ -274,8 +275,8 @@ export const SCHEMAS: Record<string, ContentSchema> = {
       {
         id: 'guide',
         title: 'Tour leaders, route map & tips',
-        hint: 'Meet your guides switcher, Good to know grid, and interactive Cambodia route map.',
-        keys: ['leaders', 'teamNote', 'goodToKnow', 'routeTitle', 'routeStops'],
+        hint: 'Meet your guides switcher, Good to know grid, and interactive route map (Cambodia or Angkor Park).',
+        keys: ['leaders', 'teamNote', 'goodToKnow', 'routeTitle', 'routeMap', 'routeStops'],
       },
       {
         id: 'booking',
@@ -445,11 +446,21 @@ export const SCHEMAS: Record<string, ContentSchema> = {
         hint: 'Press Enter for a second line (e.g. Six stops / one journey).',
       },
       {
+        key: 'routeMap',
+        label: 'Route map style',
+        type: 'select',
+        options: [
+          { value: 'cambodia', label: 'Cambodia (whole country)' },
+          { value: 'angkor', label: 'Angkor Park (temples around Siem Reap)' },
+        ],
+        hint: 'Use the Angkor Park map for day tours around Siem Reap so the stops are spread out.',
+      },
+      {
         key: 'routeStops',
         label: 'Route map stops',
         type: 'objectList',
         itemLabel: 'Stop',
-        hint: 'Displayed in order on the Cambodia map.',
+        hint: 'Displayed in order on the selected route map.',
         itemFields: [
           { key: 'name', label: 'Stop name', type: 'text', placeholder: 'e.g. Siem Reap' },
           { key: 'days', label: 'Days label', type: 'text', placeholder: 'e.g. Day 01–02' },

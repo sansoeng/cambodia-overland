@@ -1016,7 +1016,7 @@ export default function PackageDetails({ slug = 'discovery' }: { slug?: string }
           </aside>
         </div>
 
-        <RouteMap title={pkg.routeTitle} stops={pkg.routeStops} />
+        <RouteMap title={pkg.routeTitle} stops={pkg.routeStops} map={pkg.routeMap} />
 
         <StickyFeatures features={pkg.highlights} />
 

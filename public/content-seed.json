@@ -1,5 +1,5 @@
 {
-  "exportedAt": "2026-12-21T05:12:16.651Z",
+  "exportedAt": "2026-12-21T06:02:07.156Z",
   "documents": [
     {
       "type": "homepage",
@@ -33,7 +33,10 @@
         "planVideo": "/assets/video/plan-preview.mp4",
         "customEyebrow": "Sample private journey",
         "customHeading": "Cambodia Discovery,\nmade yours.",
-        "customIntro": "Tell us when you’d like to travel and we’ll suggest a sample journey for those months. Open it to see the day-by-day plan, adjust the stops, nights and style, then send it to us for a tailored quote."
+        "customIntro": "Tell us when you’d like to travel and we’ll suggest a sample journey for those months. Open it to see the day-by-day plan, adjust the stops, nights and style, then send it to us for a tailored quote.",
+        "readyHeading": "Ready to experience\nCambodia?",
+        "readyIntro": "Tell us when you’d like to travel and we’ll shape a private journey around you — temples, rainforest and coast, at your own pace.",
+        "readyCta": "Customise your trip"
       }
     },
     {
@@ -272,6 +275,7 @@
         ],
         "teamNote": "This tour is guided by one of the team: Li On, Sopheak, Veasna, Thou (Two), Lao, Muen, Sody, and Mony.",
         "routeTitle": "One morning,\nAngkor’s icons",
+        "routeMap": "angkor",
         "routeStops": [
           {
             "name": "Siem Reap",
@@ -495,6 +499,7 @@
         ],
         "teamNote": "This tour is guided by one of the team: Li On, Sopheak, Veasna, Thou (Two), Lao, Muen, Sody, and Mony.",
         "routeTitle": "Six stops,\none journey",
+        "routeMap": "cambodia",
         "routeStops": [
           {
             "name": "Siem Reap",
@@ -662,7 +667,7 @@
       "sort": 2,
       "data": {
         "slug": "kulen-mekong",
-        "image": "/assets/trip/hl-waterfall.webp",
+        "image": "/assets/trip/kulen-mekong-waterfall-aerial.webp",
         "type": "Culture & Nature",
         "title": "Kulen & Mekong\nAdventure",
         "price": "$485",
@@ -677,24 +682,52 @@
         "overview": "This four-day journey pairs the sacred plateau of Phnom Kulen with the wild waterways of the upper Mekong. Travel from Siem Reap by minivan and easy-rider motorbike, camp beneath the forest near Kulen Waterfall, kayak downstream to the community campsite at Koh Han, visit Sopheakmit Waterfall and overnight at Beng Mealea Lodge before returning to Siem Reap.",
         "gallery": [
           {
-            "src": "/assets/trip/hl-waterfall.webp",
-            "alt": "Kulen Waterfall cascading through the jungle"
+            "src": "/assets/trip/kulen-mekong-waterfall.webp",
+            "alt": "Kulen Waterfall cascading into its jungle pool"
           },
           {
-            "src": "/assets/trip/day6-kayak.webp",
-            "alt": "Kayaking downstream to Koh Han"
+            "src": "/assets/trip/kulen-mekong-kayak.webp",
+            "alt": "Kayaks lined up on the sandbar beside the tents at Koh Han"
           },
           {
-            "src": "/assets/day8-mekong.webp",
-            "alt": "The Mekong River near Kratie"
+            "src": "/assets/trip/kulen-mekong-river.webp",
+            "alt": "The Mekong River winding past sandy banks and forest"
           },
           {
-            "src": "/assets/trip/hl-cloud-sunrise.webp",
-            "alt": "Sunrise over the forested hills of Phnom Kulen"
+            "src": "/assets/trip/kulen-mekong-waterfall-aerial.webp",
+            "alt": "Aerial view of Kulen Waterfall surrounded by jungle"
           },
           {
-            "src": "/assets/trip/day7-cabin.webp",
-            "alt": "Garden lodge near Beng Mealea"
+            "src": "/assets/trip/kulen-mekong-waterfall-close.webp",
+            "alt": "Close-up of the cascades at Kulen Waterfall"
+          },
+          {
+            "src": "/assets/trip/kulen-mekong-camp-aerial.webp",
+            "alt": "Aerial view of the tent camp and boats on the Koh Han sandbar"
+          },
+          {
+            "src": "/assets/trip/kulen-mekong-camp-tents.webp",
+            "alt": "A row of tents on the sandy riverbank at Koh Han"
+          },
+          {
+            "src": "/assets/trip/kulen-mekong-flooded-forest.webp",
+            "alt": "Flooded forest and calm channels along the Mekong"
+          },
+          {
+            "src": "/assets/trip/kulen-mekong-birds.webp",
+            "alt": "Waterbirds roosting in the flooded trees near Koh Han"
+          },
+          {
+            "src": "/assets/trip/kulen-mekong-sandbar-camp.webp",
+            "alt": "Camp set up on a narrow sandbar between two river channels"
+          },
+          {
+            "src": "/assets/trip/kulen-mekong-camp-life.webp",
+            "alt": "Travellers relaxing beside the tents on the sandbar"
+          },
+          {
+            "src": "/assets/trip/kulen-mekong-camp-sunset.webp",
+            "alt": "Late afternoon light over the Koh Han sandbar camp"
           }
         ],
         "included": [
@@ -711,7 +744,7 @@
         ],
         "stays": [
           {
-            "img": "/assets/trip/hl-cloud-sunrise.webp",
+            "img": "/assets/trip/kulen-mekong-waterfall-aerial.webp",
             "name": "Phnom Kulen campsite",
             "place": "Phnom Kulen National Park",
             "nights": "Night 1",
@@ -719,7 +752,7 @@
             "details": "After a day exploring hidden temples, the Sacred Reclining Buddha and Kulen Waterfall, settle in for a night camping inside Phnom Kulen National Park. Bring swimwear for the waterfall and a light layer for the cool evening."
           },
           {
-            "img": "/assets/trip/day6-kayak.webp",
+            "img": "/assets/trip/kulen-mekong-camp-aerial.webp",
             "name": "Koh Han community campsite",
             "place": "Koh Han",
             "nights": "Night 2",
@@ -727,7 +760,7 @@
             "details": "Everything is set up by the community members of Koh Han before you arrive. Your bags are transferred by boat while you kayak downstream for about two hours, with stops for swimming and refreshing. Dinner is prepared by the local community and served under the stars."
           },
           {
-            "img": "/assets/trip/day7-cabin.webp",
+            "img": "/assets/trip/kulen-mekong-flooded-forest.webp",
             "name": "Beng Mealea Lodge",
             "place": "Beng Mealea",
             "nights": "Night 3",
@@ -784,6 +817,7 @@
         ],
         "teamNote": "This tour is guided by one of the team: Li On, Sopheak, Veasna, Thou (Two), Lao, Muen, Sody, and Mony.",
         "routeTitle": "Five stops,\none river journey",
+        "routeMap": "cambodia",
         "routeStops": [
           {
             "name": "Siem Reap",
@@ -791,7 +825,7 @@
             "lon": 103.86,
             "lat": 13.362,
             "label": "r",
-            "img": "/assets/a40d9.webp"
+            "img": "/assets/trip/kulen-mekong-waterfall-close.webp"
           },
           {
             "name": "Phnom Kulen",
@@ -799,7 +833,7 @@
             "lon": 104.11,
             "lat": 13.58,
             "label": "l",
-            "img": "/assets/trip/hl-waterfall.webp"
+            "img": "/assets/trip/kulen-mekong-waterfall.webp"
           },
           {
             "name": "Koh Han",
@@ -807,7 +841,7 @@
             "lon": 105.98,
             "lat": 13.73,
             "label": "r",
-            "img": "/assets/trip/day6-kayak.webp"
+            "img": "/assets/trip/kulen-mekong-kayak.webp"
           },
           {
             "name": "Sopheakmit Waterfall",
@@ -815,7 +849,7 @@
             "lon": 105.97,
             "lat": 14.05,
             "label": "l",
-            "img": "/assets/day8-mekong.webp"
+            "img": "/assets/trip/kulen-mekong-river.webp"
           },
           {
             "name": "Beng Mealea Lodge",
@@ -823,60 +857,60 @@
             "lon": 104.23,
             "lat": 13.47,
             "label": "r",
-            "img": "/assets/trip/day7-cabin.webp"
+            "img": "/assets/trip/kulen-mekong-flooded-forest.webp"
           }
         ],
         "highlights": [
           {
-            "img": "/assets/trip/hl-waterfall.webp",
+            "img": "/assets/trip/kulen-mekong-waterfall.webp",
             "eyebrow": "Trip highlight",
-            "alt": "Tiered waterfall surrounded by jungle",
+            "alt": "Kulen Waterfall cascading into its jungle pool",
             "title": "Phnom Kulen Waterfall",
             "text": "Explore hidden temples and the Sacred Reclining Buddha by easy-rider motorbike, then swim beneath Kulen Waterfall"
           },
           {
-            "img": "/assets/trip/day6-kayak.webp",
+            "img": "/assets/trip/kulen-mekong-kayak.webp",
             "eyebrow": "Trip highlight",
-            "alt": "Two kayaks paddling down a forest river",
+            "alt": "Kayaks lined up on the sandbar beside the tents at Koh Han",
             "title": "Koh Han kayaking",
             "text": "Paddle downstream to a community-run riverside camp, swim in the Mekong and fall asleep under the stars"
           },
           {
-            "img": "/assets/day8-mekong.webp",
+            "img": "/assets/trip/kulen-mekong-river.webp",
             "eyebrow": "Trip highlight",
-            "alt": "Boats on the Mekong River near Kratie",
+            "alt": "The Mekong River winding past sandy banks and forest",
             "title": "Mekong & Sopheakmit",
             "text": "Follow the Mekong downstream to the thundering Sopheakmit Waterfall, then overnight at Beng Mealea Lodge"
           }
         ],
-        "itineraryIntroImg": "/assets/trip/hl-cloud-sunrise.webp",
+        "itineraryIntroImg": "/assets/trip/kulen-mekong-waterfall-aerial.webp",
         "itineraryDays": [
           {
             "layout": "v",
-            "img": "/assets/trip/hl-waterfall.webp",
-            "img2": "/assets/trip/hl-cloud-sunrise.webp",
+            "img": "/assets/trip/kulen-mekong-waterfall.webp",
+            "img2": "/assets/trip/kulen-mekong-waterfall-close.webp",
             "place": "Phnom Kulen National Park",
             "text": "Rice-noodle breakfast at Preah Dak, hidden temples by easy-rider motorbike, Kulen Waterfall and a night camping.",
             "details": "Travel to Phnom Kulen and stop for a local rice-noodle breakfast at Preah Dak Village. On Kulen Mountain, explore scenic viewpoints and countryside panoramas on the back of a motorbike with a local rider, visiting hidden temples and the Sacred Reclining Buddha area. Relax and swim at Kulen Waterfall (bring swimwear). Meals: breakfast, lunch & dinner · Transport: minivan · Accommodation: camping."
           },
           {
             "layout": "w",
-            "img": "/assets/trip/day6-kayak.webp",
+            "img": "/assets/trip/kulen-mekong-kayak.webp",
             "place": "Phnom Kulen to Koh Han",
             "text": "Sunrise at camp, then a drive and an easy kayak downstream to a community riverside camp at Koh Han.",
             "details": "Wake up for sunrise at the campsite, then after breakfast leave for Koh Han, about 4.5 hours away. Stop for lunch at a community boat boarding point before an easy two-hour kayak downstream to the campsite, with stops for swimming and refreshing. Your bags are transferred by boat, and Koh Han community members have everything set up for a night camping. Watch the sunset from a nearby spot, then enjoy dinner and camp overnight. Meals: breakfast, lunch & dinner · Transport: minivan · Accommodation: camping."
           },
           {
             "layout": "v",
-            "img": "/assets/day8-mekong.webp",
-            "img2": "/assets/trip/day7-cabin.webp",
+            "img": "/assets/trip/kulen-mekong-river.webp",
+            "img2": "/assets/trip/kulen-mekong-flooded-forest.webp",
             "place": "Sopheakmit Waterfall & Beng Mealea Lodge",
             "text": "Cruise to Sopheakmit Waterfall, then continue to a garden lodge near Beng Mealea.",
             "details": "After breakfast, leave for Sopheakmit Waterfall, around an hour from the boat boarding point. Have a local-style lunch here before continuing for three hours to Beng Mealea Lodge for an overnight stay. Meals: breakfast, lunch & dinner · Transport: minivan · Accommodation: Beng Mealea Lodge."
           },
           {
             "layout": "h",
-            "img": "/assets/a40d9.webp",
+            "img": "/assets/trip/kulen-mekong-camp-sunset.webp",
             "place": "Siem Reap",
             "text": "A one-hour drive back to Siem Reap after breakfast.",
             "details": "After breakfast, take a one-hour drive to Siem Reap. Meals: breakfast · Transport: minivan · Accommodation: not included."
@@ -1008,6 +1042,7 @@
         ],
         "teamNote": "This tour is guided by one of the team: Li On, Sopheak, Veasna, Thou (Two), Lao, Muen, Sody, and Mony.",
         "routeTitle": "Three stops,\ntwo days off-grid",
+        "routeMap": "cambodia",
         "routeStops": [
           {
             "name": "Siem Reap",
