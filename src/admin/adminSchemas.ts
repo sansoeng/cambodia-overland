@@ -106,6 +106,12 @@ export const SCHEMAS: Record<string, ContentSchema> = {
         keys: ['communityEyebrow', 'communityHeading', 'purposeStatement', 'purposeCta'],
       },
       {
+        id: 'ready',
+        title: 'Ready CTA',
+        hint: 'Pinned call-to-action below the tours carousel; four corner photos fly in as visitors scroll.',
+        keys: ['readyHeading', 'readyIntro', 'readyCta'],
+      },
+      {
         id: 'custom',
         title: 'Customise trip builder',
         hint: 'Interactive sample journey where visitors adjust the itinerary and send a customised trip request.',
@@ -157,6 +163,9 @@ export const SCHEMAS: Record<string, ContentSchema> = {
       { key: 'communityHeading', label: 'Community heading', type: 'textarea', rows: 2, hint: 'Press Enter for a second line.' },
       { key: 'purposeStatement', label: 'Purpose statement', type: 'textarea', rows: 4, wide: true },
       { key: 'purposeCta', label: 'Button text', type: 'text' },
+      { key: 'readyHeading', label: 'Ready CTA heading', type: 'textarea', rows: 2, hint: 'Press Enter for a second line.' },
+      { key: 'readyIntro', label: 'Ready CTA intro', type: 'textarea', rows: 3, wide: true },
+      { key: 'readyCta', label: 'Ready CTA button text', type: 'text' },
       { key: 'customEyebrow', label: 'Custom trip small label', type: 'text' },
       { key: 'customHeading', label: 'Custom trip heading', type: 'textarea', rows: 2, hint: 'Press Enter for a second line.' },
       { key: 'customIntro', label: 'Custom trip intro', type: 'textarea', rows: 3, wide: true },

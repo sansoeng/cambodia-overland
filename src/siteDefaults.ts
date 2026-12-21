@@ -34,6 +34,10 @@ export const DEFAULT_HOMEPAGE = {
   customHeading: 'Cambodia Discovery,\nmade yours.',
   customIntro:
     'Tell us when you’d like to travel and we’ll suggest a sample journey for those months. Open it to see the day-by-day plan, adjust the stops, nights and style, then send it to us for a tailored quote.',
+  readyHeading: 'Ready to experience\nCambodia?',
+  readyIntro:
+    'Tell us when you’d like to travel and we’ll shape a private journey around you — temples, rainforest and coast, at your own pace.',
+  readyCta: 'Customise your trip',
 }
 
 export const homeCopy = { ...DEFAULT_HOMEPAGE }

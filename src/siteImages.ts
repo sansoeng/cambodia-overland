@@ -31,6 +31,14 @@ export const images = {
     a('cc9ad.webp'), // Lanterns along the Siem Reap River
   ],
 
+  /* Home — "Ready to experience Cambodia?" pinned CTA (corner photos: top-left, top-right, bottom-left, bottom-right) */
+  readyCta: [
+    a('cam-monks-angkor.webp'),  // Monks walking towards Angkor Wat
+    a('cam-cardamom.webp'),      // Sugar palms and forested hills in the Cardamom Mountains
+    a('trip/day9-kampot.webp'),  // Sunset over the river at Kampot
+    a('day8-mekong.webp'),       // Boats on the Mekong River near Kratie
+  ],
+
   /* Home — Explore our Tour cards */
   tours: {
     discovery: a('83bf1.webp'),          // Cambodia Discovery: Temples to Rainforests

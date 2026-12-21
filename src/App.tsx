@@ -2,7 +2,8 @@ import { useCallback, useEffect, useLayoutEffect, useReducer, useRef, useState, 
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import PackageDetails from './PackageDetails'
-import CustomTripPage, { CustomTripHighlights } from './CustomTrip'
+import CustomTripPage from './CustomTrip'
+import { ReadyCta } from './ReadyCta'
 import AboutPage from './AboutPage'
 import EthicalTourismPage from './EthicalTourismPage'
 import ContactPage from './ContactPage'
@@ -163,7 +164,7 @@ function Home() {
 
       <Tours />
 
-      <CustomTripHighlights />
+      <ReadyCta />
 
       <Community />
 
