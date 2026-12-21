@@ -33,7 +33,7 @@ export const DEFAULT_HOMEPAGE = {
   customEyebrow: 'Sample private journey',
   customHeading: 'Cambodia Discovery,\nmade yours.',
   customIntro:
-    'A thoughtfully paced 13-day private journey from Phnom Penh to Siem Reap — rivers, rainforests, rural life and Angkor. Open it to adjust the stops, nights and style, then send us your version for a tailored plan and quote.',
+    'Start with our 13-day sample route or make it longer, shorter or completely different. Pick your stops, nights and style, then send us your version for a tailored plan and quote.',
 }
 
 export const homeCopy = { ...DEFAULT_HOMEPAGE }

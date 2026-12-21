@@ -50,7 +50,7 @@ const headingLines = () => {
 
 const sampleMeta = (
   <ul className="ctrip__meta" aria-label="Sample journey at a glance">
-    <li>{SAMPLE_DAYS} days · {SAMPLE_NIGHTS} nights</li>
+    <li>Any length you choose</li>
     <li>Private guide &amp; driver</li>
     <li>Sample from USD {SAMPLE_PRICE_PER_PERSON.toLocaleString('en-US')} pp</li>
   </ul>
@@ -91,7 +91,7 @@ export function CustomTripHighlights() {
           </div>
           <div className="ctrip-hl__body">
             <div>
-              <p className="eyebrow">Sample itinerary · {SAMPLE_DAYS} days / {SAMPLE_NIGHTS} nights</p>
+              <p className="eyebrow">Sample starting point · {SAMPLE_DAYS} days / {SAMPLE_NIGHTS} nights</p>
               <h3>Cambodia Discovery</h3>
               <p className="ctrip-hl__route">Phnom Penh · Kampot · Phum Teuk Sre · Tatai River · Battambang · Siem Reap</p>
             </div>
@@ -344,8 +344,8 @@ function CustomTripBuilder() {
     <>
       <div className="ctrip__pagehead">
         <div>
-          <p className="eyebrow">Build your journey</p>
-          <h2>Shape the 13-day route.</h2>
+          <p className="eyebrow">Customise your trip</p>
+          <h2>Build your own journey.</h2>
         </div>
         {sampleMeta}
       </div>
@@ -353,8 +353,8 @@ function CustomTripBuilder() {
       <div className="ctrip__builder">
         <Reveal className="ctrip__left">
           <div className="ctrip__col-head">
-            <h3>Start from the sample route</h3>
-            <p>Switch stops on or off and add nights to shape your own pace.</p>
+            <h3>Choose your stops and nights</h3>
+            <p>Turn stops on or off, and add as many nights as you like.</p>
           </div>
 
           <div className="ctrip__stops">
@@ -373,14 +373,10 @@ function CustomTripBuilder() {
                     <p className="ctrip-stop__meta">
                       {entry.included
                         ? `${daysLabel} · ${entry.nights} ${entry.nights === 1 ? 'night' : 'nights'}`
-                        : 'Skipped in your plan'}
+                        : 'Skipped'}
                     </p>
                     <h4>{stop.name}</h4>
-                    <p className="ctrip-stop__text">{stop.blurb}</p>
-                    <ul className="ctrip-stop__tags" aria-label={`${stop.name} highlights`}>
-                      {stop.highlights.map((h) => <li key={h}>{h}</li>)}
-                    </ul>
-                    <p className="ctrip-stop__stay"><span>Stay</span> {stop.stay}</p>
+                    <p className="ctrip-stop__text">{stop.summary}</p>
                   </div>
                   <div className="ctrip-stop__controls">
                     <button
@@ -518,8 +514,8 @@ function CustomTripBuilder() {
               </div>
 
               <form ref={formRef} className="ctrip__form" onSubmit={onSubmit} noValidate aria-busy={sending ? true : undefined}>
-                <h4>Send your plan to our Siem Reap team</h4>
-                <p className="ctrip__form-intro">Tell us who’s travelling and when. We’ll reply with a tailored itinerary and quote, usually within one working day.</p>
+                <h4>Send your request</h4>
+                <p className="ctrip__form-intro">Tell us who’s travelling and when. We’ll reply with a tailored plan and quote within one working day.</p>
                 <div className="ct__grid ctrip__grid">
                   <label className="ct__field" htmlFor={`${uid}-name`}>
                     <span>Full name</span>

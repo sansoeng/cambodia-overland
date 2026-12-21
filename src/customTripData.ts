@@ -1,9 +1,9 @@
 import { images } from './siteImages'
 
 /**
- * Sample itinerary for the homepage "customise your trip" builder, based on
- * Cambodia_Discovery_13_Day_Final.pdf (a 13-day / 12-night private journey,
- * USD 2,480 per person).
+ * Sample itinerary for the "customise your trip" builder, based on
+ * Cambodia_Discovery_13_Day_Final.pdf — a starting point only: visitors can
+ * change stops, nights and length freely (1 to 30+ days).
  */
 export const SAMPLE_PRICE_PER_PERSON = 2480
 export const SAMPLE_NIGHTS = 12
@@ -17,9 +17,8 @@ export type CustomTripStop = {
   maxNights: number
   img: string
   alt: string
-  blurb: string
-  highlights: string[]
-  stay: string
+  /** One short line describing the stop. */
+  summary: string
 }
 
 export const CUSTOM_TRIP_STOPS: CustomTripStop[] = [
@@ -27,73 +26,55 @@ export const CUSTOM_TRIP_STOPS: CustomTripStop[] = [
     id: 'phnom-penh',
     name: 'Phnom Penh',
     nights: 2,
-    maxNights: 6,
+    maxNights: 14,
     img: images.tours.phnomPenh,
     alt: 'Riverside buildings and boats in Phnom Penh',
-    blurb:
-      'Arrive gently and discover the capital at your own pace — the Royal Palace, riverside cafés and Cambodia’s recent history.',
-    highlights: ['Royal Palace & Silver Pagoda', 'Riverside cafés', 'Tuol Sleng & Choeung Ek'],
-    stay: 'Plantation Urban Resort & Spa',
+    summary: 'Royal Palace, riverside cafés and Cambodia’s history.',
   },
   {
     id: 'kampot',
     name: 'Kampot',
     nights: 2,
-    maxNights: 6,
+    maxNights: 14,
     img: images.tripStays.kampot,
     alt: 'Riverside hotel in Kampot with Bokor Mountain in the distance',
-    blurb:
-      'Travel south to Kampot’s colonial riverfront, then spend a day among the countryside and fragrant pepper farms.',
-    highlights: ['Colonial riverfront', 'Kampot pepper farms', 'Countryside exploring'],
-    stay: 'Chateau Kampot',
+    summary: 'Colonial riverfront and pepper-farm countryside.',
   },
   {
     id: 'phum-teuk-sre',
     name: 'Phum Teuk Sre',
     nights: 1,
-    maxNights: 4,
+    maxNights: 14,
     img: images.tripStays.phumTeukSre,
     alt: 'Wooden riverfront bungalow at Phum Teuk Sre in the Sre Ambel countryside',
-    blurb:
-      'Head west into the Cardamom foothills of Sre Ambel District for a night in a Khmer-style riverfront bungalow.',
-    highlights: ['Sre Ambel waterways', 'Khmer riverfront bungalow', 'Local-style dinner'],
-    stay: 'Phum Teuk Sre Khmer-style stays',
+    summary: 'Riverfront bungalow in the Cardamom foothills.',
   },
   {
     id: 'tatai-river',
     name: 'Tatai River',
     nights: 2,
-    maxNights: 6,
+    maxNights: 14,
     img: images.tripStays.tatai,
     alt: 'Floating safari tents at Canvas & Orchids Retreat on the Tatai River',
-    blurb:
-      'Wake for sunrise on Cloud River Mountain, then travel by boat to Canvas & Orchids Retreat deep in the Cardamom rainforest.',
-    highlights: ['Cloud River Mountain sunrise', 'Floating rainforest tents', 'Kayaking & waterfalls'],
-    stay: 'Canvas & Orchids Retreat',
+    summary: 'Rainforest, waterfalls and floating tents.',
   },
   {
     id: 'battambang',
     name: 'Battambang',
     nights: 1,
-    maxNights: 5,
+    maxNights: 14,
     img: images.tripStays.battambang,
     alt: 'Colonial-era shophouses on a quiet street in Battambang',
-    blurb:
-      'Cross northern Cambodia to Battambang: colonial streets, rice-field countryside and the bat caves of Phnom Sampov at dusk.',
-    highlights: ['Villages & rice fields', 'Phnom Sampov bats', 'Colonial riverside'],
-    stay: 'Battambang Resort',
+    summary: 'Countryside villages and the Phnom Sampov bats.',
   },
   {
     id: 'siem-reap',
     name: 'Siem Reap & Angkor',
     nights: 4,
-    maxNights: 8,
+    maxNights: 14,
     img: images.homePanels[0],
     alt: 'Ancient temple ruins at Angkor',
-    blurb:
-      'Finish with four nights at Jaya House River Park: Angkor Wat at sunrise, Ta Prohm and Bayon, Phnom Kulen and Kampong Phluk.',
-    highlights: ['Angkor Wat sunrise', 'Ta Prohm & Bayon', 'Phnom Kulen', 'Kampong Phluk & Tonlé Sap'],
-    stay: 'Jaya House River Park',
+    summary: 'Angkor Wat, Ta Prohm, Phnom Kulen and Tonlé Sap.',
   },
 ]
 
@@ -111,17 +92,17 @@ export const TRIP_STYLES = [
   {
     id: 'comfort',
     label: 'Adventure & comfort',
-    text: 'As sampled: boutique stays, a private minivan and a few remote, characterful nights.',
+    text: 'Boutique stays, private minivan and a few remote nights.',
   },
   {
     id: 'refined',
     label: 'Refined & boutique',
-    text: 'Polished hotels, slower mornings and fewer long drives.',
+    text: 'Polished hotels and slower mornings.',
   },
   {
     id: 'local',
     label: 'Slow & local',
-    text: 'More village stays, homestays and unhurried time with community hosts.',
+    text: 'More village stays, homestays and time with hosts.',
   },
 ] as const
 
