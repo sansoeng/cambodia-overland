@@ -2,12 +2,13 @@ import { useCallback, useEffect, useId, useMemo, useRef, useState, type CSSPrope
 import { createPortal } from 'react-dom'
 import { PageHero } from './Hero'
 import SiteNav from './SiteNav'
+import { Footer } from './sections'
 import { Reveal, useFloatingLabel, usePinRefresh, useSquircles } from './motion'
 import { contact } from './ContactPage'
 import { apiUrl } from './apiBase'
 import { images } from './siteImages'
 import { homeCopy } from './siteDefaults'
-import { lockScroll, scrollToTarget } from './smooth'
+import { lockScroll } from './smooth'
 import {
   STOP_LIBRARY,
   TRIP_INTERESTS,
@@ -79,35 +80,6 @@ const rememberPeriodIndex = (index: number) => {
 
 /* ------------------------------------------------------------------ Customise page */
 
-/** Short Contact Us block under the customiser (replaces the full scrolling site footer on this page). */
-function CustomTripContact() {
-  return (
-    <footer className="ctrip-contact" id="contact" aria-labelledby="ctrip-contact-title">
-      <div className="ctrip-contact__inner">
-        <div className="ctrip-contact__intro">
-          <p className="eyebrow">Questions about your trip?</p>
-          <h2 id="ctrip-contact-title">Contact Us</h2>
-          <p>Tell us your dates and we’ll help shape the route. We usually reply within one working day.</p>
-        </div>
-        <dl className="ctrip-contact__details">
-          <div><dt>Email</dt><dd><a href={`mailto:${contact.email}`}>{contact.email}</a></dd></div>
-          <div><dt>Phone</dt><dd><a href={contact.phoneHref}>{contact.phone}</a></dd></div>
-          <div><dt>WhatsApp</dt><dd><a href={contact.whatsapp} target="_blank" rel="noopener noreferrer">{contact.whatsappDisplay}</a></dd></div>
-        </dl>
-      </div>
-      <div className="ctrip-contact__bar">
-        <p>© 2026 Cambodia Overland · All rights reserved.</p>
-        <nav className="ctrip-contact__links" aria-label="Contact and legal">
-          <a href="#/contact">Contact page</a>
-          <a href="#/privacy">Privacy Policy</a>
-          <a href="#/terms">Terms &amp; Conditions</a>
-        </nav>
-        <button type="button" className="ctrip-contact__top" onClick={() => scrollToTarget(0)}>Back to top</button>
-      </div>
-    </footer>
-  )
-}
-
 /** #/customize and #/customize/<suggestion-id> — pick travel dates, choose a suggested journey, edit and send it. */
 export default function CustomTripPage({ slug }: { slug?: string }) {
   const root = useRef<HTMLDivElement>(null)
@@ -159,7 +131,7 @@ export default function CustomTripPage({ slug }: { slug?: string }) {
           </section>
         )}
       </main>
-      <CustomTripContact />
+      <Footer />
     </div>
   )
 }

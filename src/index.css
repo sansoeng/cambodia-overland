@@ -1021,30 +1021,6 @@ html.lenis { scroll-behavior: auto; }
 .ctrip__nosug button:hover { border-color: var(--color-primary); background: var(--color-primary); color: var(--color-background-alt); }
 .ctrip__nosug button:active { transform: scale(.96); }
 .ctrip__nosug button:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 3px; }
-/* Compact Contact Us block on the customiser (instead of the full site footer). */
-.ctrip-contact { background: var(--color-primary); color: var(--color-background-alt); }
-.ctrip-contact__inner { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); align-items: end; gap: 32px 56px; padding: calc(72 * var(--u)) var(--pad) calc(52 * var(--u)); }
-.ctrip-contact .eyebrow { margin: 0 0 12px; color: color-mix(in srgb, var(--color-background-alt) 62%, transparent); }
-.ctrip-contact__intro h2 { margin: 0; font: 500 var(--fs-title)/1.05 var(--font-medium); letter-spacing: -.03em; }
-.ctrip-contact__intro p:last-child { max-width: 430px; margin: 14px 0 0; font-size: var(--fs-paragraph); line-height: 1.55; color: color-mix(in srgb, var(--color-background-alt) 72%, transparent); }
-.ctrip-contact__details { display: grid; gap: 0; margin: 0; border-top: 1px solid color-mix(in srgb, var(--color-background-alt) 18%, transparent); }
-.ctrip-contact__details > div { display: grid; grid-template-columns: 96px minmax(0, 1fr); align-items: baseline; gap: 16px; padding: 13px 0; border-bottom: 1px solid color-mix(in srgb, var(--color-background-alt) 18%, transparent); }
-.ctrip-contact__details dt { margin: 0; font: 500 12px/1.2 var(--font-medium); letter-spacing: .06em; text-transform: uppercase; color: color-mix(in srgb, var(--color-background-alt) 58%, transparent); }
-.ctrip-contact__details dd { margin: 0; min-width: 0; font: 500 var(--fs-subtext)/1.4 var(--font-medium); color: var(--color-background); overflow-wrap: anywhere; }
-.ctrip-contact__details a { text-decoration: none; transition: opacity .2s ease; }
-.ctrip-contact__details a:hover { opacity: .72; text-decoration: underline; text-underline-offset: 3px; }
-.ctrip-contact__bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; padding: 18px var(--pad) 22px; border-top: 1px solid color-mix(in srgb, var(--color-background-alt) 16%, transparent); font-size: 12px; line-height: 1.4; color: color-mix(in srgb, var(--color-background-alt) 62%, transparent); }
-.ctrip-contact__bar p { margin: 0; }
-.ctrip-contact__links { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-right: auto; }
-.ctrip-contact__links a, .ctrip-contact__top { color: var(--color-background-alt); text-decoration: none; font: inherit; }
-.ctrip-contact__links a:hover, .ctrip-contact__top:hover { text-decoration: underline; text-underline-offset: 3px; }
-.ctrip-contact__top { padding: 0; border: 0; background: none; cursor: pointer; }
-.ctrip-contact a:focus-visible, .ctrip-contact button:focus-visible { outline: 2px solid var(--color-background); outline-offset: 3px; border-radius: 2px; }
-@media (max-width: 760px) {
-  .ctrip-contact__inner { grid-template-columns: 1fr; gap: 26px; padding-top: 48px; padding-bottom: 36px; }
-  .ctrip-contact__details > div { grid-template-columns: 82px minmax(0, 1fr); gap: 12px; padding: 12px 0; }
-}
-
 /* Step 2: suggested journey details */
 .ctrip__detailbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px; margin: 0 0 22px; padding: 0 var(--pad); }
 .ctrip__back { display: inline-flex; align-items: center; gap: 8px; padding: 0; border: 0; background: none; color: var(--color-primary); font: 500 var(--fs-subtext)/1 var(--font-medium); cursor: pointer; }
