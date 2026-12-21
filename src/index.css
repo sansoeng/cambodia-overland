@@ -241,9 +241,10 @@ html.lenis { scroll-behavior: auto; }
 /* Room inside the scroll area for the staggered cards so their lower edge isn't clipped. */
 .pillars.carousel-track { padding-bottom: 148px; margin-bottom: -140px; }
 .pillar { flex: none; width: calc(30% - 12px); display: flex; flex-direction: column; gap: 20px; scroll-snap-align: start; }
-/* The promoted "Best Seller Tour" card on the home carousel runs slightly larger than its neighbours. */
+/* The promoted "Best Seller Tour" card on the home carousel gets extra horizontal presence
+   (wider card/padding) while its photo keeps the same height as the neighbouring cards. */
 .pillar.pillar--spotlight { width: calc(36% - 12px); }
-.pillar--spotlight .pillar__meta { gap: 10px; }
+.pillar--spotlight .pillar__img { aspect-ratio: 181 / 200; }
 .pillar__img { aspect-ratio: 3 / 4; overflow: hidden; border-radius: 44px; }
 .pillar__img { position: relative; }
 .pillar__img img { width: 100%; height: 100%; object-fit: cover; }
@@ -1361,11 +1362,13 @@ html.lenis { scroll-behavior: auto; }
   /* Tablets show just over two cards per carousel, close to the desktop card size. */
   .story, .pillar { width: calc(42% - 12px); }
   .pillar.pillar--spotlight { width: calc(50% - 12px); }
+  .pillar--spotlight .pillar__img { aspect-ratio: 449 / 500; }
 }
 @media (max-width: 760px) {
   .carousel-arrows button { width: 44px; height: 44px; }
   .story, .pillar { width: 86%; }
   .pillar.pillar--spotlight { width: 92%; }
+  .pillar--spotlight .pillar__img { aspect-ratio: 69 / 86; }
 }
 
 /* Reviews: Airbnb layout (rating heading, clamped review cards, "Show all reviews", sort + search dialog). */
