@@ -39,10 +39,12 @@ export const images = {
     tonleSap: a('cam-stilt-village.webp'), // Tonlé Sap: Floating Villages
     phnomPenh: a('cam-phnom-penh.webp'), // Phnom Penh & the Mekong Riverside
     cardamom: a('cam-cardamom.webp'),    // Cardamom Mountains: Rainforest Trek
+    kulenMekong: a('trip/hl-waterfall.webp'), // Kulen & Mekong Adventure
+    kulenJeep: a('trip/day8-cloud-river.webp'), // Phnom Kulen by Vintage Jeep
     /* Tour Packages page only (placeholders) */
     northernTrails: a('cam-rice-field.webp'),   // Northern Trails: Dirt Bike Adventure
     cardamomEnduro: a('cam-river-homes.webp'),  // Cardamom Enduro: Jungle Dirt Bike Tour
-    angkorSunrise: a('a40d9.webp'),             // Angkor Sunrise & Temple Day Tour
+    angkorSunrise: a('25a6c.webp'),             // Angkor Wat Sunrise Tour by Tuk Tuk
     banteaySrei: a('cam-banteay-srei.webp'),    // Banteay Srei & Countryside Day Tour
   },
 
@@ -146,6 +148,36 @@ export const images = {
     tatai: a('trip/stay-tatai.webp'),
     phumTeukSre: a('trip/stay-phum-teuk-sre.webp'),
     kampot: a('trip/stay-kampot.webp'),
+  },
+
+  /* Kulen & Mekong Adventure package */
+  kulenMekong: {
+    waterfall: a('trip/hl-waterfall.webp'),      // Phnom Kulen Waterfall
+    sunrise: a('trip/hl-cloud-sunrise.webp'),    // Sunrise over the forested hills
+    kayak: a('trip/day6-kayak.webp'),            // Kayaking downstream to Koh Han
+    mekong: a('day8-mekong.webp'),               // Mekong River near Kratie
+    lodge: a('trip/day7-cabin.webp'),            // Beng Mealea Lodge
+    siemReap: a('a40d9.webp'),                   // Angkor Wat at sunrise, Siem Reap
+  },
+
+  /* Angkor Wat Sunrise Tour by Tuk Tuk package */
+  angkorSunriseTour: {
+    cover: a('25a6c.webp'),                       // Angkor Wat sunrise reflected in the lotus pond
+    sunrise: a('149a7.webp'),                     // First light behind Angkor Wat
+    monks: a('cam-monks-angkor.webp'),            // Monks walking towards Angkor Wat
+    explore: a('cc9ad.webp'),                     // Exploring the galleries of Angkor Wat
+    aerial: a('blog-guide-angkor-park.webp'),     // Aerial view of Angkor park at dawn
+    forestTemple: a('a40d9.webp'),                // Temple in the forest near Angkor Thom
+  },
+
+  /* Phnom Kulen by Vintage Jeep package */
+  kulenJeep: {
+    cover: a('trip/day8-cloud-river.webp'),       // Sunrise over the forested hills from camp
+    waterfall: a('trip/hl-waterfall.webp'),       // Kulen Waterfall in the early evening
+    bengMealea: a('a40d9.webp'),                  // Jungle temple near Beng Mealea
+    campsite: a('trip/day7-cabin.webp'),          // Cliffside campsite hut and lantern
+    forest: a('trip/day5-cardamoms.webp'),        // Forest trails and river valley
+    countryside: a('trip/day4-battambang.webp'),  // Vintage Jeep return through the countryside
   },
 
   /* Trip details — day-by-day itinerary */

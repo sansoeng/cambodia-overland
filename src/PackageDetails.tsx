@@ -131,7 +131,7 @@ function DetailsDialog({
             </ol>
             <div className="pd-dlg__foot" ref={footRef}>
               <div className="pd-dlg__price">
-                <strong>from {price}</strong>
+                <strong>{price.trim().startsWith('$') ? `from ${price}` : price}</strong>
                 <span>for 1 person · {daysCount} {daysCount === 1 ? 'day' : 'days'} trip</span>
               </div>
               <BookButton className="pd-dlg__cta" onBefore={onClose} />
@@ -960,7 +960,7 @@ export default function PackageDetails({ slug = 'discovery' }: { slug?: string }
           <aside className="pd__book">
             <div className="pd__price">
               <div>
-                <strong>from {pkg.price}</strong>
+                <strong>{pkg.price.trim().startsWith('$') ? `from ${pkg.price}` : pkg.price}</strong>
                 <span>for 1 person</span>
               </div>
               <em>{pkg.days} {pkg.days === 1 ? 'day' : 'days'} trip</em>
@@ -998,7 +998,7 @@ export default function PackageDetails({ slug = 'discovery' }: { slug?: string }
 
         <div className="pd-bar">
           <div className="pd-bar__price">
-            <strong>from {pkg.price}</strong>
+            <strong>{pkg.price.trim().startsWith('$') ? `from ${pkg.price}` : pkg.price}</strong>
             <span>for 1 person</span>
             <span className="pd-bar__date">{pkg.dates}</span>
           </div>

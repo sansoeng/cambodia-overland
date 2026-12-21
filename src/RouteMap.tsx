@@ -65,7 +65,7 @@ export default function RouteMap({
       <Reveal className="rm__mapwrap">
         <figure className="rm__map" data-squircle="44">
           <div className="rm__canvas">
-          <svg viewBox="20 18 560 472" role="img" aria-label="Map of the route through Cambodia: Siem Reap, Battambang, Tatai River, Phum Teuk Sre, Kampot and on to Ha Tien in Vietnam">
+          <svg viewBox="20 18 560 472" role="img" aria-label={`Map of the route through Cambodia: ${stops.map((s) => s.name).join(', ')}`}>
             <path className="rm__kh" d={cambodiaPath} />
             <path className="rm__lake" d={lakePath} />
             <path className="rm__route" d={route} pathLength={1} />

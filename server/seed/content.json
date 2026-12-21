@@ -1,5 +1,5 @@
 {
-  "exportedAt": "2026-12-21T04:11:13.281Z",
+  "exportedAt": "2026-12-21T04:28:11.689Z",
   "documents": [
     {
       "type": "homepage",
@@ -452,8 +452,409 @@
     },
     {
       "type": "tours",
-      "slug": "photography",
+      "slug": "kulen-mekong",
       "sort": 1,
+      "data": {
+        "slug": "kulen-mekong",
+        "image": "/assets/trip/hl-waterfall.webp",
+        "type": "Culture & Nature",
+        "title": "Kulen & Mekong\nAdventure",
+        "price": "$485",
+        "dates": "Nov 2026 – Mar 2027",
+        "days": 4,
+        "style": "group",
+        "featured": true,
+        "durationLabel": "4 days, 3 nights",
+        "groupSize": "Small group · 3+ travellers",
+        "activityLevel": "Moderate",
+        "bookingNote": "No payment now. We confirm availability first.",
+        "overview": "This four-day journey pairs the sacred plateau of Phnom Kulen with the wild waterways of the upper Mekong. Travel from Siem Reap by minivan and easy-rider motorbike, camp beneath the forest near Kulen Waterfall, kayak downstream to the community campsite at Koh Han, visit Sopheakmit Waterfall and overnight at Beng Mealea Lodge before returning to Siem Reap.",
+        "gallery": [
+          {
+            "src": "/assets/trip/hl-waterfall.webp",
+            "alt": "Kulen Waterfall cascading through the jungle"
+          },
+          {
+            "src": "/assets/trip/day6-kayak.webp",
+            "alt": "Kayaking downstream to Koh Han"
+          },
+          {
+            "src": "/assets/day8-mekong.webp",
+            "alt": "The Mekong River near Kratie"
+          },
+          {
+            "src": "/assets/trip/hl-cloud-sunrise.webp",
+            "alt": "Sunrise over the forested hills of Phnom Kulen"
+          },
+          {
+            "src": "/assets/trip/day7-cabin.webp",
+            "alt": "Garden lodge near Beng Mealea"
+          }
+        ],
+        "included": [
+          "Meals as specified in the itinerary",
+          "Entrance fees & tickets",
+          "Kayaking, camping experiences and lodge stay as mentioned",
+          "All transportation as specified (private car, tuk tuk, bikes, kayaks)"
+        ],
+        "notIncluded": [
+          "International flights",
+          "Visa fees",
+          "Travel insurance",
+          "Tips & personal expenses"
+        ],
+        "stays": [
+          {
+            "img": "/assets/trip/hl-cloud-sunrise.webp",
+            "name": "Phnom Kulen campsite",
+            "place": "Phnom Kulen National Park",
+            "nights": "Night 1",
+            "note": "Camp beneath the forest on the sacred Kulen plateau.",
+            "details": "After a day exploring hidden temples, the Sacred Reclining Buddha and Kulen Waterfall, settle in for a night camping inside Phnom Kulen National Park. Bring swimwear for the waterfall and a light layer for the cool evening."
+          },
+          {
+            "img": "/assets/trip/day6-kayak.webp",
+            "name": "Koh Han community campsite",
+            "place": "Koh Han",
+            "nights": "Night 2",
+            "note": "Community-run riverside camp reached by kayak.",
+            "details": "Everything is set up by the community members of Koh Han before you arrive. Your bags are transferred by boat while you kayak downstream for about two hours, with stops for swimming and refreshing. Dinner is prepared by the local community and served under the stars."
+          },
+          {
+            "img": "/assets/trip/day7-cabin.webp",
+            "name": "Beng Mealea Lodge",
+            "place": "Beng Mealea",
+            "nights": "Night 3",
+            "note": "A relaxed garden lodge near Beng Mealea.",
+            "details": "After a local-style lunch at Sopheakmit Waterfall and a three-hour drive, unwind at Beng Mealea Lodge. A quiet garden setting to rest before the one-hour transfer back to Siem Reap after breakfast."
+          }
+        ],
+        "goodToKnow": [
+          {
+            "title": "Group size",
+            "text": "Small groups; the price is based on 3 adults travelling together.",
+            "iconKey": "group"
+          },
+          {
+            "title": "Activity level",
+            "text": "Moderate. Easy kayaking, motorbike rides as a passenger, short walks and two camping nights.",
+            "iconKey": "activity"
+          },
+          {
+            "title": "Best time to go",
+            "text": "November to March is dry and warm, around 25–32°C — ideal for camping and river days.",
+            "iconKey": "weather"
+          },
+          {
+            "title": "What to bring",
+            "text": "Swimwear for Kulen Waterfall, quick-dry clothes, a torch, insect repellent, sun protection and a light rain jacket.",
+            "iconKey": "packing"
+          },
+          {
+            "title": "Camping & access",
+            "text": "Two nights are spent camping with basic shared facilities. Kayaking is easy and suitable for beginners; message us for details.",
+            "iconKey": "accessibility"
+          }
+        ],
+        "guide": {
+          "name": "Taimi",
+          "role": "Expert",
+          "bio": "Hi! My name is Taimi and I love all things travel. I have hosted many group trips over the years and am most known for my masterfully curated journeys through the temples of Angkor. Join me on my next adventure!",
+          "img": "/assets/59c1e.webp"
+        },
+        "routeTitle": "Five stops,\none river journey",
+        "routeStops": [
+          {
+            "name": "Siem Reap",
+            "days": "Day 01 & 04",
+            "lon": 103.86,
+            "lat": 13.362,
+            "label": "r",
+            "img": "/assets/a40d9.webp"
+          },
+          {
+            "name": "Phnom Kulen",
+            "days": "Day 01–02",
+            "lon": 104.11,
+            "lat": 13.58,
+            "label": "l",
+            "img": "/assets/trip/hl-waterfall.webp"
+          },
+          {
+            "name": "Koh Han",
+            "days": "Day 02–03",
+            "lon": 105.98,
+            "lat": 13.73,
+            "label": "r",
+            "img": "/assets/trip/day6-kayak.webp"
+          },
+          {
+            "name": "Sopheakmit Waterfall",
+            "days": "Day 03",
+            "lon": 105.97,
+            "lat": 14.05,
+            "label": "l",
+            "img": "/assets/day8-mekong.webp"
+          },
+          {
+            "name": "Beng Mealea Lodge",
+            "days": "Day 03",
+            "lon": 104.23,
+            "lat": 13.47,
+            "label": "r",
+            "img": "/assets/trip/day7-cabin.webp"
+          }
+        ],
+        "highlights": [
+          {
+            "img": "/assets/trip/hl-waterfall.webp",
+            "eyebrow": "Trip highlight",
+            "alt": "Tiered waterfall surrounded by jungle",
+            "title": "Phnom Kulen Waterfall",
+            "text": "Explore hidden temples and the Sacred Reclining Buddha by easy-rider motorbike, then swim beneath Kulen Waterfall"
+          },
+          {
+            "img": "/assets/trip/day6-kayak.webp",
+            "eyebrow": "Trip highlight",
+            "alt": "Two kayaks paddling down a forest river",
+            "title": "Koh Han kayaking",
+            "text": "Paddle downstream to a community-run riverside camp, swim in the Mekong and fall asleep under the stars"
+          },
+          {
+            "img": "/assets/day8-mekong.webp",
+            "eyebrow": "Trip highlight",
+            "alt": "Boats on the Mekong River near Kratie",
+            "title": "Mekong & Sopheakmit",
+            "text": "Follow the Mekong downstream to the thundering Sopheakmit Waterfall, then overnight at Beng Mealea Lodge"
+          }
+        ],
+        "itineraryIntroImg": "/assets/trip/hl-cloud-sunrise.webp",
+        "itineraryDays": [
+          {
+            "layout": "v",
+            "img": "/assets/trip/hl-waterfall.webp",
+            "img2": "/assets/trip/hl-cloud-sunrise.webp",
+            "place": "Phnom Kulen National Park",
+            "text": "Rice-noodle breakfast at Preah Dak, hidden temples by easy-rider motorbike, Kulen Waterfall and a night camping.",
+            "details": "Travel to Phnom Kulen and stop for a local rice-noodle breakfast at Preah Dak Village. On Kulen Mountain, explore scenic viewpoints and countryside panoramas on the back of a motorbike with a local rider, visiting hidden temples and the Sacred Reclining Buddha area. Relax and swim at Kulen Waterfall (bring swimwear). Meals: breakfast, lunch & dinner · Transport: minivan · Accommodation: camping."
+          },
+          {
+            "layout": "w",
+            "img": "/assets/trip/day6-kayak.webp",
+            "place": "Phnom Kulen to Koh Han",
+            "text": "Sunrise at camp, then a drive and an easy kayak downstream to a community riverside camp at Koh Han.",
+            "details": "Wake up for sunrise at the campsite, then after breakfast leave for Koh Han, about 4.5 hours away. Stop for lunch at a community boat boarding point before an easy two-hour kayak downstream to the campsite, with stops for swimming and refreshing. Your bags are transferred by boat, and Koh Han community members have everything set up for a night camping. Watch the sunset from a nearby spot, then enjoy dinner and camp overnight. Meals: breakfast, lunch & dinner · Transport: minivan · Accommodation: camping."
+          },
+          {
+            "layout": "v",
+            "img": "/assets/day8-mekong.webp",
+            "img2": "/assets/trip/day7-cabin.webp",
+            "place": "Sopheakmit Waterfall & Beng Mealea Lodge",
+            "text": "Cruise to Sopheakmit Waterfall, then continue to a garden lodge near Beng Mealea.",
+            "details": "After breakfast, leave for Sopheakmit Waterfall, around an hour from the boat boarding point. Have a local-style lunch here before continuing for three hours to Beng Mealea Lodge for an overnight stay. Meals: breakfast, lunch & dinner · Transport: minivan · Accommodation: Beng Mealea Lodge."
+          },
+          {
+            "layout": "h",
+            "img": "/assets/a40d9.webp",
+            "place": "Siem Reap",
+            "text": "A one-hour drive back to Siem Reap after breakfast.",
+            "details": "After breakfast, take a one-hour drive to Siem Reap. Meals: breakfast · Transport: minivan · Accommodation: not included."
+          }
+        ],
+        "bookingDepartures": [
+          "On request — price based on 3 adults",
+          "Other dates in 2026–27",
+          "A private trip on my own dates"
+        ],
+        "bookingRooms": [
+          "Twin or double share",
+          "Single room (supplement applies)",
+          "Not sure yet"
+        ]
+      }
+    },
+    {
+      "type": "tours",
+      "slug": "phnom-kulen-jeep",
+      "sort": 2,
+      "data": {
+        "slug": "phnom-kulen-jeep",
+        "image": "/assets/trip/day8-cloud-river.webp",
+        "type": "Adventure",
+        "title": "Phnom Kulen\nby Vintage Jeep",
+        "price": "On request",
+        "dates": "On request",
+        "days": 2,
+        "style": "group",
+        "featured": true,
+        "durationLabel": "2 days, 1 night",
+        "groupSize": "Private group",
+        "activityLevel": "Moderate",
+        "bookingNote": "No payment now. We confirm availability first.",
+        "overview": "Climb into a vintage Jeep for two days exploring the jungle temple of Beng Mealea and the sacred plateau of Phnom Kulen. If you land in Siem Reap in the morning, we can pick you up straight from the airport; if you are already in town, we collect you from your hotel. Explore Beng Mealea’s courtyards, swim at Kulen Waterfall in the early evening after the tour buses leave, camp on the cliffside with dinner overlooking the forest, then wake for sunrise and ride a local motorbike taxi along forest trails to ancient shrines before heading back to Siem Reap through the countryside.",
+        "gallery": [
+          {
+            "src": "/assets/trip/hl-waterfall.webp",
+            "alt": "Kulen Waterfall cascading through the jungle"
+          },
+          {
+            "src": "/assets/trip/day8-cloud-river.webp",
+            "alt": "Sunrise over the forested hills from the Phnom Kulen campsite"
+          },
+          {
+            "src": "/assets/a40d9.webp",
+            "alt": "Temple in the forest near Beng Mealea"
+          },
+          {
+            "src": "/assets/trip/day7-cabin.webp",
+            "alt": "Cliffside campsite hut in the forest"
+          },
+          {
+            "src": "/assets/trip/day4-battambang.webp",
+            "alt": "Cambodian countryside on the drive back to Siem Reap"
+          }
+        ],
+        "included": [
+          "Vintage Jeep pick-up from Siem Reap airport or hotel",
+          "Local guide throughout the two days",
+          "Tent, mattress, pillows and blankets at the cliffside campsite",
+          "Lunch at a local restaurant, cliffside dinner and breakfast",
+          "Local motorbike taxi along forest trails",
+          "Return vintage Jeep transfer to Siem Reap"
+        ],
+        "notIncluded": [
+          "Beng Mealea & Phnom Kulen entrance tickets",
+          "Drinks & personal expenses",
+          "Travel insurance",
+          "Tips for guides & drivers"
+        ],
+        "stays": [
+          {
+            "img": "/assets/trip/day7-cabin.webp",
+            "name": "Cliffside campsite",
+            "place": "Phnom Kulen National Park",
+            "nights": "Night 1",
+            "note": "Tent ready with mattress, pillows and blankets above the forest.",
+            "details": "Your tent is set up on the cliffside overlooking the forest, with a mattress, pillows and blankets ready for you. Dinner is served at camp with views over the canopy. The campsite has toilets and cold showers; bring swimwear for Kulen Waterfall, a torch and a warm layer for the evening."
+          }
+        ],
+        "goodToKnow": [
+          {
+            "title": "Group size",
+            "text": "Private two-day tour by vintage Jeep and local motorbike taxi.",
+            "iconKey": "group"
+          },
+          {
+            "title": "Activity level",
+            "text": "Moderate. Forest trails by motorbike taxi as a passenger, short temple walks and one night camping.",
+            "iconKey": "activity"
+          },
+          {
+            "title": "What to bring",
+            "text": "Swimwear for Kulen Waterfall, a torch, warm layer for the evening, insect repellent, sun protection and sturdy shoes.",
+            "iconKey": "packing"
+          },
+          {
+            "title": "Camping & facilities",
+            "text": "Tents come with a mattress, pillows and blankets. The campsite has toilets and cold showers.",
+            "iconKey": "accessibility"
+          },
+          {
+            "title": "Pick-up & weather",
+            "text": "We can collect you from Siem Reap airport in the morning or from your hotel. Sunrise from camp depends on clear skies.",
+            "iconKey": "weather"
+          }
+        ],
+        "guide": {
+          "name": "Taimi",
+          "role": "Expert",
+          "bio": "Hi! My name is Taimi and I love all things travel. I have hosted many group trips over the years and am most known for my masterfully curated journeys through the temples of Angkor. Join me on my next adventure!",
+          "img": "/assets/59c1e.webp"
+        },
+        "routeTitle": "Three stops,\ntwo days off-grid",
+        "routeStops": [
+          {
+            "name": "Siem Reap",
+            "days": "Day 01 & 02",
+            "lon": 103.86,
+            "lat": 13.362,
+            "label": "r",
+            "img": "/assets/trip/day4-battambang.webp"
+          },
+          {
+            "name": "Beng Mealea",
+            "days": "Day 01",
+            "lon": 104.23,
+            "lat": 13.47,
+            "label": "r",
+            "img": "/assets/a40d9.webp"
+          },
+          {
+            "name": "Phnom Kulen",
+            "days": "Day 01–02",
+            "lon": 104.11,
+            "lat": 13.58,
+            "label": "l",
+            "img": "/assets/trip/hl-waterfall.webp"
+          }
+        ],
+        "highlights": [
+          {
+            "img": "/assets/a40d9.webp",
+            "eyebrow": "Trip highlight",
+            "alt": "Temple in the forest near Beng Mealea",
+            "title": "Beng Mealea by vintage Jeep",
+            "text": "Explore the courtyards of Beng Mealea, where trees grow among the fallen temple stones"
+          },
+          {
+            "img": "/assets/trip/hl-waterfall.webp",
+            "eyebrow": "Trip highlight",
+            "alt": "Kulen Waterfall cascading through the jungle",
+            "title": "Kulen Waterfall at dusk",
+            "text": "Swim at Kulen Waterfall in the early evening, after the tour buses have left and the pools are quiet"
+          },
+          {
+            "img": "/assets/trip/day8-cloud-river.webp",
+            "eyebrow": "Trip highlight",
+            "alt": "Sunrise over forested hills at Phnom Kulen",
+            "title": "Cliffside camp & sunrise",
+            "text": "Sleep in a ready-pitched tent above the forest, then wake for sunrise and ride a motorbike taxi to ancient shrines"
+          }
+        ],
+        "itineraryIntroImg": "/assets/trip/day8-cloud-river.webp",
+        "itineraryDays": [
+          {
+            "layout": "v",
+            "img": "/assets/a40d9.webp",
+            "img2": "/assets/trip/hl-waterfall.webp",
+            "place": "Beng Mealea & camping on Phnom Kulen",
+            "text": "Vintage Jeep pick-up, Beng Mealea courtyards, lunch, an evening swim at Kulen Waterfall and a cliffside camp night.",
+            "details": "If you land in Siem Reap in the morning, we can start straight from the airport; if you are already in Siem Reap, we pick you up from your hotel that morning in the vintage Jeep. Drive to Beng Mealea and explore the courtyards, where trees grow among the fallen temple stones. After lunch at a local restaurant, drive up to Phnom Kulen National Park and visit Kulen Waterfall in the early evening, after the tour buses have left, with time for a swim. Then head back to the cliffside campsite for dinner overlooking the forest. Your tent will be ready with a mattress, pillows and blankets; the campsite has toilets and cold showers. Meals: lunch & dinner · Transport: vintage Jeep · Accommodation: camping."
+          },
+          {
+            "layout": "h",
+            "img": "/assets/trip/day8-cloud-river.webp",
+            "place": "Sunrise & ancient shrines by motorbike",
+            "text": "Watch sunrise from camp, then ride a local motorbike taxi along forest trails to ancient shrines before returning to Siem Reap.",
+            "details": "If the sky is clear, watch the sun rise over the forest right from camp, then go back to your tent for a nap before breakfast. After breakfast, ride on the back of a local motorbike taxi along forest trails to explore ancient shrines, with your guide sharing why Phnom Kulen is sacred to Cambodian people. After lunch, take the vintage Jeep back to Siem Reap through the countryside. Meals: breakfast & lunch · Transport: motorbike taxi & vintage Jeep · Accommodation: not included."
+          }
+        ],
+        "bookingDepartures": [
+          "Any date on request",
+          "Other dates in 2026–27",
+          "A private group booking"
+        ],
+        "bookingRooms": [
+          "Twin tent share",
+          "Private tent (supplement applies)",
+          "Not sure yet"
+        ]
+      }
+    },
+    {
+      "type": "tours",
+      "slug": "photography",
+      "sort": 3,
       "data": {
         "slug": "photography",
         "image": "/assets/7563c.webp",
@@ -469,7 +870,7 @@
     {
       "type": "tours",
       "slug": "secret-siem-reap",
-      "sort": 2,
+      "sort": 4,
       "data": {
         "slug": "secret-siem-reap",
         "image": "/assets/b351f.webp",
@@ -485,7 +886,7 @@
     {
       "type": "tours",
       "slug": "tonle-sap",
-      "sort": 3,
+      "sort": 5,
       "data": {
         "slug": "tonle-sap",
         "image": "/assets/cam-stilt-village.webp",
@@ -501,7 +902,7 @@
     {
       "type": "tours",
       "slug": "phnom-penh",
-      "sort": 4,
+      "sort": 6,
       "data": {
         "slug": "phnom-penh",
         "image": "/assets/cam-phnom-penh.webp",
@@ -517,7 +918,7 @@
     {
       "type": "tours",
       "slug": "cardamom",
-      "sort": 5,
+      "sort": 7,
       "data": {
         "slug": "cardamom",
         "image": "/assets/cam-cardamom.webp",
@@ -533,7 +934,7 @@
     {
       "type": "tours",
       "slug": "northern-trails",
-      "sort": 6,
+      "sort": 8,
       "data": {
         "slug": "northern-trails",
         "image": "/assets/cam-rice-field.webp",
@@ -549,7 +950,7 @@
     {
       "type": "tours",
       "slug": "cardamom-enduro",
-      "sort": 7,
+      "sort": 9,
       "data": {
         "slug": "cardamom-enduro",
         "image": "/assets/cam-river-homes.webp",
@@ -565,23 +966,182 @@
     {
       "type": "tours",
       "slug": "angkor-sunrise",
-      "sort": 8,
+      "sort": 10,
       "data": {
         "slug": "angkor-sunrise",
-        "image": "/assets/a40d9.webp",
+        "image": "/assets/25a6c.webp",
         "type": "Day Tour",
-        "title": "Angkor Sunrise &\nTemple Day Tour",
-        "price": "$95",
+        "title": "Angkor Wat Sunrise\nTour by Tuk Tuk",
+        "price": "$45",
         "dates": "Daily departures",
         "days": 1,
         "style": "day",
-        "featured": false
+        "featured": false,
+        "durationLabel": "1 day · 6 hours",
+        "groupSize": "Up to 8 guests",
+        "activityLevel": "Light",
+        "bookingNote": "No payment now. We confirm availability first.",
+        "overview": "Catch the sunrise over Angkor Wat on a personalised tuk-tuk tour from Siem Reap. Your local guide picks you up from your hotel at 5:00 AM, leads you through the highlights of Angkor Wat, pauses for coffee at a local cafe run by a woman from the area, then continues to Ta Prohm, the Victory Gate of Angkor Thom, quiet Preah Palilay and the stone faces of Bayon before riding back to your hotel around 11:00 AM. Group booking discounts: 30% off for 3+ guests, 35% off for 4–5 guests, 45% off for 6 guests and 50% off for 7–8 guests.",
+        "gallery": [
+          {
+            "src": "/assets/149a7.webp",
+            "alt": "Sunrise behind Angkor Wat reflected in the lotus pond"
+          },
+          {
+            "src": "/assets/cam-monks-angkor.webp",
+            "alt": "Monks walking towards Angkor Wat"
+          },
+          {
+            "src": "/assets/cc9ad.webp",
+            "alt": "Exploring the galleries of Angkor Wat"
+          },
+          {
+            "src": "/assets/blog-guide-angkor-park.webp",
+            "alt": "Aerial view of Angkor Archaeological Park at dawn"
+          },
+          {
+            "src": "/assets/a40d9.webp",
+            "alt": "Temple in the forest near Angkor Thom"
+          }
+        ],
+        "included": [
+          "Hotel pick-up & drop-off in Siem Reap",
+          "Tuk-tuk transport & public transit fares",
+          "Local guide throughout the morning"
+        ],
+        "notIncluded": [
+          "Angkor Archaeological Park entrance tickets",
+          "Food & drinks",
+          "Tips & personal expenses",
+          "Travel insurance"
+        ],
+        "stays": [
+          {
+            "img": "/assets/blog-guide-angkor-park.webp",
+            "name": "No overnight stay",
+            "place": "Siem Reap",
+            "nights": "5:00 – 11:00 AM",
+            "note": "Hotel pick-up and drop-off are included; you are back by 11:00 AM.",
+            "details": "This is a sunrise day tour with no overnight accommodation. We pick you up from your Siem Reap hotel at 5:00 AM and drop you back after the tour around 11:00 AM. Please share your accommodation details after booking so we can arrange the pick-up."
+          }
+        ],
+        "goodToKnow": [
+          {
+            "title": "Group size",
+            "text": "Private groups of up to 8 guests. Discounts: 30% off for 3+, 35% for 4–5, 45% for 6 and 50% for 7–8 guests.",
+            "iconKey": "group"
+          },
+          {
+            "title": "Activity level",
+            "text": "Light and beginner-friendly. Early 5:00 AM start, walking on uneven temple paths and some steps.",
+            "iconKey": "activity"
+          },
+          {
+            "title": "Tickets & meals",
+            "text": "Angkor entrance tickets, food and drinks are not included. Bring a packed breakfast or grab something at the coffee stop.",
+            "iconKey": "packing"
+          },
+          {
+            "title": "Weather & cancellation",
+            "text": "Sunrise is weather dependent. Free cancellation at least 1 day before the start time for a full refund.",
+            "iconKey": "weather"
+          },
+          {
+            "title": "Accessibility",
+            "text": "Step-free bathroom available. Guests aged 18 and up can attend; message us for any accessibility needs.",
+            "iconKey": "accessibility"
+          }
+        ],
+        "guide": {
+          "name": "Li On & team",
+          "role": "Local expert guides",
+          "bio": "A seasoned local guide with 8 years of experience, a Master’s degree in Tourism Management from Bournemouth University and a travel content creator. This tour is guided by one of the team: Li On, Sopheak, Veasna, Thou (Two), Lao, Muen, Sody or Mony.",
+          "img": "/assets/59c1e.webp"
+        },
+        "routeTitle": "One morning,\nAngkor’s icons",
+        "routeStops": [
+          {
+            "name": "Siem Reap",
+            "days": "5:00 AM pick-up",
+            "lon": 103.86,
+            "lat": 13.362,
+            "label": "r",
+            "img": "/assets/25a6c.webp"
+          },
+          {
+            "name": "Angkor Wat",
+            "days": "Sunrise",
+            "lon": 103.867,
+            "lat": 13.412,
+            "label": "l",
+            "img": "/assets/149a7.webp"
+          },
+          {
+            "name": "Ta Prohm",
+            "days": "Morning",
+            "lon": 103.879,
+            "lat": 13.435,
+            "label": "r",
+            "img": "/assets/cc9ad.webp"
+          },
+          {
+            "name": "Angkor Thom & Bayon",
+            "days": "Morning",
+            "lon": 103.859,
+            "lat": 13.443,
+            "label": "l",
+            "img": "/assets/a40d9.webp"
+          }
+        ],
+        "highlights": [
+          {
+            "img": "/assets/149a7.webp",
+            "eyebrow": "Trip highlight",
+            "alt": "Sunrise behind Angkor Wat reflected in the lotus pond",
+            "title": "Angkor Wat sunrise",
+            "text": "Hotel pick-up at 5:00 AM, then watch the first light over the towers of Angkor Wat from the lotus pond"
+          },
+          {
+            "img": "/assets/cc9ad.webp",
+            "eyebrow": "Trip highlight",
+            "alt": "Exploring the galleries of Angkor Wat",
+            "title": "Angkor Wat & Ta Prohm",
+            "text": "Walk through the highlights of Angkor Wat, pause for coffee at a local cafe and explore Ta Prohm’s tree-root ruins"
+          },
+          {
+            "img": "/assets/a40d9.webp",
+            "eyebrow": "Trip highlight",
+            "alt": "Temple in the forest near Angkor Thom",
+            "title": "Angkor Thom & Bayon",
+            "text": "Enter Angkor Thom by the Victory Gate, seek out quiet Preah Palilay and finish among the stone faces of Bayon"
+          }
+        ],
+        "itineraryIntroImg": "/assets/cam-monks-angkor.webp",
+        "itineraryDays": [
+          {
+            "layout": "v",
+            "img": "/assets/cc9ad.webp",
+            "img2": "/assets/cam-monks-angkor.webp",
+            "place": "Angkor Wat Sunrise & Temples by Tuk Tuk",
+            "text": "Hotel pick-up at 5:00 AM, sunrise at Angkor Wat, then Ta Prohm, Angkor Thom, Preah Palilay and Bayon by tuk-tuk.",
+            "details": "Start with a 5:00 AM pick-up from your Siem Reap hotel. Relax by the moat of Angkor Wat as the sun rises (weather dependent), then explore the highlights of this 12th-century temple. Take a quick coffee break at a local cafe run by a woman from the area before visiting Ta Prohm, known for its entwined tree roots and Tomb Raider scenes. Continue to the Angkor Thom complex through the Victory Gate, explore the quieter Preah Palilay if time and energy allow, and finish at Bayon Temple with its serene stone faces and detailed bas-reliefs. Then enjoy a cool tuk-tuk ride back to your hotel around 11:00 AM. Meals: breakfast not included · Transport: tuk-tuk · Accommodation: not included."
+          }
+        ],
+        "bookingDepartures": [
+          "Daily — 5:00 AM hotel pickup",
+          "Other dates in 2026–27",
+          "A private group booking"
+        ],
+        "bookingRooms": [
+          "No room needed (day tour)",
+          "Not sure yet"
+        ]
       }
     },
     {
       "type": "tours",
       "slug": "banteay-srei",
-      "sort": 9,
+      "sort": 11,
       "data": {
         "slug": "banteay-srei",
         "image": "/assets/cam-banteay-srei.webp",

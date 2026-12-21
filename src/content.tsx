@@ -24,6 +24,8 @@ const renderLines = (value: unknown): ReactNode => {
 
 export const defaultTours = [
   { id: 'discovery', image: images.tours.discovery, type: 'Adventure', title: 'Cambodia Discovery:\nTemples to Rainforests', price: '$1,350', dates: 'Nov 29 – Dec 8, 2026', days: 10, style: 'group' as TourStyle, featured: true },
+  { id: 'kulen-mekong', image: images.tours.kulenMekong, type: 'Culture & Nature', title: 'Kulen & Mekong\nAdventure', price: '$485', dates: 'Nov 2026 – Mar 2027', days: 4, style: 'group' as TourStyle, featured: true },
+  { id: 'phnom-kulen-jeep', image: images.tours.kulenJeep, type: 'Adventure', title: 'Phnom Kulen\nby Vintage Jeep', price: 'On request', dates: 'On request', days: 2, style: 'group' as TourStyle, featured: true },
   { id: 'photography', image: images.tours.photography, type: 'Photography', title: 'Siem Reap – Photography\n& Cultural Tour', price: '$980', dates: 'Apr 18–24, 2027', days: 7, style: 'group' as TourStyle, featured: true },
   { id: 'secret-siem-reap', image: images.tours.secretSiemReap, type: 'Active', title: 'Secret Siem Reap: 3-Day Hidden\nTrails & Remote Ruins', price: '$620', dates: 'Jun 6–8, 2027', days: 3, style: 'group' as TourStyle, featured: true },
   { id: 'tonle-sap', image: images.tours.tonleSap, type: 'Community', title: 'Tonlé Sap: Floating\nVillages & Homestays', price: '$540', dates: 'Jul 11–13, 2027', days: 3, style: 'group' as TourStyle, featured: true },
@@ -31,7 +33,7 @@ export const defaultTours = [
   { id: 'cardamom', image: images.tours.cardamom, type: 'Trekking', title: 'Cardamom Mountains:\nRainforest Trek', price: '$1,120', dates: 'Oct 3–9, 2027', days: 7, style: 'group' as TourStyle, featured: true },
   { id: 'northern-trails', image: images.tours.northernTrails, type: 'Dirt Bike', title: 'Northern Trails:\nDirt Bike Adventure', price: '$890', dates: 'Jan 10–14, 2027', days: 5, style: 'dirt-bike' as TourStyle, featured: false },
   { id: 'cardamom-enduro', image: images.tours.cardamomEnduro, type: 'Dirt Bike', title: 'Cardamom Enduro:\nJungle Dirt Bike Tour', price: '$760', dates: 'Feb 14–17, 2027', days: 4, style: 'dirt-bike' as TourStyle, featured: false },
-  { id: 'angkor-sunrise', image: images.tours.angkorSunrise, type: 'Day Tour', title: 'Angkor Sunrise &\nTemple Day Tour', price: '$95', dates: 'Daily departures', days: 1, style: 'day' as TourStyle, featured: false },
+  { id: 'angkor-sunrise', image: images.tours.angkorSunrise, type: 'Day Tour', title: 'Angkor Wat Sunrise\nTour by Tuk Tuk', price: '$45', dates: 'Daily departures', days: 1, style: 'day' as TourStyle, featured: false },
   { id: 'banteay-srei', image: images.tours.banteaySrei, type: 'Day Tour', title: 'Banteay Srei &\nCountryside Day Tour', price: '$75', dates: 'Daily departures', days: 1, style: 'day' as TourStyle, featured: false },
 ]
 
@@ -72,13 +74,15 @@ export function TourCard({ tour, showLength = false, datePrefix = 'from ' }: { t
   const media = useRef<HTMLDivElement>(null)
   const label = useRef<HTMLDivElement>(null)
   useFloatingLabel(card, label, media)
+  const hasFromPrice = tour.price.trim().startsWith('$')
+  const showDatePrefix = !/^(On request|Daily)/i.test(tour.dates)
   return (
     <a className="pillar" href={tour.id ? `#/package/${encodeURIComponent(tour.id)}` : '#/package'} ref={card}>
       <div className="pillar__img" ref={media} data-squircle="44">
         <img src={tour.image} alt="" loading="lazy" />
         <div className="pillar__overlay" aria-hidden="true">
           <div className="pillar__label" ref={label}>
-            <span className="pill">From {tour.price}</span>
+            <span className="pill">{hasFromPrice ? `From ${tour.price}` : tour.price}</span>
             <span className="pill pill--icon">
               <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" strokeWidth="1.5" /></svg>
             </span>
@@ -88,8 +92,8 @@ export function TourCard({ tour, showLength = false, datePrefix = 'from ' }: { t
       <div className="pillar__meta">
         <p>{tour.type}{showLength && ` · ${tour.days} ${tour.days === 1 ? 'day' : 'days'}`}</p>
         <h3>{tour.title}</h3>
-        <p className="pillar__date">{datePrefix}{tour.dates}</p>
-        <span className="sr-only">From {tour.price} per person</span>
+        <p className="pillar__date">{showDatePrefix && datePrefix}{tour.dates}</p>
+        <span className="sr-only">{hasFromPrice ? `From ${tour.price} per person` : `Price ${tour.price}`}</span>
       </div>
     </a>
   )

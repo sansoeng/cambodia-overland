@@ -145,12 +145,13 @@ function BookingDialog({
     }
     if (f.get('botcheck')) return // honeypot ticked: a bot, drop silently
 
+    const hasPrice = trip.price > 0
     const details = {
       Trip: trip.name,
       Departure: v('departure'),
       Travellers: String(travellers),
       Room: v('room'),
-      'Estimated total': `from ${money(travellers * trip.price)} (${travellers} × ${money(trip.price)})`,
+      'Estimated total': hasPrice ? `from ${money(travellers * trip.price)} (${travellers} × ${money(trip.price)})` : 'Price on request',
       Name: v('name'),
       Email: v('email'),
       Phone: v('phone') || '—',
@@ -174,7 +175,7 @@ function BookingDialog({
           departure: v('departure'),
           room: v('room'),
           travellers,
-          estimatedTotal: `from ${money(travellers * trip.price)}`,
+          estimatedTotal: hasPrice ? `from ${money(travellers * trip.price)}` : 'Price on request',
           message: v('message') || undefined,
           source: window.location.href,
         }),
@@ -270,7 +271,7 @@ function BookingDialog({
                   <img src={trip.img} alt="" />
                   <div>
                     <strong>{trip.dates}</strong>
-                    <span>{trip.length} · from {money(trip.price)} per person</span>
+                    <span>{trip.length} · {trip.price > 0 ? `from ${money(trip.price)} per person` : 'price on request'}</span>
                   </div>
                 </div>
 
@@ -324,7 +325,7 @@ function BookingDialog({
                 <div className="bk__foot">
                   <div className="bk__total">
                     <span>Estimated total</span>
-                    <strong>from {money(travellers * trip.price)}</strong>
+                    <strong>{trip.price > 0 ? `from ${money(travellers * trip.price)}` : 'Price on request'}</strong>
                     <small>No payment now. We confirm availability and the final price first.</small>
                   </div>
                   <button type="submit" className="btn-split is-light bk__submit" disabled={sending}>
