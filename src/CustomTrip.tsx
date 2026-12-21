@@ -36,19 +36,13 @@ type RequestStatus =
   | { kind: 'sending' }
   | { kind: 'sent'; name: string; email: string; viaEmail: boolean }
   | { kind: 'error' }
-type TripDialog = 'none' | 'customise' | 'request'
+type TripDialog = 'none' | 'request'
 
 const MAX_TRAVELLERS = 16
 const ACCESS_KEY = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY as string | undefined
 const MIN_LOADING_MS = 1200
 const money = (n: number) => `$${n.toLocaleString('en-US')}`
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms))
-
-const formatMonth = (value: string) => {
-  if (!/^\d{4}-\d{2}$/.test(value)) return value
-  const [year, month] = value.split('-').map(Number)
-  return new Date(year, month - 1, 1).toLocaleDateString('en-US', { month: 'long', year: 'numeric' })
-}
 
 const headingLines = () => {
   const lines = (homeCopy.customHeading || 'Cambodia Discovery,\nmade yours.').split('\n')
@@ -251,9 +245,6 @@ const deriveJourney = (suggestion: TripSuggestion, stops: ReturnType<typeof stop
   return { ranges, included, totalNights, totalDays, estimate, styleLabel, interestLabels }
 }
 
-const dayRangeLabel = (range: { start: number; end: number } | null | undefined) =>
-  range ? (range.start === range.end ? `Day ${range.start}` : `Days ${range.start}–${range.end}`) : ''
-
 /** Shared dialog behaviour: lock page scroll, focus the close button and close on Esc. */
 function useDialogOpen(open: boolean, onClose: () => void, closeRef: RefObject<HTMLButtonElement | null>) {
   useEffect(() => {
@@ -292,43 +283,21 @@ function TripDetail({
   onBack: () => void
 }) {
   const stops = useMemo(() => stopsForSuggestion(suggestion), [suggestion])
-  const [plan, setPlan] = useState<Record<string, PlanEntry>>(() =>
+  const [plan] = useState<Record<string, PlanEntry>>(() =>
     Object.fromEntries(stops.map((s) => [s.id, { included: true, nights: s.nights }])),
   )
-  const [style, setStyle] = useState<TripStyleId>(suggestion.styleId)
-  const [interests, setInterests] = useState<TripInterestId[]>([...suggestion.interests])
+  const [style] = useState<TripStyleId>(suggestion.styleId)
+  const [interests] = useState<TripInterestId[]>([...suggestion.interests])
   const [openDays, setOpenDays] = useState<Set<number>>(() => new Set(suggestion.itinerary[0] ? [suggestion.itinerary[0].day] : []))
   const [dialog, setDialog] = useState<TripDialog>('none')
   const dayUid = useId()
   const triggerRef = useRef<HTMLButtonElement>(null)
 
-  const openCustomise = useCallback(() => setDialog('customise'), [])
+  const openCustomise = useCallback(() => setDialog('request'), [])
   const closeDialog = useCallback(() => {
     setDialog('none')
     window.setTimeout(() => triggerRef.current?.focus({ preventScroll: true }), 80)
   }, [])
-  const sendRequest = useCallback(() => setDialog('request'), [])
-  const backToCustomise = useCallback(() => setDialog('customise'), [])
-
-  const toggleStop = (id: string) => {
-    setPlan((prev) => ({ ...prev, [id]: { ...prev[id], included: !prev[id].included } }))
-  }
-  const changeNights = (id: string, delta: number) => {
-    const stop = stops.find((s) => s.id === id)
-    if (!stop) return
-    setPlan((prev) => ({
-      ...prev,
-      [id]: { ...prev[id], nights: Math.min(stop.maxNights, Math.max(1, prev[id].nights + delta)) },
-    }))
-  }
-  const toggleInterest = (id: TripInterestId) => {
-    setInterests((prev) => (prev.includes(id) ? prev.filter((i) => i !== id) : [...prev, id]))
-  }
-  const resetPlan = () => {
-    setPlan(Object.fromEntries(stops.map((s) => [s.id, { included: true, nights: s.nights }])))
-    setStyle(suggestion.styleId)
-    setInterests([...suggestion.interests])
-  }
   const toggleDay = (day: number) => {
     setOpenDays((prev) => {
       const next = new Set(prev)
@@ -461,30 +430,13 @@ function TripDetail({
             <span className="btn-split__label">Customise this trip</span>
             <span className="btn-split__icon" aria-hidden="true"><ArrowIcon /></span>
           </button>
-          <small>Change stops, nights and style in the customiser. No payment now.</small>
+          <small>Tell us what you’d like to change. No payment now.</small>
         </aside>
       </div>
 
-      <CustomiseDialog
-        open={dialog === 'customise'}
-        onClose={closeDialog}
-        onSend={sendRequest}
-        suggestion={suggestion}
-        periodLabel={periodLabel}
-        stops={stops}
-        plan={plan}
-        style={style}
-        interests={interests}
-        onToggleStop={toggleStop}
-        onChangeNights={changeNights}
-        onStyle={setStyle}
-        onToggleInterest={toggleInterest}
-        onReset={resetPlan}
-      />
       <RequestDialog
         open={dialog === 'request'}
         onClose={closeDialog}
-        onBack={backToCustomise}
         suggestion={suggestion}
         periodLabel={periodLabel}
         stops={stops}
@@ -496,209 +448,9 @@ function TripDetail({
   )
 }
 
-function CustomiseDialog({
-  open,
-  onClose,
-  onSend,
-  suggestion,
-  periodLabel,
-  stops,
-  plan,
-  style,
-  interests,
-  onToggleStop,
-  onChangeNights,
-  onStyle,
-  onToggleInterest,
-  onReset,
-}: {
-  open: boolean
-  onClose: () => void
-  onSend: () => void
-  suggestion: TripSuggestion
-  periodLabel: string
-  stops: ReturnType<typeof stopsForSuggestion>
-  plan: Record<string, PlanEntry>
-  style: TripStyleId
-  interests: TripInterestId[]
-  onToggleStop: (id: string) => void
-  onChangeNights: (id: string, delta: number) => void
-  onStyle: (style: TripStyleId) => void
-  onToggleInterest: (id: TripInterestId) => void
-  onReset: () => void
-}) {
-  const uid = useId()
-  const rootRef = useRef<HTMLDivElement>(null)
-  const closeRef = useRef<HTMLButtonElement>(null)
-  useSquircles(rootRef)
-  useDialogOpen(open, onClose, closeRef)
-  const journey = deriveJourney(suggestion, stops, { plan, style, interests })
-
-  return createPortal(
-    <div ref={rootRef} className={`pd-dlg ctrip-dlg-modal${open ? ' is-open' : ''}`} inert={!open} onClick={onClose}>
-      <div className="pd-dlg__panel ctrip-dlg__panel" role="dialog" aria-modal="true" aria-labelledby={`${uid}-title`} onClick={(e) => e.stopPropagation()}>
-        <button ref={closeRef} className="pd-dlg__close" type="button" aria-label="Close" onClick={onClose}><CloseIcon /></button>
-        <div className="pd-dlg__sheet" data-squircle="36">
-          <div className="bk__body" data-lenis-prevent>
-            <div className="ctrip ctrip-dlg">
-              <div className="ctrip-dlg__head">
-                <p className="bk__eyebrow">Customise your journey · {periodLabel}</p>
-                <h2 id={`${uid}-title`}>{suggestion.title}</h2>
-              </div>
-
-              <div className="ctrip__builder">
-                <div className="ctrip__left">
-                  <div className="ctrip__stops">
-                    {stops.map((stop, index) => {
-                      const entry = plan[stop.id]
-                      const daysLabel = dayRangeLabel(journey.ranges[stop.id])
-                      return (
-                        <article className={`ctrip-stop${entry.included ? '' : ' is-off'}`} key={stop.id} style={{ '--i': index } as CSSProperties}>
-                          <div className="ctrip-stop__img">
-                            <img src={stop.img} alt={stop.alt} loading="lazy" />
-                          </div>
-                          <div className="ctrip-stop__body">
-                            <p className="ctrip-stop__meta">
-                              {entry.included
-                                ? `${daysLabel} · ${entry.nights} ${entry.nights === 1 ? 'night' : 'nights'}`
-                                : 'Skipped'}
-                            </p>
-                            <h4>{stop.name}</h4>
-                            <p className="ctrip-stop__text">{stop.summary}</p>
-                          </div>
-                          <div className="ctrip-stop__controls">
-                            <button
-                              type="button"
-                              role="switch"
-                              aria-checked={entry.included}
-                              className="ctrip-toggle"
-                              onClick={() => onToggleStop(stop.id)}
-                            >
-                              <span className="ctrip-toggle__track" aria-hidden="true"><span /></span>
-                              <span>{entry.included ? 'Included' : 'Add stop'}</span>
-                            </button>
-                            <div className="bk__stepper ctrip-stop__stepper" role="group" aria-label={`Nights in ${stop.name}`}>
-                              <button
-                                type="button"
-                                aria-label={`One night fewer in ${stop.name}`}
-                                disabled={!entry.included || entry.nights <= 1}
-                                onClick={() => onChangeNights(stop.id, -1)}
-                              >−</button>
-                              <output key={entry.nights}>{entry.nights} {entry.nights === 1 ? 'night' : 'nights'}</output>
-                              <button
-                                type="button"
-                                aria-label={`One more night in ${stop.name}`}
-                                disabled={!entry.included || entry.nights >= stop.maxNights}
-                                onClick={() => onChangeNights(stop.id, 1)}
-                              >+</button>
-                            </div>
-                          </div>
-                        </article>
-                      )
-                    })}
-                  </div>
-
-                  <div className="ctrip__options">
-                    <fieldset className="ctrip__fieldset">
-                      <legend>Travel style</legend>
-                      <div className="ctrip__styles">
-                        {TRIP_STYLES.map((s) => (
-                          <label key={s.id} className={`ctrip-style${style === s.id ? ' is-active' : ''}`}>
-                            <input
-                              type="radio"
-                              name={`${uid}-style`}
-                              value={s.id}
-                              checked={style === s.id}
-                              onChange={() => onStyle(s.id)}
-                            />
-                            <span className="ctrip-style__title">{s.label}</span>
-                            <span className="ctrip-style__text">{s.text}</span>
-                          </label>
-                        ))}
-                      </div>
-                    </fieldset>
-
-                    <fieldset className="ctrip__fieldset">
-                      <legend>What matters most? <span>Choose any</span></legend>
-                      <div className="ctrip__chips">
-                        {TRIP_INTERESTS.map((it) => {
-                          const active = interests.includes(it.id)
-                          return (
-                            <button
-                              type="button"
-                              key={it.id}
-                              className={`ctrip-chip${active ? ' is-active' : ''}`}
-                              aria-pressed={active}
-                              onClick={() => onToggleInterest(it.id)}
-                            >{it.label}</button>
-                          )
-                        })}
-                      </div>
-                    </fieldset>
-                  </div>
-                </div>
-
-                <aside className="ctrip__panel ctrip__summary ctrip-dlg__summary" aria-label="Your customised journey">
-                  <div className="ctrip__summary-head">
-                    <p className="eyebrow">Your customised journey</p>
-                    <button type="button" className="ctrip__reset" onClick={onReset}>Reset to sample</button>
-                  </div>
-                  <h3>Your journey</h3>
-                  <p className="ctrip__stats" aria-live="polite">
-                    <strong key={`days-${journey.totalDays}`}>{journey.totalDays} days</strong> · <strong key={`nights-${journey.totalNights}`}>{journey.totalNights} nights</strong> · <span key={`stops-${journey.included.length}`} className="ctrip__stats-stops">{journey.included.length} of {stops.length} stops</span>
-                  </p>
-
-                  {journey.included.length ? (
-                    <ol className="ctrip__route" aria-label="Stops in your customised journey">
-                      {journey.included.map((stop, index) => {
-                        const nights = plan[stop.id].nights
-                        return (
-                          <li key={stop.id} style={{ '--i': index } as CSSProperties}>
-                            <span className="ctrip__route-dot" aria-hidden="true" />
-                            <div>
-                              <strong>{stop.name}</strong>
-                              <span>{dayRangeLabel(journey.ranges[stop.id])} · {nights} {nights === 1 ? 'night' : 'nights'}</span>
-                            </div>
-                          </li>
-                        )
-                      })}
-                    </ol>
-                  ) : (
-                    <p className="ctrip__empty">Add at least one stop to send us your journey.</p>
-                  )}
-
-                  <dl className="ctrip__choices">
-                    <div><dt>Period</dt><dd>{periodLabel}</dd></div>
-                    <div><dt>Travel style</dt><dd>{journey.styleLabel}</dd></div>
-                    <div><dt>Interests</dt><dd>{journey.interestLabels.length ? journey.interestLabels.join(', ') : 'Open to suggestions'}</dd></div>
-                  </dl>
-                </aside>
-              </div>
-
-              <div className="bk__foot ctrip-dlg__foot">
-                <div className="bk__total">
-                  <span>{journey.totalDays} days · {journey.totalNights} nights · {journey.included.length} of {stops.length} stops</span>
-                  <strong key={journey.included.length ? `price-${journey.estimate}` : 'price-empty'}>{journey.included.length ? `from ${money(journey.estimate)} pp` : '—'}</strong>
-                  <small>Rough guide price. No payment now — we confirm a firm quote for your dates.</small>
-                </div>
-                <button type="button" className="btn-split is-light bk__submit" disabled={!journey.included.length || !open} onClick={onSend}>
-                  <span className="btn-split__label">Send the request</span>
-                  <span className="btn-split__icon" aria-hidden="true"><ArrowIcon /></span>
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>,
-    document.body,
-  )
-}
-
 function RequestDialog({
   open,
   onClose,
-  onBack,
   suggestion,
   periodLabel,
   stops,
@@ -708,7 +460,6 @@ function RequestDialog({
 }: {
   open: boolean
   onClose: () => void
-  onBack: () => void
   suggestion: TripSuggestion
   periodLabel: string
   stops: ReturnType<typeof stopsForSuggestion>
@@ -756,8 +507,6 @@ function RequestDialog({
     }
     if (f.get('botcheck')) return // honeypot ticked: a bot, drop silently
 
-    const monthValue = v('month')
-    const monthLabel = monthValue ? formatMonth(monthValue) : ''
     const routeSummary = journey.included
       .map((s) => `${s.name} (${plan[s.id].nights} ${plan[s.id].nights === 1 ? 'night' : 'nights'})`)
       .join(' → ')
@@ -768,7 +517,6 @@ function RequestDialog({
       'Customised private journey request',
       `Suggested journey: ${suggestion.title}`,
       `Preferred period: ${periodLabel}`,
-      v('month') ? `Preferred travel month: ${monthLabel}` : '',
       `Duration: ${duration}`,
       `Route: ${routeSummary}`,
       `Travel style: ${journey.styleLabel}`,
@@ -900,10 +648,6 @@ function RequestDialog({
                   </div>
                 )}
                 <form ref={formRef} className="bk__form" onSubmit={onSubmit} noValidate hidden={sending}>
-                  <button type="button" className="ctrip__back ctrip-req__back" onClick={onBack}>
-                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M14 8H3M7 4 3 8l4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
-                    Customise again
-                  </button>
                   <p className="bk__eyebrow">Customise trip request</p>
                   <h2 id={`${uid}-title`}>Send your request</h2>
                   <div className="bk__trip">
@@ -942,13 +686,9 @@ function RequestDialog({
                         <button type="button" aria-label="Add a traveller" disabled={travellers >= MAX_TRAVELLERS} onClick={() => setTravellers((n) => Math.min(MAX_TRAVELLERS, n + 1))}>+</button>
                       </div>
                     </div>
-                    <label className="ct__field" htmlFor={`${uid}-month`}>
-                      <span>Preferred travel month <em>(optional)</em></span>
-                      <input id={`${uid}-month`} name="month" type="month" />
-                    </label>
                     <label className="ct__field ct__field--full" htmlFor={`${uid}-message`}>
                       <span>Anything we should know? <em>(optional)</em></span>
-                      <textarea id={`${uid}-message`} name="message" rows={4} placeholder="Dietary needs, celebrations, must-see places…" />
+                      <textarea id={`${uid}-message`} name="message" rows={2} placeholder="Exact dates, dietary needs, celebrations, must-see places…" />
                     </label>
                     {/* Honeypot for spam bots: hidden from people and screen readers. */}
                     <input type="checkbox" name="botcheck" className="bk__hp" tabIndex={-1} autoComplete="off" aria-hidden="true" />
@@ -962,7 +702,7 @@ function RequestDialog({
                     <div className="bk__total">
                       <span>Rough guide price</span>
                       <strong>{journey.included.length ? `from ${money(journey.estimate)} pp` : '—'}</strong>
-                      <small>No payment now. We confirm availability and the final price first.</small>
+                      <small>Guide price · no payment now</small>
                     </div>
                     <button type="submit" className="btn-split is-light bk__submit" disabled={sending || !journey.included.length}>
                       <span className="btn-split__label">{sending ? 'Sending…' : 'Send request'}</span>

@@ -678,7 +678,7 @@ html.lenis { scroll-behavior: auto; }
 .bk__trip span { display: block; margin-top: 4px; font-size: var(--fs-subtext); color: var(--color-grey); }
 .bk__grid { margin-top: 28px; }
 .bk .ct__field input, .bk .ct__field select, .bk .ct__field textarea { background-color: var(--color-background-alt); }
-.bk .ct__field textarea { min-height: 110px; }
+.bk .ct__field textarea { min-height: 72px; }
 .bk__stepper { display: flex; align-items: center; justify-content: space-between; min-height: 54px; padding: 6px; box-sizing: border-box; border-radius: 18px; background: var(--color-background-alt); }
 .bk__stepper button { display: grid; place-items: center; width: 42px; height: 42px; border: 0; border-radius: 13px; background: var(--color-background); color: var(--color-primary); font: 500 20px/1 var(--font-medium); cursor: pointer; transition: transform .15s ease, opacity .2s ease; }
 .bk__stepper button:hover:not(:disabled) { background: color-mix(in srgb, var(--color-primary) 6%, var(--color-background)); }
@@ -1156,7 +1156,7 @@ html.lenis { scroll-behavior: auto; }
 .ctrip-dlg .ctrip__choices { gap: 6px; margin-top: 12px; }
 .ctrip-dlg .bk__foot { margin-top: 24px; }
 .ctrip-req__back { margin-bottom: 14px; }
-.ctrip-req__route { margin: 14px 0 0; font-size: var(--fs-subtext); line-height: 1.5; color: var(--color-grey); }
+.ctrip-req__route { margin: 10px 0 0; font-size: var(--fs-subtext); line-height: 1.45; color: var(--color-grey); }
 @keyframes ctrip-rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
 @keyframes ctrip-route-in { from { opacity: 0; transform: translateX(-8px); } to { opacity: 1; transform: none; } }
 @keyframes ctrip-pop { from { opacity: .45; transform: scale(.88); } to { opacity: 1; transform: none; } }
