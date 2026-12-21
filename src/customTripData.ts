@@ -517,4 +517,4 @@ export const stopsForSuggestion = (suggestion: TripSuggestion): CustomTripStop[]
 
 /** Indicative per-person guide price, scaled from a suggestion's sample rate. */
 export const estimateForNights = (price: number, sampleNights: number, nights: number) =>
-  nights > 0 && sampleNights > 0 ? Math.round(((price * nights) / sampleNights) / 10) * 10 : 0
+  nights > 0 && sampleNights > 0 ? Math.round((price * nights) / sampleNights) : 0

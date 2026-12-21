@@ -392,9 +392,9 @@ html.lenis { scroll-behavior: auto; }
 .pd__label { margin: 0 0 16px; font-size: var(--fs-subtext); }
 .pd__lead { margin: 0; width: 760px; max-width: 100%; font-family: var(--font-medium); font-size: var(--fs-lead); line-height: 1.45; }
 @media (min-width: 1440px) {
-  .pd__body { grid-template-columns: 860px 470px; justify-content: space-between; }
-  .pd__main { width: 860px; }
-  .pd__lead { width: 760px; max-width: 760px; }
+  .pd__body { grid-template-columns: minmax(0, 860px) minmax(320px, 470px); justify-content: space-between; }
+  .pd__main { width: 100%; max-width: 860px; }
+  .pd__lead { width: 100%; max-width: 760px; }
 }
 @media (max-width: 840px) {
   .pd__lead { width: 100%; max-width: 100%; }
@@ -1009,12 +1009,6 @@ html.lenis { scroll-behavior: auto; }
 .ctrip-day__body { padding: 0 20px 18px 62px; }
 .ctrip-day__body p { margin: 0; max-width: 72ch; font-size: var(--fs-subtext); line-height: 1.6; color: var(--color-grey); }
 .ctrip-day__body .ctrip-day__meta { margin-top: 10px; font-size: 12px; line-height: 1.45; color: var(--color-primary); opacity: .72; }
-.ctrip__editor { margin-top: calc(72 * var(--u)); padding-top: calc(56 * var(--u)); border-top: 1px solid color-mix(in srgb, var(--color-primary) 10%, transparent); }
-.ctrip-pd__editor { margin-top: 0; }
-.ctrip__editor-head { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 14px 48px; margin: 0 0 24px; padding: 0 var(--pad); }
-.ctrip__editor-head .eyebrow { margin-bottom: 8px; }
-.ctrip__editor-head h2, .ctrip__editor-head h3 { margin: 0; font: 500 clamp(26px, 36 / 1440 * 100vw, 36px)/1.12 var(--font-medium); letter-spacing: -.02em; }
-.ctrip__editor-head > p { margin: 0; max-width: 360px; font-size: var(--fs-subtext); line-height: 1.5; color: var(--color-grey); }
 .ctrip__builder { display: grid; grid-template-columns: minmax(0, 1.16fr) minmax(0, 0.84fr); align-items: start; gap: 20px; padding: 0 var(--pad); }
 .ctrip__left { min-width: 0; }
 .ctrip__left .ctrip__options { margin-top: 24px; }
@@ -1073,32 +1067,29 @@ html.lenis { scroll-behavior: auto; }
 .ctrip__choices > div { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 12px; }
 .ctrip__choices dt { font-size: 12px; color: var(--color-grey); }
 .ctrip__choices dd { margin: 0; font: 500 13px/1.4 var(--font-medium); color: var(--color-primary); }
-.ctrip__estimate { margin-top: 18px; padding: 18px 20px; border-radius: 22px; background: var(--color-background); }
-.ctrip__estimate span { display: block; font-size: 12px; color: var(--color-grey); }
-.ctrip__estimate strong { display: block; margin-top: 4px; font: 500 22px/1.2 var(--font-medium); letter-spacing: -.01em; }
-.ctrip__estimate small { display: block; margin-top: 6px; font-size: 12px; line-height: 1.4; color: var(--color-grey); }
-.ctrip__form { margin-top: 26px; padding-top: 26px; border-top: 1px solid color-mix(in srgb, var(--color-primary) 10%, transparent); }
-.ctrip__form h4 { margin: 0; font: 500 20px/1.2 var(--font-medium); letter-spacing: -.01em; }
-.ctrip__form-intro { margin: 8px 0 0; font-size: var(--fs-subtext); line-height: 1.5; color: var(--color-grey); }
-.ctrip .ctrip__grid { margin-top: 22px; gap: 16px; }
-.ctrip__form .ct__field input, .ctrip__form .ct__field select, .ctrip__form .ct__field textarea { background-color: var(--color-background); }
-.ctrip__form .ct__field input, .ctrip__form .ct__field select { min-height: 50px; padding: 13px 16px; border-radius: 16px; font-size: 15px; }
-.ctrip__form .ct__field textarea { min-height: 110px; border-radius: 16px; font-size: 15px; }
-.ctrip__form .ct__field > span { font-size: 12px; }
-.ctrip__form .bk__stepper { min-height: 50px; padding: 4px; border-radius: 16px; background: var(--color-background); }
-.ctrip__form .bk__stepper button { width: 38px; height: 38px; border-radius: 12px; background: var(--color-background-alt); font-size: 18px; }
-.ctrip__form .bk__stepper output { font-size: 14px; }
-.ctrip__submit { width: 100%; margin-top: 20px; padding: 0; border: 0; background: none; cursor: pointer; }
-.ctrip__submit .btn-split__label { flex: 1; }
-.ctrip__submit:disabled { opacity: .55; cursor: not-allowed; }
-.ctrip__note { margin: 12px 0 0; font-size: 12px; line-height: 1.45; color: var(--color-grey); }
-.ctrip__done { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 520px; padding: 24px 8px; text-align: center; }
-.ctrip__done h3 { margin: 0; font: 500 clamp(24px, 30 / 1440 * 100vw, 30px)/1.12 var(--font-medium); letter-spacing: -.02em; text-wrap: balance; }
-.ctrip__done p { max-width: 420px; margin: 14px 0 0; font-size: var(--fs-paragraph); line-height: 1.55; color: var(--color-grey); }
-.ctrip__done p strong { font-weight: 500; color: var(--color-primary); }
-.ctrip__done .bk__lead { max-width: 440px; color: var(--color-primary); font-weight: 500; }
-.ctrip__done a { color: var(--color-primary); }
-.ctrip__done .bk__check { margin-bottom: 24px; }
+.ctrip-pd__book small { margin-top: 16px; }
+
+/* Customise popup + request popup — reuse the site's booking dialog shell. */
+.ctrip-dlg__panel { width: min(1160px, 100%); max-height: min(90vh, 920px); }
+.ctrip-dlg__head { margin: 0 0 24px; padding-right: 52px; }
+.ctrip-dlg__head .bk__eyebrow { margin-bottom: 10px; }
+.ctrip-dlg__head h2 { margin: 0; font: 500 clamp(24px, 30 / 1440 * 100vw, 30px)/1.1 var(--font-medium); letter-spacing: -.02em; text-wrap: balance; }
+.ctrip-dlg .ctrip__builder { padding: 0; grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr); gap: 20px; }
+.ctrip-dlg .ctrip-stop__body h4 { font-size: clamp(18px, 20 / 1440 * 100vw, 20px); }
+.ctrip-dlg .ctrip__options { gap: 16px; margin-top: 18px; }
+.ctrip-dlg .ctrip-style { padding: 14px; border-radius: 18px; }
+.ctrip-dlg .ctrip-chip { height: 36px; padding: 0 14px; font-size: 13px; }
+.ctrip-dlg__summary { padding: 22px; border-radius: 26px; }
+.ctrip-dlg__summary.ctrip__summary h3 { margin-top: 8px; font-size: clamp(20px, 22 / 1440 * 100vw, 22px); }
+.ctrip-dlg .ctrip__route li { padding: 10px 0; }
+.ctrip-dlg .ctrip__choices { gap: 8px; margin-top: 14px; }
+.ctrip-dlg .bk__foot { margin-top: 24px; }
+.ctrip-req__back { margin-bottom: 14px; }
+.ctrip-req__route { margin: 14px 0 0; font-size: var(--fs-subtext); line-height: 1.5; color: var(--color-grey); }
+@media (max-width: 760px) {
+  .ctrip-dlg__panel { max-height: 92vh; }
+  .ctrip-dlg__summary { padding: 18px; border-radius: 22px; }
+}
 @media (max-width: 1023px) {
   .ctrip-hl__head { grid-template-columns: 1fr; gap: 22px; }
   .ctrip-hl__card { grid-template-columns: 1fr; }
@@ -1106,6 +1097,7 @@ html.lenis { scroll-behavior: auto; }
   .ctrip-hl__photo { aspect-ratio: 4 / 3; }
   .ctrip__suggestions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ctrip__builder { grid-template-columns: 1fr; gap: 32px; }
+  .ctrip-dlg .ctrip__builder { grid-template-columns: 1fr; gap: 24px; }
   .ctrip__panel { border-radius: 32px; }
 }
 @media (max-width: 760px) {
@@ -1126,15 +1118,12 @@ html.lenis { scroll-behavior: auto; }
   .ctrip-sug:focus-visible { border-radius: 32px; }
   .ctrip-days--pd .ctrip-day summary { grid-template-columns: 28px minmax(0, 1fr) 18px; gap: 10px; padding: 14px 0; }
   .ctrip-days--pd .ctrip-day__body { padding: 0 0 16px 38px; }
-  .ctrip__editor-head { flex-direction: column; align-items: flex-start; gap: 12px; }
-  .ctrip__editor-head > p { max-width: none; }
   .ctrip-stop { grid-template-columns: 72px minmax(0, 1fr); gap: 14px; padding: 12px; border-radius: 24px; }
   .ctrip-stop__img { border-radius: 14px; }
   .ctrip-stop__controls { grid-column: 1 / -1; flex-direction: row; align-items: center; justify-content: space-between; padding: 0 2px 2px; }
   .ctrip__styles { grid-template-columns: 1fr; }
   .ctrip__panel { padding: 24px 20px; border-radius: 28px; }
   .ctrip__choices > div { grid-template-columns: 1fr; gap: 2px; }
-  .ctrip .ctrip__grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 600px) {
   .ctrip__suggestions { grid-template-columns: 1fr; }
@@ -1143,6 +1132,7 @@ html.lenis { scroll-behavior: auto; }
   .ctrip-toggle__track, .ctrip-toggle__track span, .ctrip-stop, .ctrip-style, .ctrip-chip, .ctrip-hl__card, .ctrip-hl__photo img, .ctrip-day__chev::after { transition: none; }
   .ctrip-hl__card:hover { transform: none; }
   .ctrip-hl__card:hover .ctrip-hl__photo img { transform: none; }
+  .ctrip-sug .pill { transform: none; transition: none; }
 }
 
 /* Listing pages (#/tours, #/stories): trip-page heading scale, a filter/count bar and a responsive card grid. */
