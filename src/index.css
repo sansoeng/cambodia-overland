@@ -1486,15 +1486,15 @@ html.lenis { scroll-behavior: auto; }
 .ab__cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; max-width: 880px; margin-top: calc(48 * var(--u)); }
 .ab__cols p { margin: 0; font-size: var(--fs-paragraph); line-height: 1.6; color: var(--color-grey); }
 /* About: founder — name and title on the left, tall portrait in the centre, story on the right */
-.ab__founder { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; row-gap: 28px; padding: calc(120 * var(--u)) var(--pad) calc(110 * var(--u)); align-items: center; }
-.ab__founder-intro { grid-column: 1 / 4; }
+.ab__founder { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; row-gap: 28px; padding: calc(120 * var(--u)) var(--pad) calc(110 * var(--u)); align-items: stretch; }
+.ab__founder-intro { grid-column: 1 / 4; align-self: start; }
 .ab__founder-intro .eyebrow { margin: 0 0 18px; }
 .ab__founder-intro h2 { margin: 0; font-family: var(--font-medium); font-weight: 500; font-size: clamp(48px, 88 / 1440 * 100vw, 88px); line-height: .95; letter-spacing: -.04em; }
 .ab__founder-role { max-width: 230px; margin: 18px 0 0; font: 500 var(--fs-subtext)/1.45 var(--font-medium); color: var(--color-grey); }
 .ab__founder-media { grid-column: 4 / 8; position: relative; aspect-ratio: 480 / 721; overflow: hidden; border-radius: 44px; background: var(--color-background-alt); }
 .ab__founder-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; transition: transform 1.2s cubic-bezier(.2, .8, .2, 1); }
 .ab__founder-media:hover img { transform: scale(1.04); }
-.ab__founder-copy { grid-column: 8 / 13; align-self: center; }
+.ab__founder-copy { grid-column: 8 / 13; align-self: end; }
 .ab__founder-bio { max-width: 460px; margin: 0; font-size: var(--fs-paragraph); line-height: 1.6; color: var(--color-grey); }
 .ab__founder-quote { margin: 24px 0 0; padding: 18px 22px; border-left: 2px solid var(--color-primary); border-radius: 0 18px 18px 0; background: var(--color-background-alt); }
 .ab__founder-quote p { margin: 0; font-family: var(--font-medium); font-weight: 500; font-size: var(--fs-card-title); line-height: 1.2; letter-spacing: -.015em; color: var(--color-primary); }

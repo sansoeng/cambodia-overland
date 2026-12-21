@@ -214,7 +214,7 @@ export default function AboutPage() {
             </blockquote>
             {featuredNews.length ? (
               <div className="ab__founder-press">
-                <p className="eyebrow">In the news</p>
+                <p className="eyebrow">Featured in</p>
                 <ul>
                   {featuredNews.map((item, i) => (
                     <li key={item.url || i}>

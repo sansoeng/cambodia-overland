@@ -700,7 +700,7 @@ export const SCHEMAS: Record<string, ContentSchema> = {
       { id: 'intro', title: 'Intro & banner photo', keys: ['statement', 'heroImage'] },
       { id: 'founder', title: 'Our founder', keys: ['founder'] },
       { id: 'message', title: 'Message from founder Lao', keys: ['founderMessage'] },
-      { id: 'news', title: 'Featured in the news', keys: ['featuredNews'] },
+      { id: 'news', title: 'Featured in', keys: ['featuredNews'] },
       { id: 'stats', title: 'Key numbers', keys: ['stats'] },
       { id: 'values', title: 'What we believe', keys: ['values'] },
       { id: 'team', title: 'Meet the team', keys: ['team'] },
