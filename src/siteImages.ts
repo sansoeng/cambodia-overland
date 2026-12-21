@@ -15,13 +15,13 @@ export const images = {
 
   /* Home — top of page */
   hero: a('149a7.webp'),          // Poster shown while the banner video loads
-  /* Banner video (placeholder footage from the Tengile MalaMala reference — swap in your own Cambodia film).
-     preview = short silent loop behind the title; full = film opened by "Play Video". */
+  /* Banner video (Cambodia footage — 3 aerial clips combined into one 40s film, 25 fps, no audio).
+     preview = muted loop behind the title; full = film opened by "Play Video". */
   heroVideo: {
     preview: a('video/hero-preview.mp4'),
     previewMobile: a('video/hero-preview-mobile.mp4'),
-    full: 'https://d1z1bhj01il1nu.cloudfront.net/tmmc-home-hero-full_1080p.mp4',
-    fullMobile: 'https://d1z1bhj01il1nu.cloudfront.net/tmmc-home-hero-full_540p.mp4',
+    full: a('video/hero-preview.mp4'),
+    fullMobile: a('video/hero-preview-mobile.mp4'),
   },
 
   /* Home — scrolling "Cambodia Travel" panels (dark section) */

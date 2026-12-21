@@ -1,5 +1,5 @@
 {
-  "exportedAt": "2026-12-20T11:56:35.108Z",
+  "exportedAt": "2026-12-21T03:15:00.179Z",
   "documents": [
     {
       "type": "homepage",
@@ -14,7 +14,7 @@
         "heroCta": "Explore tour packages",
         "heroPoster": "/assets/149a7.webp",
         "heroVideoPreview": "/assets/video/hero-preview.mp4",
-        "heroVideoFull": "https://d1z1bhj01il1nu.cloudfront.net/tmmc-home-hero-full_1080p.mp4",
+        "heroVideoFull": "/assets/video/hero-preview.mp4",
         "aboutEyebrow": "About us",
         "aboutStatement": "Proudly locally owned, Cambodia Overland Travel offers carefully crafted adventures off the beaten path, shaped around you.",
         "aboutCta": "About Us",

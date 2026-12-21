@@ -80,6 +80,12 @@ function HomeHero() {
   const closePlayer = useCallback(() => setPlaying(false), [])
   const mobile = typeof window !== 'undefined' && window.matchMedia('(max-width: 760px)').matches
   const heroLines = [homeCopy.heroLine1, homeCopy.heroLine2]
+  /* Use the lighter portrait encodes for the built-in banner; a custom CMS video plays everywhere.
+     The old CloudFront full film is the retired placeholder, so fall back to the new local footage. */
+  const customPreview = homeCopy.heroVideoPreview && homeCopy.heroVideoPreview !== images.heroVideo.preview ? homeCopy.heroVideoPreview : ''
+  const previewSrc = customPreview || (mobile ? images.heroVideo.previewMobile : images.heroVideo.preview)
+  const customFull = homeCopy.heroVideoFull && homeCopy.heroVideoFull !== images.heroVideo.full && !homeCopy.heroVideoFull.includes('d1z1bhj01il1nu.cloudfront.net') ? homeCopy.heroVideoFull : ''
+  const fullSrc = customFull || (mobile ? images.heroVideo.fullMobile : images.heroVideo.full)
   useHeroScroll(hero, copy)
   /* Cursor label: pinned 32px below-right of the pointer while it is over the banner (desktop pointers only). */
   useEffect(() => {
@@ -96,7 +102,7 @@ function HomeHero() {
       <div className="hero__cover">
         <div className="hero__media">
           <div className="hero__pin">
-            <video src={homeCopy.heroVideoPreview || (mobile ? images.heroVideo.previewMobile : images.heroVideo.preview)} poster={homeCopy.heroPoster || images.hero} autoPlay muted loop playsInline preload="metadata" aria-hidden="true" />
+            <video src={previewSrc} poster={homeCopy.heroPoster || images.hero} autoPlay muted loop playsInline preload="metadata" aria-hidden="true" />
           </div>
         </div>
       </div>
@@ -113,7 +119,7 @@ function HomeHero() {
           <PillButton href="#tours" className="hero__btn">{homeCopy.heroCta}</PillButton>
         </div>
       </div>
-      {playing && <VideoPlayer src={homeCopy.heroVideoFull || (mobile ? images.heroVideo.fullMobile : images.heroVideo.full)} onClose={closePlayer} />}
+      {playing && <VideoPlayer src={fullSrc} onClose={closePlayer} />}
     </header>
   )
 }
