@@ -33,7 +33,7 @@ export const DEFAULT_HOMEPAGE = {
   customEyebrow: 'Sample private journey',
   customHeading: 'Cambodia Discovery,\nmade yours.',
   customIntro:
-    'Start with our 13-day sample route or make it longer, shorter or completely different. Pick your stops, nights and style, then send us your version for a tailored plan and quote.',
+    'Tell us when you’d like to travel and we’ll suggest a sample journey for those months. Open it to see the day-by-day plan, adjust the stops, nights and style, then send it to us for a tailored quote.',
 }
 
 export const homeCopy = { ...DEFAULT_HOMEPAGE }

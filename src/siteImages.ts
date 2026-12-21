@@ -176,4 +176,8 @@ export const images = {
     [a('trip/day10-road.webp'), a('cam-phnom-penh.webp'), a('day7-palace.webp')],                                // Day 10
   ],
   itineraryEnd: a('149a7.webp'),     // Photo behind the final "book" call to action
+  /* Customise trip page — suggested journey photos */
+  sampleTrips: {
+    mekong: a('day8-mekong.webp'), // The Mekong River near Kratie
+  },
 }
