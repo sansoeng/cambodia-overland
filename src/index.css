@@ -1509,6 +1509,59 @@ html.lenis { scroll-behavior: auto; }
 .ab { --pad: 5.8%; background: var(--color-background); color: var(--color-primary); }
 .ab__cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; max-width: 880px; margin-top: calc(48 * var(--u)); }
 .ab__cols p { margin: 0; font-size: var(--fs-paragraph); line-height: 1.6; color: var(--color-grey); }
+/* About: founder profile, message from founder Lao and featured press */
+.ab__founder { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; row-gap: 28px; padding: calc(120 * var(--u)) var(--pad) calc(90 * var(--u)); align-items: start; }
+.ab__founder > .eyebrow { grid-column: 1 / 4; margin: 0; }
+.ab__founder-body { grid-column: 4 / -1; display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(28px, 4vw, 64px); align-items: center; }
+.ab__founder-media { position: relative; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 44px; background: var(--color-background-alt); }
+.ab__founder-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; transition: transform 1.2s cubic-bezier(.2, .8, .2, 1); }
+.ab__founder-media:hover img { transform: scale(1.04); }
+.ab__founder-copy h2 { margin: 0; font-family: var(--font-medium); font-weight: 500; font-size: clamp(42px, 72 / 1440 * 100vw, 72px); line-height: .98; letter-spacing: -.035em; }
+.ab__founder-role { margin: 14px 0 0; font: 500 var(--fs-subtext)/1.35 var(--font-medium); color: var(--color-grey); }
+.ab__founder-bio { max-width: 560px; margin: 24px 0 0; font-size: var(--fs-paragraph); line-height: 1.65; color: var(--color-grey); }
+.ab__founder-facts { display: flex; flex-wrap: wrap; gap: 8px; margin: 28px 0 0; padding: 0; list-style: none; }
+.ab__founder-facts li { padding: 9px 14px; border: 1px solid var(--color-line); border-radius: 100px; font: 500 var(--fs-subtext)/1.2 var(--font-medium); color: var(--color-primary); }
+.ab__message { padding: 0 var(--pad) calc(110 * var(--u)); }
+.ab__message-box { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(32px, 5vw, 96px); padding: clamp(36px, 5.5vw, 84px); border-radius: 52px; background: var(--color-primary); color: var(--color-background-alt); }
+.ab__message-head .eyebrow { margin: 0 0 20px; color: color-mix(in srgb, var(--color-background-alt) 62%, transparent); }
+.ab__message-head h2 { margin: 0; font-family: var(--font-medium); font-weight: 500; font-size: clamp(30px, 46 / 1440 * 100vw, 46px); line-height: 1.08; letter-spacing: -.025em; text-wrap: balance; }
+.ab__message-body { display: flex; flex-direction: column; gap: 18px; }
+.ab__message-body p { margin: 0; font-size: var(--fs-paragraph); line-height: 1.65; color: color-mix(in srgb, var(--color-background-alt) 76%, transparent); }
+.ab__message-body .ab__message-sign { margin-top: 10px; font-family: var(--font-medium); color: var(--color-background-alt); white-space: pre-line; }
+.ab__news { padding: 0 var(--pad) calc(120 * var(--u)); }
+.ab__news-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: calc(40 * var(--u)); }
+.ab__news-head .eyebrow { margin: 0 0 12px; }
+.ab__news-head h2 { margin: 0; font-family: var(--font-medium); font-weight: 500; font-size: var(--fs-title); line-height: 1.08; letter-spacing: -.03em; }
+.ab__news-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.ab__news-grid > * { height: 100%; min-width: 0; }
+.ab__news-card { display: flex; flex-direction: column; height: 100%; box-sizing: border-box; padding: 32px; border-radius: 36px; background: var(--color-background-alt); color: var(--color-primary); transition: transform .4s cubic-bezier(.16,1,.3,1), background-color .3s ease; }
+.ab__news-card:hover { transform: translateY(-4px); background: color-mix(in srgb, var(--color-background-alt) 86%, var(--color-primary)); }
+.ab__news-meta { display: flex; flex-wrap: wrap; gap: 6px 0; font: 500 var(--fs-subtext)/1.2 var(--font-medium); color: var(--color-grey); }
+.ab__news-meta span + span::before { content: '·'; margin: 0 10px; }
+.ab__news-card h3 { margin: 18px 0 0; font-family: var(--font-medium); font-weight: 500; font-size: var(--fs-card-title); line-height: 1.2; letter-spacing: -.015em; }
+.ab__news-card p { margin: 12px 0 0; font-size: var(--fs-paragraph); line-height: 1.55; color: var(--color-grey); }
+.ab__news-more { display: inline-flex; align-items: center; gap: 6px; margin-top: auto; padding-top: 28px; font: 500 var(--fs-subtext)/1.2 var(--font-medium); }
+.ab__news-more span { display: inline-block; transition: transform .3s ease; }
+.ab__news-card:hover .ab__news-more span { transform: translate(2px, -2px); }
+@media (max-width: 1023px) {
+  .ab__founder { grid-template-columns: 1fr; row-gap: 24px; }
+  .ab__founder > .eyebrow, .ab__founder-body { grid-column: 1 / -1; }
+  .ab__message-box { grid-template-columns: 1fr; }
+  .ab__news-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  .ab__founder { padding-top: calc(84 * var(--u)); padding-bottom: calc(64 * var(--u)); }
+  .ab__founder-body { grid-template-columns: 1fr; gap: 28px; }
+  .ab__founder-media { aspect-ratio: 4 / 4.6; border-radius: 32px; }
+  .ab__message { padding-bottom: calc(80 * var(--u)); }
+  .ab__message-box { padding: 30px 22px; border-radius: 36px; }
+  .ab__news { padding-bottom: calc(84 * var(--u)); }
+  .ab__news-card { padding: 24px; border-radius: 28px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ab__founder-media img, .ab__news-card, .ab__news-more span { transition: none; }
+  .ab__news-card:hover { transform: none; }
+}
 /* Three 360px columns centred as a group; each number and caption stays left-aligned. */
 .ab__stats { display: grid; grid-template-columns: repeat(3, minmax(0, 360px)); justify-content: center; gap: 32px 200px; margin: 0 var(--pad); padding: calc(120 * var(--u)) 0; }
 .ab__stat strong { display: block; font-family: var(--font-medium); font-weight: 500; font-size: clamp(80px, 150 / 1440 * 100vw, 150px); line-height: .9; letter-spacing: -.04em; }
@@ -1564,8 +1617,13 @@ html.lenis { scroll-behavior: auto; }
    left above the role line, so its top meets the tag/names and the role line ends level with the intro. */
 .ab__team-media { grid-column: 9 / 13; grid-row: 1 / span 2; align-self: stretch; display: flex; flex-direction: column; min-height: 0; }
 .ab__team-photo { position: relative; flex: 0 1 auto; height: 620px; min-height: 0; overflow: hidden; border-radius: 34px; background: var(--color-background-alt); }
-.ab__team-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; opacity: 0; transition: opacity .5s ease; }
-.ab__team-photo img.is-active { opacity: 1; }
+.ab__team-photo img, .ab__team-words { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .5s ease; }
+.ab__team-photo img { object-fit: cover; object-position: 50% 25%; }
+.ab__team-photo .is-active { opacity: 1; }
+/* Members without a portrait are shown as words only inside the same frame. */
+.ab__team-words { display: flex; flex-direction: column; justify-content: flex-end; gap: 14px; padding: clamp(24px, 2.8vw, 40px); box-sizing: border-box; background: var(--color-background-alt); }
+.ab__team-words small { font: 500 var(--fs-subtext)/1.2 var(--font-medium); letter-spacing: .02em; text-transform: uppercase; color: var(--color-grey); }
+.ab__team-words strong { font-family: var(--font-medium); font-weight: 500; font-size: clamp(28px, 3.4vw, 52px); line-height: 1.02; letter-spacing: -.03em; color: var(--color-primary); text-wrap: balance; }
 .ab__team-roles { display: grid; margin-top: 14px; font-size: var(--fs-paragraph); line-height: 1.3; color: var(--color-grey); }
 .ab__team-roles > span { grid-area: 1 / 1; opacity: 0; transition: opacity .35s ease; }
 .ab__team-roles > span.is-active { opacity: 1; }
@@ -1574,7 +1632,6 @@ html.lenis { scroll-behavior: auto; }
 .ab__team-intro { grid-column: 5 / 9; grid-row: 2; align-self: end; display: grid; max-width: 400px; margin-top: 40px; }
 .ab__team-intro > p { grid-area: 1 / 1; align-self: end; margin: 0; font: 500 var(--fs-paragraph)/1.45 var(--font-medium); letter-spacing: -.005em; color: var(--color-primary); opacity: 0; transition: opacity .45s ease; }
 .ab__team-intro > p.is-active { opacity: 1; }
-.ab__team-intro > p:nth-child(3) { line-height: 24px; }  /* Dara Pich */
 /* Desktop: the section is designed on a 1440 × 900 frame (as in the Figma Make preview). Sizes scale with one unit,
    --tu, so the composition keeps those proportions in any browser window; the top and bottom space centres it
    vertically, while the left and right padding stay at 100px like the rest of the page. */
@@ -1594,7 +1651,9 @@ html.lenis { scroll-behavior: auto; }
   .ab__team-roles { margin-top: calc(14 * var(--tu)); font-size: max(13px, calc(18 * var(--tu))); }
   .ab__team-intro { max-width: calc(400 * var(--tu)); margin-top: calc(40 * var(--tu)); }
   .ab__team-intro > p { font-size: max(14px, calc(18 * var(--tu))); }
-  .ab__team-intro > p:nth-child(3) { line-height: max(20px, calc(24 * var(--tu))); }
+  .ab__team-words { gap: calc(14 * var(--tu)); padding: calc(36 * var(--tu)); }
+  .ab__team-words small { font-size: max(12px, calc(14 * var(--tu))); }
+  .ab__team-words strong { font-size: calc(46 * var(--tu)); }
 }
 @media (max-width: 1023px) {
   .ab__team { grid-template-columns: repeat(6, minmax(0, 1fr)); grid-template-rows: none; align-content: center; height: auto; min-height: 100svh; column-gap: 16px; }
@@ -1606,7 +1665,7 @@ html.lenis { scroll-behavior: auto; }
   .ab__team-roles { font-size: var(--fs-subtext); }
   .ab__team-intro { grid-column: 1 / -1; grid-row: 3; align-self: start; max-width: none; margin-top: 28px; }
 }
-@media (prefers-reduced-motion: reduce) { .ab__team-photo img, .ab__team-roles > span, .ab__team-names li, .ab__team-intro > p { transition: none; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .ab__team-photo img, .ab__team-words, .ab__team-roles > span, .ab__team-names li, .ab__team-intro > p { transition: none; transform: none; } }
 /* About: Tengile-style purpose statement — 12-column grid, text across columns 2–11 on desktop. */
 .ab__purpose { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; padding: 120px 100px; }
 .ab__purpose-text { grid-column: 2 / span 10; margin: 0; font: 400 clamp(40px, 88 / 1440 * 100vw, 88px)/1.05 var(--font-regular); letter-spacing: -.03em; color: var(--color-primary); }

@@ -114,12 +114,10 @@ export const images = {
       a('cam-cardamom.webp'),           // What we believe: Leave it better
     ],
     responsible: a('cam-rice-field.webp'), // "Travel with integrity" highlight
-    /* Meet the team portraits (Lao uses his real photo; team-2–4 are placeholders until real portraits are uploaded) */
+    founder: a('leader-lao.webp'),       // Lao, founder — portrait for the founder section
+    /* Meet the team: only Seyha has a portrait (real photo); other members are shown as words only */
     team: [
-      a('leader-lao.webp'), // Lao, founder
-      a('team-2.webp'), // Seyha, group leader & dirt bike operations specialist (placeholder)
-      a('team-3.webp'), // Borith, group leader (placeholder)
-      a('team-4.webp'), // JoJo, IT specialist (placeholder)
+      a('team-2.webp'), // Seyha, group leader & dirt bike operations specialist
     ],
   },
 

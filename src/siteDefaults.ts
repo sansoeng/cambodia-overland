@@ -48,6 +48,48 @@ export const DEFAULT_ABOUT = {
   statement:
     'We are a Cambodian team of guides, drivers and trip planners showing travellers the country we love.',
   heroImage: images.about.hero,
+  founder: {
+    eyebrow: 'Our founder',
+    name: 'Lao',
+    fullName: 'Hak Lao Chheuy',
+    role: 'Founder & lead guide',
+    bio: 'Lao grew up in a farming village near the Thai border in Banteay Meanchey, studied under a tamarind tree and spent four years living at a Buddhist monastery in Sisophon. He moved to Siem Reap after high school, became a licensed tour guide in 2016, and later earned a Chevening Scholarship for a Master’s in Tourism Management at Bournemouth University. Through Cambodia Overland Travel, he shares the Cambodia he knows and loves — beyond the postcard of Angkor Wat.',
+    image: images.about.founder,
+    facts: [
+      'Licensed tour guide in Siem Reap',
+      'Chevening Scholar',
+      'MSc Tourism Management, Bournemouth University',
+    ],
+  },
+  founderMessage: {
+    eyebrow: 'A message from founder Lao',
+    title: '“Travel with us, and you travel with Cambodia.”',
+    text: 'I grew up in a small farming village near the Thai border, where school was a long bike ride away and life was simple. Living at a monastery taught me to slow down and appreciate what I had. Moving to Siem Reap and becoming a tour guide changed my life — not because I left home behind, but because it let me share it.\n\nCambodia is so much more than Angkor Wat. It is the families who cook for you in the countryside, the villages on the Tonlé Sap, the long road across the Cardamom Mountains, and the young people building their futures here. When I started Cambodia Overland Travel, I wanted every trip to give something back to those places and people.\n\nThank you for travelling with us. We will plan every route ourselves, travel it with you, and make sure you leave with the same love for Cambodia that I have.',
+    signature: 'Lao\nFounder, Cambodia Overland Travel',
+  },
+  featuredNews: [
+    {
+      source: 'Cambodianess',
+      date: 'January 2024',
+      title: 'Social Media Trailblazer: Haklao’s Digital Campaign to Showcase Cambodia to the World',
+      excerpt: 'How a young Siem Reap tour guide used social media to share Cambodia’s destinations — and his Chevening journey to Bournemouth — with the world.',
+      url: 'https://cambodianess.com/article/social-media-trailblazer-haklaos-digital-campaign-to-showcase-cambodia-to-the-world',
+    },
+    {
+      source: 'Good Morning Cambodia',
+      date: 'October 2025',
+      title: 'Haklao Chheuy: a tour guide’s Cambodia beyond Angkor Wat',
+      excerpt: 'Lao joins the Good Morning Cambodia podcast to talk village life, the Cardamom Mountains, and a four-day Siem Reap itinerary that goes beyond the temples.',
+      url: 'https://gmcambodia.com/podcast-hub/haklao-chheuy/',
+    },
+    {
+      source: 'Bournemouth University',
+      date: 'April 2022',
+      title: 'From Angkor Wat to Bournemouth – A Chevening Scholar’s Story',
+      excerpt: 'From a remote Cambodian village and a Buddhist monastery to a Chevening Scholarship in the UK — Lao’s first-person student story.',
+      url: 'https://microsites.bournemouth.ac.uk/student-blog/2022/04/14/from-angkor-wat-to-bournemouth-a-chevening-scholars-story/',
+    },
+  ],
   stats: [
     { value: 12, suffix: '+', label: 'Years guiding travellers across Cambodia' },
     { value: 40, suffix: '', label: 'Local guides, drivers and trip specialists' },
@@ -78,32 +120,32 @@ export const DEFAULT_ABOUT = {
   ],
   team: [
     {
-      name: 'Lao',
-      role: 'Founder',
-      intro:
-        'A seasoned guide with eight years of experience and a Master’s in Tourism Management from Bournemouth University. Lao founded Cambodia Overland Travel to share the true spirit of Siem Reap and Cambodia with travellers.',
-      img: images.about.team[0],
-    },
-    {
       name: 'Seyha',
       role: 'Group leader & dirt bike operations specialist',
       intro:
         'Leads our group adventures and keeps our dirt bike fleet and routes running smoothly, from trail planning to day-to-day operations.',
-      img: images.about.team[1],
+      img: images.about.team[0],
     },
     {
       name: 'Borith',
       role: 'Group leader',
       intro:
         'Leads travellers across Cambodia’s temples, countryside and communities, making sure every journey runs smoothly from start to finish.',
-      img: images.about.team[2],
+      img: '',
     },
     {
       name: 'JoJo',
       role: 'IT specialist',
       intro:
         'Looks after our website, booking systems and digital tools so travellers can plan and book their Cambodia adventure with ease.',
-      img: images.about.team[3],
+      img: '',
+    },
+    {
+      name: 'Driver',
+      role: 'Local driver',
+      intro:
+        'Gets our travellers safely from airports, towns and trailheads to the places in between — and always knows the best roadside stop for lunch.',
+      img: '',
     },
   ],
 }
