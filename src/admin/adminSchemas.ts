@@ -106,6 +106,12 @@ export const SCHEMAS: Record<string, ContentSchema> = {
         keys: ['communityEyebrow', 'communityHeading', 'purposeStatement', 'purposeCta'],
       },
       {
+        id: 'custom',
+        title: 'Customise trip builder',
+        hint: 'Interactive sample journey where visitors adjust the itinerary and send a customised trip request.',
+        keys: ['customEyebrow', 'customHeading', 'customIntro'],
+      },
+      {
         id: 'stories',
         title: 'Stories & Plan a trip',
         hint: 'Journal heading and the full-width trip planning banner near the footer.',
@@ -151,6 +157,9 @@ export const SCHEMAS: Record<string, ContentSchema> = {
       { key: 'communityHeading', label: 'Community heading', type: 'textarea', rows: 2, hint: 'Press Enter for a second line.' },
       { key: 'purposeStatement', label: 'Purpose statement', type: 'textarea', rows: 4, wide: true },
       { key: 'purposeCta', label: 'Button text', type: 'text' },
+      { key: 'customEyebrow', label: 'Custom trip small label', type: 'text' },
+      { key: 'customHeading', label: 'Custom trip heading', type: 'textarea', rows: 2, hint: 'Press Enter for a second line.' },
+      { key: 'customIntro', label: 'Custom trip intro', type: 'textarea', rows: 3, wide: true },
       { key: 'storiesHeading', label: 'Stories section heading', type: 'text' },
       { key: 'planTitle', label: 'Plan a trip title', type: 'text' },
       { key: 'planIntro', label: 'Plan a trip message', type: 'textarea', rows: 3, wide: true },

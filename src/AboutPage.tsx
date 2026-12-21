@@ -129,20 +129,9 @@ function TeamList() {
   )
 }
 
-/* Placeholder licences and partners: confirm each one (or swap in your own) before going live. Logos live in
-   siteImages.ts → about.partners; `mark` is the text shown until a logo is added. */
-const partners = [
-  { name: 'Ministry of Tourism, Cambodia', mark: 'Ministry of Tourism' },
-  { name: 'Cambodia Association of Travel Agents', mark: 'CATA' },
-  { name: 'Tripadvisor', mark: 'Tripadvisor' },
-  { name: 'Village schools, Siem Reap', mark: 'Village Schools' },
-  { name: 'Cardamom forest rangers', mark: 'Cardamom Rangers' },
-  { name: 'Homestay families', mark: 'Homestay Families' },
-].map((p, i) => ({ ...p, logo: images.about.partners[i] }))
-
 /**
  * #/about — built from the home page's language: scroll-reveal story, numbers, meet the team, pinned values,
- * travel-with-integrity highlight, licences & partners and plan-a-trip.
+ * travel-with-integrity highlight and plan-a-trip.
  */
 export default function AboutPage() {
   const root = useRef<HTMLDivElement>(null)
@@ -194,25 +183,6 @@ export default function AboutPage() {
               <Reveal delay={200}><p>We are guests in Cambodia&apos;s temples, forests and villages. Fair pay for local teams, no animal or orphanage tourism, and a lighter footprint on every trip. Here is how we travel, and how you can too.</p></Reveal>
               <Reveal delay={280}><PillButton href="#/ethical-tourism">See more</PillButton></Reveal>
             </div>
-          </div>
-        </section>
-
-        <section className="ab__partners" aria-labelledby="ab-partners-title">
-          <div className="ab__resp-head">
-            <div>
-              <Reveal><p className="eyebrow">Licences &amp; partners</p></Reveal>
-              <Reveal delay={120}><h2 id="ab-partners-title">Licensed, trusted and<br />locally connected.</h2></Reveal>
-            </div>
-            <Reveal delay={200}><p>We are a registered Cambodian tour operator, working alongside the schools, rangers and families who make every trip possible.</p></Reveal>
-          </div>
-          <div className="ab__partners-grid">
-            {partners.map((p, i) => (
-              <Reveal className="ab__partner" key={p.name} delay={(i % 6) * 60}>
-                {p.logo
-                  ? <img src={p.logo} alt={p.name} loading="lazy" />
-                  : <span className="ab__partner-mark" title={p.name}>{p.mark}</span>}
-              </Reveal>
-            ))}
           </div>
         </section>
 

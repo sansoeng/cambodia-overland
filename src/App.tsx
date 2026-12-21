@@ -2,6 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useReducer, useRef, useState, 
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import PackageDetails from './PackageDetails'
+import CustomTrip from './CustomTrip'
 import AboutPage from './AboutPage'
 import EthicalTourismPage from './EthicalTourismPage'
 import ContactPage from './ContactPage'
@@ -161,6 +162,8 @@ function Home() {
       <StickyFeatures features={days} id="overview" />
 
       <Tours />
+
+      <CustomTrip />
 
       <Community />
 

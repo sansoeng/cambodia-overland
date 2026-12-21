@@ -15,13 +15,13 @@ export const images = {
 
   /* Home — top of page */
   hero: a('149a7.webp'),          // Poster shown while the banner video loads
-  /* Banner video (Cambodia footage — 3 aerial clips combined into one 40s film, 25 fps, no audio).
-     preview = muted loop behind the title; full = film opened by "Play Video". */
+  /* Banner video (Cambodia footage — 3 aerial clips, 25 fps, no audio).
+     preview = 40s muted loop behind the title; full = full 1:56 film opened by "Play Video". */
   heroVideo: {
     preview: a('video/hero-preview.mp4'),
     previewMobile: a('video/hero-preview-mobile.mp4'),
-    full: a('video/hero-preview.mp4'),
-    fullMobile: a('video/hero-preview-mobile.mp4'),
+    full: a('video/hero-full.mp4'),
+    fullMobile: a('video/hero-full-mobile.mp4'),
   },
 
   /* Home — scrolling "Cambodia Travel" panels (dark section) */
@@ -110,16 +110,6 @@ export const images = {
       a('team-2.webp'), // Sreymom Kim, trip specialist
       a('team-3.webp'), // Dara Pich, driver & dirt-bike guide
       a('team-4.webp'), // Channary Ouk, community & homestays
-    ],
-    /* Licences & partners logo wall (same order as the names in AboutPage.tsx). Upload each logo to
-       public/assets/ and write a('your-logo.svg'); while empty, the partner's name shows in its place. */
-    partners: [
-      '', // Ministry of Tourism, Cambodia
-      '', // Cambodia Association of Travel Agents
-      '', // Tripadvisor
-      '', // Village schools, Siem Reap
-      '', // Cardamom forest rangers
-      '', // Homestay families
     ],
   },
 
