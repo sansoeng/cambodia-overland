@@ -195,40 +195,40 @@ export default function AboutPage() {
         </section>
 
         <section className="ab__founder" aria-labelledby="ab-founder-title">
-          <p className="eyebrow">{founder.eyebrow}</p>
-          <div className="ab__founder-body">
-            {founder.image ? (
-              <Reveal className="ab__founder-media">
-                <img src={founder.image} alt={`${founder.fullName || founder.name}, ${founder.role}`} loading="lazy" />
-              </Reveal>
-            ) : null}
-            <Reveal className="ab__founder-copy" delay={100}>
-              <h2 id="ab-founder-title">{founder.name}</h2>
-              <p className="ab__founder-role">{founder.fullName ? `${founder.fullName} · ${founder.role}` : founder.role}</p>
-              <p className="ab__founder-bio">{founder.bio}</p>
-              <blockquote className="ab__founder-quote">
-                <p>{founderMessage.title}</p>
-                {founderMessage.text ? <span>{founderMessage.text}</span> : null}
-                {founderMessage.signature ? <cite>{founderMessage.signature}</cite> : null}
-              </blockquote>
-              {featuredNews.length ? (
-                <div className="ab__founder-press">
-                  <p className="eyebrow">In the news</p>
-                  <ul>
-                    {featuredNews.map((item, i) => (
-                      <li key={item.url || i}>
-                        <a href={item.url} target="_blank" rel="noopener noreferrer">
-                          <span>{item.source}</span>
-                          <strong>{item.title}</strong>
-                          <span aria-hidden="true">↗</span>
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ) : null}
+          <Reveal className="ab__founder-intro">
+            <p className="eyebrow">{founder.eyebrow}</p>
+            <h2 id="ab-founder-title">{founder.name}</h2>
+            <p className="ab__founder-role">{founder.fullName ? `${founder.fullName} · ${founder.role}` : founder.role}</p>
+          </Reveal>
+          {founder.image ? (
+            <Reveal className="ab__founder-media" delay={80}>
+              <img src={founder.image} alt={`${founder.fullName || founder.name}, ${founder.role}`} loading="lazy" />
             </Reveal>
-          </div>
+          ) : null}
+          <Reveal className="ab__founder-copy" delay={160}>
+            <p className="ab__founder-bio">{founder.bio}</p>
+            <blockquote className="ab__founder-quote">
+              <p>{founderMessage.title}</p>
+              {founderMessage.text ? <span>{founderMessage.text}</span> : null}
+              {founderMessage.signature ? <cite>{founderMessage.signature}</cite> : null}
+            </blockquote>
+            {featuredNews.length ? (
+              <div className="ab__founder-press">
+                <p className="eyebrow">In the news</p>
+                <ul>
+                  {featuredNews.map((item, i) => (
+                    <li key={item.url || i}>
+                      <a href={item.url} target="_blank" rel="noopener noreferrer">
+                        <span>{item.source}</span>
+                        <strong>{item.title}</strong>
+                        <span aria-hidden="true">↗</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
+          </Reveal>
         </section>
 
         <Reveal className="ab__stats">
