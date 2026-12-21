@@ -1,12 +1,16 @@
 import { useId, useRef, useState, type FormEvent } from 'react'
-import { Reveal } from './motion'
+import { PageHero } from './Hero'
+import { Footer } from './sections'
+import { Reveal, usePinRefresh, useSquircles } from './motion'
 import { contact } from './ContactPage'
 import { apiUrl } from './apiBase'
+import { images } from './siteImages'
 import { homeCopy } from './siteDefaults'
 import {
   CUSTOM_TRIP_STOPS,
   DEFAULT_INTERESTS,
   SAMPLE_DAYS,
+  SAMPLE_HIGHLIGHTS,
   SAMPLE_NIGHTS,
   SAMPLE_PRICE_PER_PERSON,
   TRIP_INTERESTS,
@@ -18,8 +22,9 @@ import {
 
 /*
  * "Cambodia Discovery, made yours" — the sample 13-day private journey from
- * Cambodia_Discovery_13_Day_Final.pdf, customisable stop by stop. Requests are
- * posted to /api/leads as kind "custom trip" (with Web3Forms / mailto fallback).
+ * Cambodia_Discovery_13_Day_Final.pdf. The homepage shows a highlights card
+ * that links to #/customize, where the itinerary can be tailored stop by stop
+ * and sent to us (/api/leads as kind "custom trip", with Web3Forms / mailto fallback).
  */
 
 type PlanEntry = { included: boolean; nights: number }
@@ -38,7 +43,120 @@ const formatMonth = (value: string) => {
   return new Date(year, month - 1, 1).toLocaleDateString('en-US', { month: 'long', year: 'numeric' })
 }
 
-export default function CustomTrip() {
+const headingLines = () => {
+  const lines = (homeCopy.customHeading || 'Cambodia Discovery,\nmade yours.').split('\n')
+  return [lines[0] || 'Cambodia Discovery,', lines[1] || 'made yours.'] as const
+}
+
+const sampleMeta = (
+  <ul className="ctrip__meta" aria-label="Sample journey at a glance">
+    <li>{SAMPLE_DAYS} days · {SAMPLE_NIGHTS} nights</li>
+    <li>Private guide &amp; driver</li>
+    <li>Sample from USD {SAMPLE_PRICE_PER_PERSON.toLocaleString('en-US')} pp</li>
+  </ul>
+)
+
+/* ------------------------------------------------------------------ Homepage highlights */
+
+/** Compact homepage showcase of the sample journey; the whole card links to the #/customize page. */
+export function CustomTripHighlights() {
+  const lines = headingLines()
+  return (
+    <section className="ctrip-hl" id="custom-trip" aria-labelledby="ctrip-hl-title">
+      <div className="ctrip-hl__head">
+        <div>
+          <Reveal><p className="eyebrow">{homeCopy.customEyebrow}</p></Reveal>
+          <Reveal delay={120}>
+            <h2 id="ctrip-hl-title">
+              {lines.map((line, i) => (
+                <span key={i}>{i > 0 && <br />}{line}</span>
+              ))}
+            </h2>
+          </Reveal>
+        </div>
+        <Reveal delay={200}>
+          <p>{homeCopy.customIntro}</p>
+          {sampleMeta}
+        </Reveal>
+      </div>
+
+      <Reveal className="ctrip-hl__card-wrap" delay={120}>
+        <a className="ctrip-hl__card" href="#/customize" aria-label="Customise the Cambodia Discovery sample journey">
+          <div className="ctrip-hl__media" aria-hidden="true">
+            {CUSTOM_TRIP_STOPS.map((stop) => (
+              <div className="ctrip-hl__photo" key={stop.id}>
+                <img src={stop.img} alt="" loading="lazy" />
+              </div>
+            ))}
+          </div>
+          <div className="ctrip-hl__body">
+            <div>
+              <p className="eyebrow">Sample itinerary · {SAMPLE_DAYS} days / {SAMPLE_NIGHTS} nights</p>
+              <h3>Cambodia Discovery</h3>
+              <p className="ctrip-hl__route">Phnom Penh · Kampot · Phum Teuk Sre · Tatai River · Battambang · Siem Reap</p>
+            </div>
+
+            <ol className="ctrip-hl__stops" aria-label="Route at a glance">
+              {CUSTOM_TRIP_STOPS.map((stop, i) => (
+                <li key={stop.id}>
+                  <span className="ctrip-hl__num">{String(i + 1).padStart(2, '0')}</span>
+                  <strong>{stop.name}</strong>
+                  <span>{stop.nights} {stop.nights === 1 ? 'night' : 'nights'}</span>
+                </li>
+              ))}
+            </ol>
+
+            <ul className="ctrip-hl__tags" aria-label="Journey highlights">
+              {SAMPLE_HIGHLIGHTS.map((h) => <li key={h}>{h}</li>)}
+            </ul>
+
+            <div className="ctrip-hl__foot">
+              <p className="ctrip-hl__price">
+                <strong>From USD {SAMPLE_PRICE_PER_PERSON.toLocaleString('en-US')} pp</strong>
+                <span>Private journey, tailored to you</span>
+              </p>
+              <span className="btn-split ctrip-hl__cta" aria-hidden="true">
+                <span className="btn-split__label">Customise this trip</span>
+                <span className="btn-split__icon">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                </span>
+              </span>
+            </div>
+          </div>
+        </a>
+      </Reveal>
+    </section>
+  )
+}
+
+/* ------------------------------------------------------------------ Customise page */
+
+/** #/customize — tailor the sample Cambodia Discovery itinerary and send the request. */
+export default function CustomTripPage() {
+  const root = useRef<HTMLDivElement>(null)
+  useSquircles(root)
+  usePinRefresh()
+  const lines = headingLines()
+
+  return (
+    <div className="listing ctrip-page" ref={root} data-bg-root>
+      <PageHero
+        img={images.about.hero}
+        alt="Monks in saffron robes at Angkor"
+        lines={[lines[0], lines[1]]}
+        intro={homeCopy.customIntro}
+      />
+      <main>
+        <section className="ctrip ctrip--page" aria-label="Customise your Cambodia Discovery journey">
+          <CustomTripBuilder />
+        </section>
+      </main>
+      <Footer />
+    </div>
+  )
+}
+
+function CustomTripBuilder() {
   const uid = useId()
   const formRef = useRef<HTMLFormElement>(null)
   const [plan, setPlan] = useState<Record<string, PlanEntry>>(initialPlan)
@@ -222,29 +340,14 @@ export default function CustomTrip() {
   })
   const err = (name: Field) => errors[name] && <span className="ct__err" id={`${uid}-${name}-err`}>{errors[name]}</span>
 
-  const headingLines = (homeCopy.customHeading || '').split('\n')
-
   return (
-    <section className="ctrip" id="custom-trip" aria-labelledby="ctrip-title">
-      <div className="ctrip__head">
+    <>
+      <div className="ctrip__pagehead">
         <div>
-          <Reveal><p className="eyebrow">{homeCopy.customEyebrow}</p></Reveal>
-          <Reveal delay={120}>
-            <h2 id="ctrip-title">
-              {headingLines.map((line, i) => (
-                <span key={i}>{i > 0 && <br />}{line}</span>
-              ))}
-            </h2>
-          </Reveal>
+          <p className="eyebrow">Build your journey</p>
+          <h2>Shape the 13-day route.</h2>
         </div>
-        <Reveal delay={200}>
-          <p>{homeCopy.customIntro}</p>
-          <ul className="ctrip__meta" aria-label="Sample journey at a glance">
-            <li>{SAMPLE_DAYS} days · {SAMPLE_NIGHTS} nights</li>
-            <li>Private guide &amp; driver</li>
-            <li>Sample from USD {SAMPLE_PRICE_PER_PERSON.toLocaleString('en-US')} pp</li>
-          </ul>
-        </Reveal>
+        {sampleMeta}
       </div>
 
       <div className="ctrip__builder">
@@ -468,6 +571,6 @@ export default function CustomTrip() {
           )}
         </Reveal>
       </div>
-    </section>
+    </>
   )
 }

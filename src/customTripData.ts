@@ -88,13 +88,23 @@ export const CUSTOM_TRIP_STOPS: CustomTripStop[] = [
     name: 'Siem Reap & Angkor',
     nights: 4,
     maxNights: 8,
-    img: images.tours.discovery,
-    alt: 'The towers of Angkor Wat reflected in the surrounding water',
+    img: images.homePanels[0],
+    alt: 'Ancient temple ruins at Angkor',
     blurb:
       'Finish with four nights at Jaya House River Park: Angkor Wat at sunrise, Ta Prohm and Bayon, Phnom Kulen and Kampong Phluk.',
     highlights: ['Angkor Wat sunrise', 'Ta Prohm & Bayon', 'Phnom Kulen', 'Kampong Phluk & Tonlé Sap'],
     stay: 'Jaya House River Park',
   },
+]
+
+/** Standout moments of the sample journey shown on the homepage highlights card. */
+export const SAMPLE_HIGHLIGHTS = [
+  'Angkor Wat sunrise',
+  'Cloud River Mountain sunrise',
+  'Tatai River & rainforest',
+  'Kampot pepper country',
+  'Phnom Penh riverside',
+  'Battambang bat caves',
 ]
 
 export const TRIP_STYLES = [

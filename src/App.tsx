@@ -2,7 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useReducer, useRef, useState, 
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import PackageDetails from './PackageDetails'
-import CustomTrip from './CustomTrip'
+import CustomTripPage, { CustomTripHighlights } from './CustomTrip'
 import AboutPage from './AboutPage'
 import EthicalTourismPage from './EthicalTourismPage'
 import ContactPage from './ContactPage'
@@ -85,7 +85,7 @@ function HomeHero() {
      The old CloudFront full film is the retired placeholder, so fall back to the new local footage. */
   const customPreview = homeCopy.heroVideoPreview && homeCopy.heroVideoPreview !== images.heroVideo.preview ? homeCopy.heroVideoPreview : ''
   const previewSrc = customPreview || (mobile ? images.heroVideo.previewMobile : images.heroVideo.preview)
-  const legacyFull = !homeCopy.heroVideoFull || homeCopy.heroVideoFull === images.heroVideo.full || homeCopy.heroVideoFull === images.heroVideo.preview || homeCopy.heroVideoFull.includes('d1z1bhj01il1nu.cloudfront.net')
+  const legacyFull = !homeCopy.heroVideoFull || homeCopy.heroVideoFull === images.heroVideo.full || homeCopy.heroVideoFull === images.heroVideo.preview || homeCopy.heroVideoFull.includes('d1z1bhj01il1nu.cloudfront.net') || homeCopy.heroVideoFull.includes('screen-recording-2026-12-14')
   const fullSrc = legacyFull ? (mobile ? images.heroVideo.fullMobile : images.heroVideo.full) : homeCopy.heroVideoFull
   useHeroScroll(hero, copy)
   /* Cursor label: pinned 32px below-right of the pointer while it is over the banner (desktop pointers only). */
@@ -163,7 +163,7 @@ function Home() {
 
       <Tours />
 
-      <CustomTrip />
+      <CustomTripHighlights />
 
       <Community />
 
@@ -413,6 +413,7 @@ export default function App() {
     '#/coming-soon': ComingSoonPage,
     '#/maintenance': ComingSoonPage,
     '#/package': PackageDetails,
+    '#/customize': CustomTripPage,
     '#/tours': ToursPage,
     '#/stories': BlogPage,
     '#/about': AboutPage,

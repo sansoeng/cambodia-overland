@@ -16,12 +16,12 @@ export const images = {
   /* Home — top of page */
   hero: a('149a7.webp'),          // Poster shown while the banner video loads
   /* Banner video (Cambodia footage — 3 aerial clips, 25 fps, no audio).
-     preview = 40s muted loop behind the title; full = full 1:56 film opened by "Play Video". */
+     preview = 40s muted loop behind the title; full = flooded-lake aerial opened by "Play Video". */
   heroVideo: {
     preview: a('video/hero-preview.mp4'),
     previewMobile: a('video/hero-preview-mobile.mp4'),
-    full: a('video/hero-full.mp4'),
-    fullMobile: a('video/hero-full-mobile.mp4'),
+    full: a('video/hero-play.mp4'),
+    fullMobile: a('video/hero-play-mobile.mp4'),
   },
 
   /* Home — scrolling "Cambodia Travel" panels (dark section) */

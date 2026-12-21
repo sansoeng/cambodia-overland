@@ -1,5 +1,5 @@
 {
-  "exportedAt": "2026-12-21T03:29:29.569Z",
+  "exportedAt": "2026-12-21T03:48:30.710Z",
   "documents": [
     {
       "type": "homepage",
@@ -14,7 +14,7 @@
         "heroCta": "Explore tour packages",
         "heroPoster": "/assets/149a7.webp",
         "heroVideoPreview": "/assets/video/hero-preview.mp4",
-        "heroVideoFull": "/assets/video/hero-full.mp4",
+        "heroVideoFull": "/assets/video/hero-play.mp4",
         "aboutEyebrow": "About us",
         "aboutStatement": "Proudly locally owned, Cambodia Overland Travel offers carefully crafted adventures off the beaten path, shaped around you.",
         "aboutCta": "About Us",
@@ -33,7 +33,7 @@
         "planVideo": "/assets/video/plan-preview.mp4",
         "customEyebrow": "Sample private journey",
         "customHeading": "Cambodia Discovery,\nmade yours.",
-        "customIntro": "A thoughtfully paced 13-day private journey from Phnom Penh to Siem Reap — rivers, rainforests, rural life and Angkor. Adjust the stops, nights and style, then send us your version for a tailored plan and quote."
+        "customIntro": "A thoughtfully paced 13-day private journey from Phnom Penh to Siem Reap — rivers, rainforests, rural life and Angkor. Open it to adjust the stops, nights and style, then send us your version for a tailored plan and quote."
       }
     },
     {
