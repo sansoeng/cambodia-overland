@@ -1,5 +1,5 @@
 {
-  "exportedAt": "2026-12-21T06:02:07.156Z",
+  "exportedAt": "2026-12-21T07:46:19.589Z",
   "documents": [
     {
       "type": "homepage",
@@ -1817,57 +1817,57 @@
     },
     {
       "type": "reviews",
-      "slug": "hannah",
+      "slug": "sue",
       "sort": 0,
       "data": {
-        "slug": "hannah",
-        "name": "Hannah",
-        "from": "Melbourne, Australia",
-        "text": "Sunrise at Angkor Wat was everything we hoped for. Our guide Sokha timed every visit so we had the quieter temples almost to ourselves. We never felt rushed for a moment."
+        "slug": "sue",
+        "name": "Sue",
+        "from": "Seaforth, Australia",
+        "text": "Vaesna was such a great tour guide. He knew all the perfect places to get the best photos and even took some for us. He had so much knowledge, could answer all our questions and spoke perfect English. If you haven’t been to Angkor Wat yet I’d highly recommend the sunrise tour, when you arrive it’s so dark you can’t see anything then as the sun comes up it’s all revealed and it’s spectacular."
       }
     },
     {
       "type": "reviews",
-      "slug": "marcus",
+      "slug": "tanya",
       "sort": 1,
       "data": {
-        "slug": "marcus",
-        "name": "Marcus",
-        "from": "Hamburg, Germany",
-        "text": "Ten days that felt like a month in the best way. Kayaking the Tatai River at dawn is something I will never forget. Every transfer was on time and comfortable."
+        "slug": "tanya",
+        "name": "Tanya",
+        "from": "Sydney, Australia",
+        "text": "Really loved our tour with Muniz! He was super informative and answered every question we had with positivity. He was very respectful towards us and to others in tours, let us take our time and had very good English to understand. He also takes great pictures, we have so many great memories photographed! Would highly recommend to anyone visiting Angkor Wat"
       }
     },
     {
       "type": "reviews",
-      "slug": "priya",
+      "slug": "riccardo",
       "sort": 2,
       "data": {
-        "slug": "priya",
-        "name": "Priya",
-        "from": "London, UK",
-        "text": "I travelled solo and felt looked after from start to finish. The group was small, friendly and easy to be around. I would book with this team again without hesitation."
+        "slug": "riccardo",
+        "name": "Riccardo",
+        "from": "Dubai, United Arab Emirates",
+        "text": "A magnificent tour, 5 stars! Our guide Muniz was FANTASTIC: very knowledgeable and well prepared, and so much fun to be around. He brought the temples and their history to life and made the whole morning special. The tuk-tuk ride was great too, comfortable and a lovely way to see Angkor. Highly recommended to anyone visiting Siem Reap!"
       }
     },
     {
       "type": "reviews",
-      "slug": "daniel",
+      "slug": "william",
       "sort": 3,
       "data": {
-        "slug": "daniel",
-        "name": "Daniel",
-        "from": "Toronto, Canada",
-        "text": "A beautifully planned route with excellent guides. Kampot and Kep were relaxed after the busy temple days. I only wish we had one more free afternoon in Siem Reap."
+        "slug": "william",
+        "name": "William",
+        "from": "San Francisco, CA",
+        "text": "Fantastic tour. The Temples are a must see and this was the perfect way to see them. Everything was organized and well structured. Our guide was very friendly and knowledgeable. And the sites were amazing. Highly recommend."
       }
     },
     {
       "type": "reviews",
-      "slug": "sofia",
+      "slug": "jennifer",
       "sort": 4,
       "data": {
-        "slug": "sofia",
-        "name": "Sofia",
-        "from": "Lisbon, Portugal",
-        "text": "Our guide shared so much history at the Royal Palace and Tuol Sleng. The hotels were charming and central. Amok and Kampot crab are now firm favourites."
+        "slug": "jennifer",
+        "name": "Jennifer",
+        "from": "Sydney, Australia",
+        "text": "Amazing to see the sun rise over Angkor Wat. We were very well informed and looked after by our guide, Veasna, as we explored a number of the temples. Would highly recommend."
       }
     },
     {
