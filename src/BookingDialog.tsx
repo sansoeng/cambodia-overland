@@ -164,7 +164,9 @@ function BookingDialog({
     if (f.get('botcheck')) return // honeypot ticked: a bot, drop silently
 
     const isDayTour = Boolean(trip.isDayTour || (rooms.length === 1 && /no room/i.test(rooms[0])))
-    const departureValue = v('departure') || trip.dates
+    const preferredDate = v('preferredDate')
+    const baseDeparture = v('departure') || trip.dates
+    const departureValue = !isDayTour && preferredDate ? `${baseDeparture} (preferred: ${preferredDate})` : baseDeparture
     const roomValue = isDayTour ? 'No room needed (day tour)' : v('room')
     const hasPrice = trip.price > 0
     const discountRate = trip.id === 'angkor-sunrise' ? sunriseDiscountRate(travellers) : 0
@@ -361,6 +363,10 @@ function BookingDialog({
                         <select id={`${uid}-departure`} name="departure" defaultValue={departureOptions[0]}>
                           {departureOptions.map((d) => <option key={d} value={d}>{d}</option>)}
                         </select>
+                      </label>
+                      <label className="ct__field ct__field--full" htmlFor={`${uid}-preferred-date`}>
+                        <span>Preferred start date <em>(optional)</em></span>
+                        <input id={`${uid}-preferred-date`} name="preferredDate" type="date" />
                       </label>
                       <label className="ct__field ct__field--full" htmlFor={`${uid}-room`}>
                         <span>Room</span>

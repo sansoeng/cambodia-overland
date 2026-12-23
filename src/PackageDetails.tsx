@@ -23,7 +23,7 @@ import { lockScroll } from './smooth'
 import Reviews from './Reviews'
 import RouteMap from './RouteMap'
 import Faq from './Faq'
-import { BookButton, BookingProvider } from './BookingDialog'
+import { BookButton, BookingProvider, useBooking } from './BookingDialog'
 import { tourRecordsBySlug } from './content'
 import {
   GOOD_TO_KNOW_ICONS,
@@ -34,6 +34,35 @@ import {
 } from './packageDefaults'
 
 type PhotoEntry = { src: string; alt: string }
+
+/** Smart, tour-type-aware date card that opens the booking dialog on click. */
+function DateCard({ dates, days, slug }: { dates: string; days: number; slug: string }) {
+  const openBooking = useBooking()
+  const isDay = days === 1
+  const isSeasonal = /^(on request|[a-z]{3}\s+\d{4}\s*[–-]\s*[a-z]{3}\s+\d{4})/i.test(dates.trim())
+  const label = isDay ? 'Availability' : isSeasonal ? 'Best season' : 'Next departure'
+  const value =
+    isDay && slug === 'angkor-sunrise'
+      ? 'Daily · 5:00 – 11:00 AM'
+      : isSeasonal && !/^on request/i.test(dates.trim())
+        ? `Flexible · ${dates}`
+        : isSeasonal
+          ? 'Flexible dates on request'
+          : dates
+
+  return (
+    <button type="button" className="pd__date" onClick={openBooking} aria-label={`${label}: ${value}. Click to request dates`}>
+      <DateIcon className="pd__date-svg" />
+      <div className="pd__date-copy">
+        <span>{label}</span>
+        <strong>{value}</strong>
+      </div>
+      <svg className="pd__date-chev" viewBox="0 0 24 24" width={18} height={18} aria-hidden="true">
+        <path d="m9 6 6 6-6 6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    </button>
+  )
+}
 
 function PriceTag({ price, className }: { price: string; className?: string }) {
   const trimmed = price.trim()
@@ -1133,13 +1162,7 @@ export default function PackageDetails({ slug = 'discovery' }: { slug?: string }
               <PriceTag price={pkg.price} className="is-lg" />
               <em>{pkg.days} {pkg.days === 1 ? 'day' : 'days'} trip</em>
             </div>
-            <div className="pd__date">
-              <DateIcon className="pd__date-svg" />
-              <div>
-                <span>Travel Date</span>
-                <strong>{pkg.dates}</strong>
-              </div>
-            </div>
+            <DateCard dates={pkg.dates} days={pkg.days} slug={slug} />
             <BookButton className="pd__cta" />
             <small>{pkg.bookingNote}</small>
           </aside>
