@@ -834,6 +834,64 @@ function TourLeaders({ leaders }: { leaders: PackageLeader[] }) {
   )
 }
 
+/** Floating booking dock revealed once the user scrolls past "Meet your guide(s)". */
+function BookingDock({
+  title,
+  price,
+  days,
+  dates,
+}: {
+  title: string
+  price: string
+  days: number
+  dates: string
+}) {
+  const [visible, setVisible] = useState(false)
+
+  useEffect(() => {
+    let raf = 0
+    const update = () => {
+      raf = 0
+      const guides = document.querySelector('.pd-leaders')
+      if (!guides) {
+        setVisible(false)
+        return
+      }
+      const pastGuides = guides.getBoundingClientRect().bottom < 80
+      const footer = document.querySelector('footer, .ft')
+      const nearFooter = footer ? footer.getBoundingClientRect().top < window.innerHeight - 40 : false
+      const dialogOpen = Boolean(document.querySelector('.pd-dlg.is-open, .pd-tour.is-open, .pd-day.is-open, .pd-stay.is-open'))
+      setVisible(pastGuides && !nearFooter && !dialogOpen)
+    }
+    const onScroll = () => {
+      if (!raf) raf = window.requestAnimationFrame(update)
+    }
+    update()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll, { passive: true })
+    return () => {
+      if (raf) window.cancelAnimationFrame(raf)
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+    }
+  }, [])
+
+  const priceLabel = price.trim().startsWith('$') ? `from ${price}` : price
+  const tripLabel = `${days} ${days === 1 ? 'day' : 'days'} · ${dates}`
+
+  return (
+    <div className={`pd-dock${visible ? ' is-visible' : ''}`} aria-hidden={!visible}>
+      <div className="pd-dock__info">
+        <p className="pd-dock__title">{title.replace(/\n/g, ' ')}</p>
+        <p className="pd-dock__meta">
+          <strong>{priceLabel}</strong> <span>· {tripLabel}</span>
+        </p>
+      </div>
+      <BookButton className="pd-dock__cta" />
+    </div>
+  )
+}
+
 export default function PackageDetails({ slug = 'discovery' }: { slug?: string }) {
   const rootRef = useRef<HTMLDivElement>(null)
   useSquircles(rootRef)
@@ -1084,6 +1142,8 @@ export default function PackageDetails({ slug = 'discovery' }: { slug?: string }
         <Reviews />
 
         <Faq />
+
+        <BookingDock title={pkg.title} price={pkg.price} days={pkg.days} dates={pkg.dates} />
 
         <Footer />
 
