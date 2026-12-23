@@ -1,5 +1,5 @@
 {
-  "exportedAt": "2026-12-21T08:38:54.776Z",
+  "exportedAt": "2026-12-23T07:50:26.180Z",
   "documents": [
     {
       "type": "homepage",
@@ -53,7 +53,7 @@
           "name": "Lao",
           "fullName": "Hak Lao Chheuy",
           "role": "Founder & lead guide",
-          "bio": "Lao grew up in a village near the Thai border, became a licensed Siem Reap tour guide and earned a Chevening Scholarship to study tourism in Bournemouth. He founded Cambodia Overland Travel to share the Cambodia he loves.",
+          "bio": "Former Siem Reap guide and Chevening scholar in tourism. He founded Cambodia Overland Travel to share Cambodia through local eyes.",
           "image": "/assets/leader-lao.webp"
         },
         "founderMessage": {
@@ -64,17 +64,17 @@
         "featuredNews": [
           {
             "source": "Cambodianess",
-            "title": "Social Media Trailblazer: Haklao’s digital campaign",
+            "title": "Digital campaign feature",
             "url": "https://cambodianess.com/article/social-media-trailblazer-haklaos-digital-campaign-to-showcase-cambodia-to-the-world"
           },
           {
             "source": "Good Morning Cambodia",
-            "title": "Podcast: a tour guide’s Cambodia beyond Angkor Wat",
+            "title": "Cambodia beyond Angkor Wat",
             "url": "https://gmcambodia.com/podcast-hub/haklao-chheuy/"
           },
           {
             "source": "Bournemouth University",
-            "title": "From Angkor Wat to Bournemouth: a Chevening scholar’s story",
+            "title": "Chevening scholar story",
             "url": "https://microsites.bournemouth.ac.uk/student-blog/2022/04/14/from-angkor-wat-to-bournemouth-a-chevening-scholars-story/"
           }
         ],
@@ -208,11 +208,11 @@
         "style": "day",
         "featured": true,
         "badge": "Best Seller Tour",
-        "durationLabel": "1 day · 6 hours",
+        "durationLabel": "Around 6 hours",
         "groupSize": "Up to 8 guests",
-        "activityLevel": "Light",
-        "bookingNote": "No payment now. We confirm availability first.",
-        "overview": "Catch the sunrise over Angkor Wat on a personalised tuk-tuk tour from Siem Reap. Your local guide picks you up from your hotel at 5:00 AM, leads you through Angkor Wat, pauses for coffee at a local cafe, then continues to Ta Prohm, the Victory Gate of Angkor Thom, Preah Palilay and Bayon before returning around 11:00 AM.",
+        "activityLevel": "Light · Beginner",
+        "bookingNote": "Free cancellation up to 1 day before start time.",
+        "overview": "Angkor Wat’s 12th-century silhouette rising against a pink-streaked sky is one of the world’s great sights. We’ll have you at the moat’s edge to watch it happen. Please note that this is weather dependent but an early start is always a great way to avoid heat and crowds. On this 6-hour tuk-tuk tour, you’ll move from Angkor Wat to Ta Prohm’s fig-strangled ruins before finishing at Bayon’s stone-faced towers. Hotel pickup at 5:00 AM is included. Entrance tickets and food are not.",
         "gallery": [
           {
             "src": "/assets/149a7.webp",
@@ -237,8 +237,8 @@
         ],
         "included": [
           "Hotel pick-up & drop-off in Siem Reap",
-          "Tuk-tuk transport & public transit fares",
-          "Local guide throughout the morning"
+          "Public transit fares & tuk-tuk transport",
+          "Hosted in English by a local guide"
         ],
         "notIncluded": [
           "Angkor Archaeological Park entrance tickets",
@@ -246,40 +246,36 @@
           "Tips & personal expenses",
           "Travel insurance"
         ],
-        "stays": [
-          {
-            "img": "/assets/blog-guide-angkor-park.webp",
-            "name": "No overnight stay",
-            "place": "Siem Reap",
-            "nights": "5:00 – 11:00 AM",
-            "note": "Hotel pick-up and drop-off are included; you are back by 11:00 AM.",
-            "details": "This is a sunrise day tour with no overnight accommodation. We pick you up from your Siem Reap hotel at 5:00 AM and drop you back after the tour around 11:00 AM. Please share your accommodation details after booking so we can arrange the pick-up."
-          }
-        ],
+        "stays": [],
         "goodToKnow": [
           {
             "title": "Group size",
-            "text": "Private groups of up to 8 guests. Discounts: 30% off for 3+, 35% for 4–5, 45% for 6 and 50% for 7–8 guests.",
+            "text": "Guests ages 18 and up can attend, up to 8 guests total. Private groups welcome. Discounts: 30% off for 3+, 35% for 4–5, 45% for 6 and 50% for 7–8 guests.",
             "iconKey": "group"
           },
           {
             "title": "Activity level",
-            "text": "Light and beginner-friendly. Early 5:00 AM start, walking on uneven temple paths and some steps.",
+            "text": "The activity level for this experience is light and the skill level is beginner. Early 5:00 AM start, walking on uneven temple paths and some steps.",
             "iconKey": "activity"
           },
           {
-            "title": "Tickets & meals",
-            "text": "Angkor entrance tickets, food and drinks are not included. Bring a packed breakfast or grab something at the coffee stop.",
+            "title": "Where we’ll meet",
+            "text": "We offer hotel pick-up and drop-off in Krong Siem Reap, Siem Reap Province. After booking, share your accommodation details; we reach out 24 hours before the tour.",
+            "iconKey": "location"
+          },
+          {
+            "title": "What to bring",
+            "text": "Sunscreen, hat, bug spray, raincoat if the weather is gloomy, and a packed breakfast.",
             "iconKey": "packing"
           },
           {
             "title": "Weather & cancellation",
-            "text": "Sunrise is weather dependent. Free cancellation at least 1 day before the start time for a full refund.",
+            "text": "Sunrise is weather dependent. Cancel at least 1 day before the start time for a full refund.",
             "iconKey": "weather"
           },
           {
             "title": "Accessibility",
-            "text": "Step-free bathroom available. Guests aged 18 and up can attend; message us for any accessibility needs.",
+            "text": "Step-free bathroom available.",
             "iconKey": "accessibility"
           }
         ],
@@ -340,7 +336,7 @@
             "eyebrow": "Trip highlight",
             "alt": "Sunrise behind Angkor Wat reflected in the lotus pond",
             "title": "Angkor Wat sunrise",
-            "text": "Hotel pick-up at 5:00 AM, then watch the first light over the towers of Angkor Wat from the lotus pond"
+            "text": "Hotel pick-up at 5:00 AM, then watch the first light over the towers of Angkor Wat from the moat’s edge"
           },
           {
             "img": "/assets/cc9ad.webp",
@@ -360,16 +356,72 @@
         "itineraryIntroImg": "/assets/cam-monks-angkor.webp",
         "itineraryDays": [
           {
+            "layout": "h",
+            "img": "/assets/25a6c.webp",
+            "place": "Begin with a pick up",
+            "text": "We’ll pick you up from your hotel at 5:00 AM.",
+            "details": "We’ll pick you up from your hotel at 5:00 AM."
+          },
+          {
+            "layout": "w",
+            "img": "/assets/149a7.webp",
+            "place": "Witness sunrise",
+            "text": "Relax by the moat of Angkor Wat as we wait for the sunrise.",
+            "details": "Relax by the moat of Angkor Wat as we wait for the sunrise. Please note that the sunrise is weather dependent."
+          },
+          {
             "layout": "v",
             "img": "/assets/cc9ad.webp",
-            "img2": "/assets/cam-monks-angkor.webp",
-            "place": "Angkor Wat Sunrise & Temples by Tuk Tuk",
-            "text": "Hotel pick-up at 5:00 AM, sunrise at Angkor Wat, then Ta Prohm, Angkor Thom, Preah Palilay and Bayon by tuk-tuk.",
-            "details": "Start with a 5:00 AM pick-up from your Siem Reap hotel. Relax by the moat of Angkor Wat as the sun rises (weather dependent), then explore the highlights of this 12th-century temple. Take a quick coffee break at a local cafe run by a woman from the area before visiting Ta Prohm, known for its entwined tree roots and Tomb Raider scenes. Continue to the Angkor Thom complex through the Victory Gate, explore the quieter Preah Palilay if time and energy allow, and finish at Bayon Temple with its serene stone faces and detailed bas-reliefs. Then enjoy a cool tuk-tuk ride back to your hotel around 11:00 AM. Meals: breakfast not included · Transport: tuk-tuk · Accommodation: not included."
+            "img2": "/assets/blog-guide-angkor-wat.webp",
+            "place": "Explore Angkor Wat",
+            "text": "Explore the highlights of this stunning 12th-century temple.",
+            "details": "Explore the highlights of this stunning 12th-century temple."
+          },
+          {
+            "layout": "h",
+            "img": "/assets/cam-monks-angkor.webp",
+            "place": "Coffee break",
+            "text": "Take a quick stop at a local cafe run by a woman from this area.",
+            "details": "Take a quick stop at a local cafe run by a woman from this area."
+          },
+          {
+            "layout": "w",
+            "img": "/assets/blog-guide-ta-prohm.webp",
+            "place": "Discover Ta Prohm temple",
+            "text": "Visit Ta Prohm, renowned for its entwined tree roots and Tomb Raider film scenes.",
+            "details": "Visit Ta Prohm, renowned for its entwined tree roots and Tomb Raider film scenes."
+          },
+          {
+            "layout": "h",
+            "img": "/assets/a40d9.webp",
+            "place": "Explore Angkor Thom",
+            "text": "Enter Angkor Thom via the Victory Gate toward Preah Palilay and Bayon Temple.",
+            "details": "We’ll then continue to the Angkor Thom Complex, starting at the Victory Gate, possibly exploring Preah Palilay if time and energy allow, and concluding our tour at the impressive Bayon Temple."
+          },
+          {
+            "layout": "h",
+            "img": "/assets/blog-guide-angkor-park.webp",
+            "place": "Discover Preah Palilay",
+            "text": "Preah Palilay is a charming, less-visited temple within the Angkor Archaeological Park.",
+            "details": "Preah Palilay is a charming, less-visited temple within the Angkor Archaeological Park."
+          },
+          {
+            "layout": "w",
+            "img": "/assets/blog-guide-bayon.webp",
+            "place": "Walk through Bayon temple",
+            "text": "Bayon Temple stands out for its serene stone faces gazing over Angkor Thom.",
+            "details": "Bayon Temple stands out for its serene stone faces, each gazing over Angkor Thom. Known for its detailed bas-reliefs, this iconic temple merges art with mysticism in the heart of ancient Cambodia."
+          },
+          {
+            "layout": "h",
+            "img": "/assets/25a6c.webp",
+            "place": "End of the ride",
+            "text": "Enjoy a cool breeze ride back to the hotel from Angkor Archaeological Park.",
+            "details": "Enjoy a cool breeze ride back to the hotel from Angkor Archaeological Park."
           }
         ],
         "bookingDepartures": [
-          "Daily — 5:00 AM hotel pickup",
+          "Daily — 5:00 – 11:00 AM",
           "Other dates in 2026–27",
           "A private group booking"
         ],
@@ -1829,6 +1881,7 @@
         "slug": "sue",
         "name": "Sue",
         "from": "Seaforth, Australia",
+        "avatar": "/assets/review-sue.jpg",
         "text": "Vaesna was such a great tour guide. He knew all the perfect places to get the best photos and even took some for us. If you haven’t been to Angkor Wat yet I’d highly recommend the sunrise tour."
       }
     },
@@ -1873,6 +1926,7 @@
         "slug": "jennifer",
         "name": "Jennifer",
         "from": "Sydney, Australia",
+        "avatar": "/assets/review-jennifer.jpg",
         "text": "Amazing to see the sun rise over Angkor Wat. Our guide Veasna was very informative and looked after us as we explored the temples. Would highly recommend."
       }
     },

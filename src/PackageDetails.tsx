@@ -118,12 +118,12 @@ function DetailsDialog({
                 <li key={`${d.place}-${i}`}>
                   <div
                     className="pd-dlg__thumb is-viewable"
-                    {...viewable(() => onOpenDay(i), `View Day ${String(i + 1).padStart(2, '0')} photos`)}
+                    {...viewable(() => onOpenDay(i), `View ${daysCount === 1 ? 'Stop' : 'Day'} ${String(i + 1).padStart(2, '0')} photos`)}
                   >
                     <img src={d.img} alt="" />
                   </div>
                   <div>
-                    <p className="pd-dlg__day">Day {String(i + 1).padStart(2, '0')}</p>
+                    <p className="pd-dlg__day">{daysCount === 1 ? 'Stop' : 'Day'} {String(i + 1).padStart(2, '0')}</p>
                     <h3>{d.place}</h3>
                     <p>{d.details}</p>
                   </div>
@@ -171,23 +171,24 @@ function Media({ src, alt, className, onOpen }: { src: string; alt: string; clas
   )
 }
 
-function DayInfo({ d, i, onExplore }: { d: ItineraryDay; i: number; onExplore: () => void }) {
+function DayInfo({ d, i, onExplore, isDayTour }: { d: ItineraryDay; i: number; onExplore: () => void; isDayTour?: boolean }) {
+  const unit = isDayTour ? 'Stop' : 'Day'
   return (
     <div className="pd__do-info">
       <div className="pd__do-time">
-        <span>Day {String(i + 1).padStart(2, '0')}</span>
+        <span>{unit} {String(i + 1).padStart(2, '0')}</span>
         <i />
         <span>{d.place}</span>
       </div>
       <h3>{d.text}</h3>
       <button type="button" className="pd__do-explore" onClick={onExplore}>
-        Explore day <span aria-hidden="true">→</span>
+        Explore {isDayTour ? 'stop' : 'day'} <span aria-hidden="true">→</span>
       </button>
     </div>
   )
 }
 
-function DayDialog({ day, days, onClose }: { day: number | null; days: ItineraryDay[]; onClose: () => void }) {
+function DayDialog({ day, days, onClose, isDayTour }: { day: number | null; days: ItineraryDay[]; onClose: () => void; isDayTour?: boolean }) {
   const [shown, setShown] = useState(0)
   const [photo, setPhoto] = useState(0)
   const [last, setLast] = useState<number | null>(null)
@@ -200,7 +201,7 @@ function DayDialog({ day, days, onClose }: { day: number | null; days: Itinerary
   }
   const d = days[shown] ?? days[0]
   if (!d) return null
-  const label = `Day ${String(shown + 1).padStart(2, '0')}`
+  const label = `${isDayTour ? 'Stop' : 'Day'} ${String(shown + 1).padStart(2, '0')}`
   const fallbackGallery = [d.img, d.img2].filter((s): s is string => Boolean(s))
   const daySources =
     d.img === images.itineraryDays[shown]?.main && images.itineraryGallery[shown]?.length
@@ -226,7 +227,7 @@ function DayDialog({ day, days, onClose }: { day: number | null; days: Itinerary
           setShown((n) => Math.max(0, Math.min(days.length - 1, n + dir)))
           setPhoto(0)
         },
-        label: 'day',
+        label: isDayTour ? 'stop' : 'day',
         count: `${String(shown + 1).padStart(2, '0')} / ${days.length}`,
       }}
     />
@@ -381,7 +382,7 @@ function Itinerary({
                 <Media src={d.img} alt={d.place} className="is-tall" onOpen={openMedia(i)} />
                 <div className="pd__step-col">
                   <Media src={d.img2} alt={d.place} className="is-small" onOpen={openMedia(i)} />
-                  <DayInfo d={d} i={i} onExplore={() => openDay(i)} />
+                  <DayInfo d={d} i={i} onExplore={() => openDay(i)} isDayTour={daysCount === 1} />
                 </div>
               </article>
             ) : (
@@ -392,7 +393,7 @@ function Itinerary({
                   className={i === days.length - 1 ? 'is-tall' : d.layout === 'w' ? 'is-wide' : 'is-sq'}
                   onOpen={openMedia(i)}
                 />
-                <DayInfo d={d} i={i} onExplore={() => openDay(i)} />
+                <DayInfo d={d} i={i} onExplore={() => openDay(i)} isDayTour={daysCount === 1} />
               </article>
             ),
           )}
@@ -400,7 +401,7 @@ function Itinerary({
         <div className="pd__do-progress">
           <span aria-live="polite">{String(swipe + 1).padStart(2, '0')} / {days.length}</span>
           <i aria-hidden="true"><b style={{ transform: `scaleX(${(swipe + 1) / Math.max(1, days.length)})` }} /></i>
-          <CarouselArrows edge={edge} step={stepDays} label="day" />
+          <CarouselArrows edge={edge} step={stepDays} label={daysCount === 1 ? 'stop' : 'day'} />
         </div>
         <div className="pd__do-end" aria-hidden="true" />
       </div>
@@ -408,7 +409,7 @@ function Itinerary({
         <PillButton href="#what-youll-do" onClick={openDetails}>See full details</PillButton>
       </div>
       <DetailsDialog open={detailsOpen} onClose={closeDetails} onOpenDay={openDay} days={days} price={price} daysCount={daysCount} />
-      <DayDialog day={dayView} days={days} onClose={closeDay} />
+      <DayDialog day={dayView} days={days} onClose={closeDay} isDayTour={daysCount === 1} />
       <PhotoTour open={photo !== null} start={photo} onClose={closePhoto} photos={tourPhotos} title={title} />
     </section>
   )
@@ -1011,29 +1012,33 @@ export default function PackageDetails({ slug = 'discovery' }: { slug?: string }
             </section>
             <hr />
 
-            <section className="pd-stays" aria-labelledby="pd-stays-title">
-              <h2 className="pd__h3" id="pd-stays-title">Where you’ll stay</h2>
-              <Reveal>
-                <ul className="pd-stays__list">
-                  {pkg.stays.map((st, i) => (
-                    <li key={`${st.name}-${i}`} style={{ '--i': i } as CSSProperties}>
-                      <button type="button" className="pd-stays__card" onClick={() => setStay(i)} aria-haspopup="dialog">
-                        <img src={st.img} alt="" loading="lazy" />
-                        <span className="pd-stays__info">
-                          <strong>{st.name}</strong>
-                          <span className="pd-stays__note">{st.note}</span>
-                          <span className="pd-stays__meta">
-                            <b>{st.place}</b> · {st.nights}
-                          </span>
-                        </span>
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              </Reveal>
-              <StayDialog index={stay} stays={pkg.stays} onSelect={setStay} onClose={closeStay} />
-            </section>
-            <hr />
+            {pkg.days > 1 && pkg.stays.length > 0 && (
+              <>
+                <section className="pd-stays" aria-labelledby="pd-stays-title">
+                  <h2 className="pd__h3" id="pd-stays-title">Where you’ll stay</h2>
+                  <Reveal>
+                    <ul className="pd-stays__list">
+                      {pkg.stays.map((st, i) => (
+                        <li key={`${st.name}-${i}`} style={{ '--i': i } as CSSProperties}>
+                          <button type="button" className="pd-stays__card" onClick={() => setStay(i)} aria-haspopup="dialog">
+                            <img src={st.img} alt="" loading="lazy" />
+                            <span className="pd-stays__info">
+                              <strong>{st.name}</strong>
+                              <span className="pd-stays__note">{st.note}</span>
+                              <span className="pd-stays__meta">
+                                <b>{st.place}</b> · {st.nights}
+                              </span>
+                            </span>
+                          </button>
+                        </li>
+                      ))}
+                    </ul>
+                  </Reveal>
+                  <StayDialog index={stay} stays={pkg.stays} onSelect={setStay} onClose={closeStay} />
+                </section>
+                <hr />
+              </>
+            )}
 
             <TourLeaders leaders={pkg.leaders} />
           </div>

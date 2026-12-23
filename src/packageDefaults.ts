@@ -10,7 +10,7 @@ export type PackageStay = {
   details: string
 }
 
-export type GoodToKnowIcon = 'group' | 'activity' | 'weather' | 'packing' | 'accessibility'
+export type GoodToKnowIcon = 'group' | 'activity' | 'weather' | 'packing' | 'accessibility' | 'location'
 
 export type PackageGoodToKnow = {
   title: string
@@ -94,6 +94,8 @@ export const GOOD_TO_KNOW_ICONS: Record<GoodToKnowIcon, string> = {
     'M8 7V5.5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2V7M6 7h12a1.5 1.5 0 0 1 1.5 1.5V19a1.5 1.5 0 0 1-1.5 1.5H6A1.5 1.5 0 0 1 4.5 19V8.5A1.5 1.5 0 0 1 6 7ZM4.5 12.5h15M9.5 12.5V15M14.5 12.5V15',
   accessibility:
     'M12 3.5a1.75 1.75 0 1 1 0 3.5 1.75 1.75 0 0 1 0-3.5ZM5 9l7 1 7-1M12 10v4.5M12 14.5l-3 6M12 14.5l3 6',
+  location:
+    'M12 21s-6.5-5.6-6.5-10.5a6.5 6.5 0 1 1 13 0C18.5 15.4 12 21 12 21ZM12 13a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z',
 }
 
 /** The hosts and guides on our Airbnb experience page, shown as a switcher on every package. */
@@ -482,12 +484,12 @@ export const DEFAULT_KULEN_MEKONG_DETAILS: Omit<PackageDetailsData, 'slug' | 'ti
 }
 
 export const DEFAULT_ANGKOR_SUNRISE_DETAILS: Omit<PackageDetailsData, 'slug' | 'title' | 'price' | 'priceNumber' | 'dates' | 'days' | 'image'> = {
-  durationLabel: '1 day · 6 hours',
+  durationLabel: 'Around 6 hours',
   groupSize: 'Up to 8 guests',
-  activityLevel: 'Light',
-  bookingNote: 'No payment now. We confirm availability first.',
+  activityLevel: 'Light · Beginner',
+  bookingNote: 'Free cancellation up to 1 day before start time.',
   overview:
-    'Catch the sunrise over Angkor Wat on a personalised tuk-tuk tour from Siem Reap. Your local guide picks you up from your hotel at 5:00 AM, leads you through Angkor Wat, pauses for coffee at a local cafe, then continues to Ta Prohm, the Victory Gate of Angkor Thom, Preah Palilay and Bayon before returning around 11:00 AM.',
+    'Angkor Wat’s 12th-century silhouette rising against a pink-streaked sky is one of the world’s great sights. We’ll have you at the moat’s edge to watch it happen. Please note that this is weather dependent but an early start is always a great way to avoid heat and crowds. On this 6-hour tuk-tuk tour, you’ll move from Angkor Wat to Ta Prohm’s fig-strangled ruins before finishing at Bayon’s stone-faced towers. Hotel pickup at 5:00 AM is included. Entrance tickets and food are not.',
   gallery: [
     { src: images.angkorSunriseTour.sunrise, alt: 'Sunrise behind Angkor Wat reflected in the lotus pond' },
     { src: images.angkorSunriseTour.monks, alt: 'Monks walking towards Angkor Wat' },
@@ -495,43 +497,42 @@ export const DEFAULT_ANGKOR_SUNRISE_DETAILS: Omit<PackageDetailsData, 'slug' | '
     { src: images.angkorSunriseTour.aerial, alt: 'Aerial view of Angkor Archaeological Park at dawn' },
     { src: images.angkorSunriseTour.forestTemple, alt: 'Temple in the forest near Angkor Thom' },
   ],
-  included: ['Hotel pick-up & drop-off in Siem Reap', 'Tuk-tuk transport & public transit fares', 'Local guide throughout the morning'],
-  notIncluded: ['Angkor Archaeological Park entrance tickets', 'Food & drinks', 'Tips & personal expenses', 'Travel insurance'],
-  stays: [
-    {
-      img: images.angkorSunriseTour.aerial,
-      name: 'No overnight stay',
-      place: 'Siem Reap',
-      nights: '5:00 – 11:00 AM',
-      note: 'Hotel pick-up and drop-off are included; you are back by 11:00 AM.',
-      details:
-        'This is a sunrise day tour with no overnight accommodation. We pick you up from your Siem Reap hotel at 5:00 AM and drop you back after the tour around 11:00 AM. Please share your accommodation details after booking so we can arrange the pick-up.',
-    },
+  included: [
+    'Hotel pick-up & drop-off in Siem Reap',
+    'Public transit fares & tuk-tuk transport',
+    'Hosted in English by a local guide',
   ],
+  notIncluded: ['Angkor Archaeological Park entrance tickets', 'Food & drinks', 'Tips & personal expenses', 'Travel insurance'],
+  stays: [],
   goodToKnow: [
     {
       title: 'Group size',
-      text: 'Private groups of up to 8 guests. Discounts: 30% off for 3+, 35% for 4–5, 45% for 6 and 50% for 7–8 guests.',
+      text: 'Guests ages 18 and up can attend, up to 8 guests total. Private groups welcome. Discounts: 30% off for 3+, 35% for 4–5, 45% for 6 and 50% for 7–8 guests.',
       iconKey: 'group',
     },
     {
       title: 'Activity level',
-      text: 'Light and beginner-friendly. Early 5:00 AM start, walking on uneven temple paths and some steps.',
+      text: 'The activity level for this experience is light and the skill level is beginner. Early 5:00 AM start, walking on uneven temple paths and some steps.',
       iconKey: 'activity',
     },
     {
-      title: 'Tickets & meals',
-      text: 'Angkor entrance tickets, food and drinks are not included. Bring a packed breakfast or grab something at the coffee stop.',
+      title: 'Where we’ll meet',
+      text: 'We offer hotel pick-up and drop-off in Krong Siem Reap, Siem Reap Province. After booking, share your accommodation details; we reach out 24 hours before the tour.',
+      iconKey: 'location',
+    },
+    {
+      title: 'What to bring',
+      text: 'Sunscreen, hat, bug spray, raincoat if the weather is gloomy, and a packed breakfast.',
       iconKey: 'packing',
     },
     {
       title: 'Weather & cancellation',
-      text: 'Sunrise is weather dependent. Free cancellation at least 1 day before the start time for a full refund.',
+      text: 'Sunrise is weather dependent. Cancel at least 1 day before the start time for a full refund.',
       iconKey: 'weather',
     },
     {
       title: 'Accessibility',
-      text: 'Step-free bathroom available. Guests aged 18 and up can attend; message us for any accessibility needs.',
+      text: 'Step-free bathroom available.',
       iconKey: 'accessibility',
     },
   ],
@@ -551,7 +552,7 @@ export const DEFAULT_ANGKOR_SUNRISE_DETAILS: Omit<PackageDetailsData, 'slug' | '
       eyebrow: 'Trip highlight',
       alt: 'Sunrise behind Angkor Wat reflected in the lotus pond',
       title: 'Angkor Wat sunrise',
-      text: 'Hotel pick-up at 5:00 AM, then watch the first light over the towers of Angkor Wat from the lotus pond',
+      text: 'Hotel pick-up at 5:00 AM, then watch the first light over the towers of Angkor Wat from the moat’s edge',
     },
     {
       img: images.angkorSunriseTour.explore,
@@ -571,16 +572,73 @@ export const DEFAULT_ANGKOR_SUNRISE_DETAILS: Omit<PackageDetailsData, 'slug' | '
   itineraryIntroImg: images.angkorSunriseTour.monks,
   itineraryDays: [
     {
+      layout: 'h',
+      img: images.angkorSunriseTour.cover,
+      place: 'Begin with a pick up',
+      text: 'We’ll pick you up from your hotel at 5:00 AM.',
+      details: 'We’ll pick you up from your hotel at 5:00 AM.',
+    },
+    {
+      layout: 'w',
+      img: images.angkorSunriseTour.sunrise,
+      place: 'Witness sunrise',
+      text: 'Relax by the moat of Angkor Wat as we wait for the sunrise.',
+      details: 'Relax by the moat of Angkor Wat as we wait for the sunrise. Please note that the sunrise is weather dependent.',
+    },
+    {
       layout: 'v',
       img: images.angkorSunriseTour.explore,
-      img2: images.angkorSunriseTour.monks,
-      place: 'Angkor Wat Sunrise & Temples by Tuk Tuk',
-      text: 'Hotel pick-up at 5:00 AM, sunrise at Angkor Wat, then Ta Prohm, Angkor Thom, Preah Palilay and Bayon by tuk-tuk.',
+      img2: images.blogGuide.angkorWat,
+      place: 'Explore Angkor Wat',
+      text: 'Explore the highlights of this stunning 12th-century temple.',
+      details: 'Explore the highlights of this stunning 12th-century temple.',
+    },
+    {
+      layout: 'h',
+      img: images.angkorSunriseTour.monks,
+      place: 'Coffee break',
+      text: 'Take a quick stop at a local cafe run by a woman from this area.',
+      details: 'Take a quick stop at a local cafe run by a woman from this area.',
+    },
+    {
+      layout: 'w',
+      img: images.blogGuide.taProhm,
+      place: 'Discover Ta Prohm temple',
+      text: 'Visit Ta Prohm, renowned for its entwined tree roots and Tomb Raider film scenes.',
+      details: 'Visit Ta Prohm, renowned for its entwined tree roots and Tomb Raider film scenes.',
+    },
+    {
+      layout: 'h',
+      img: images.angkorSunriseTour.forestTemple,
+      place: 'Explore Angkor Thom',
+      text: 'Enter Angkor Thom via the Victory Gate toward Preah Palilay and Bayon Temple.',
       details:
-        'Start with a 5:00 AM pick-up from your Siem Reap hotel. Relax by the moat of Angkor Wat as the sun rises (weather dependent), then explore the highlights of this 12th-century temple. Take a quick coffee break at a local cafe run by a woman from the area before visiting Ta Prohm, known for its entwined tree roots and Tomb Raider scenes. Continue to the Angkor Thom complex through the Victory Gate, explore the quieter Preah Palilay if time and energy allow, and finish at Bayon Temple with its serene stone faces and detailed bas-reliefs. Then enjoy a cool tuk-tuk ride back to your hotel around 11:00 AM. Meals: breakfast not included · Transport: tuk-tuk · Accommodation: not included.',
+        'We’ll then continue to the Angkor Thom Complex, starting at the Victory Gate, possibly exploring Preah Palilay if time and energy allow, and concluding our tour at the impressive Bayon Temple.',
+    },
+    {
+      layout: 'h',
+      img: images.angkorSunriseTour.aerial,
+      place: 'Discover Preah Palilay',
+      text: 'Preah Palilay is a charming, less-visited temple within the Angkor Archaeological Park.',
+      details: 'Preah Palilay is a charming, less-visited temple within the Angkor Archaeological Park.',
+    },
+    {
+      layout: 'w',
+      img: images.blogGuide.bayon,
+      place: 'Walk through Bayon temple',
+      text: 'Bayon Temple stands out for its serene stone faces gazing over Angkor Thom.',
+      details:
+        'Bayon Temple stands out for its serene stone faces, each gazing over Angkor Thom. Known for its detailed bas-reliefs, this iconic temple merges art with mysticism in the heart of ancient Cambodia.',
+    },
+    {
+      layout: 'h',
+      img: images.angkorSunriseTour.cover,
+      place: 'End of the ride',
+      text: 'Enjoy a cool breeze ride back to the hotel from Angkor Archaeological Park.',
+      details: 'Enjoy a cool breeze ride back to the hotel from Angkor Archaeological Park.',
     },
   ],
-  bookingDepartures: ['Daily — 5:00 AM hotel pickup', 'Other dates in 2026–27', 'A private group booking'],
+  bookingDepartures: ['Daily — 5:00 – 11:00 AM', 'Other dates in 2026–27', 'A private group booking'],
   bookingRooms: ['No room needed (day tour)', 'Not sure yet'],
 }
 
