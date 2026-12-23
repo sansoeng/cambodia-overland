@@ -169,6 +169,117 @@ function TeamList() {
 }
 
 /**
+ * Casa Momo-style founder section: right-column 4:5 portrait that smoothly zooms in (scale 0.88 → 1.0),
+ * gently un-rounds its corners and parallaxes inside its frame as you scroll, followed by a calm
+ * two-column bio row aligned to the same 44% / 1fr grid as "Our story" above it.
+ */
+function FounderSection() {
+  const section = useRef<HTMLElement>(null)
+  const frame = useRef<HTMLDivElement>(null)
+  const img = useRef<HTMLImageElement>(null)
+
+  useLayoutEffect(() => {
+    const el = section.current
+    const box = frame.current
+    const photo = img.current
+    if (!el || !box || !photo) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
+    const ctx = gsap.context(() => {
+      // Zoom-in & corner un-rounding as the portrait scrolls into focus.
+      gsap.fromTo(
+        box,
+        { scale: 0.88, borderRadius: 48, transformOrigin: '50% 45%' },
+        {
+          scale: 1,
+          borderRadius: 12,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: box,
+            start: 'top 95%',
+            end: 'center 42%',
+            scrub: true,
+          },
+        },
+      )
+      // Gentle exit dim once the portrait scrolls past the middle of the viewport.
+      gsap.fromTo(
+        box,
+        { opacity: 1 },
+        {
+          opacity: 0.72,
+          ease: 'none',
+          immediateRender: false,
+          scrollTrigger: {
+            trigger: box,
+            start: 'center 32%',
+            end: 'bottom top',
+            scrub: true,
+          },
+        },
+      )
+      // Continuous vertical inner parallax across the full scroll pass.
+      gsap.fromTo(
+        photo,
+        { yPercent: -8 },
+        {
+          yPercent: 8,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: box,
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: true,
+          },
+        },
+      )
+    }, el)
+    return () => ctx.revert()
+  }, [])
+
+  return (
+    <section className="ab__founder" ref={section} aria-labelledby="ab-founder-title">
+      {founder.image ? (
+        <div className="ab__founder-media-wrap">
+          <div className="ab__founder-media" ref={frame}>
+            <img ref={img} src={founder.image} alt={`${founder.fullName || founder.name}, ${founder.role}`} loading="lazy" />
+          </div>
+        </div>
+      ) : null}
+
+      <Reveal className="ab__founder-intro">
+        <p className="eyebrow">{founder.eyebrow}</p>
+        <h2 id="ab-founder-title">{founder.name}</h2>
+      </Reveal>
+
+      <Reveal className="ab__founder-copy" delay={100}>
+        <p className="ab__founder-bio">{founder.bio}</p>
+        <blockquote className="ab__founder-quote">
+          <p>{founderMessage.title}</p>
+          {founderMessage.text ? <span>{founderMessage.text}</span> : null}
+        </blockquote>
+        {featuredNews.length ? (
+          <div className="ab__founder-press">
+            <p className="eyebrow">Featured in</p>
+            <ul>
+              {featuredNews.map((item, i) => (
+                <li key={item.url || i}>
+                  <a href={item.url} target="_blank" rel="noopener noreferrer">
+                    <span className="ab__founder-press-src">{item.source}</span>
+                    <strong>{item.title}</strong>
+                    <span className="ab__founder-press-arrow" aria-hidden="true">↗</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ) : null}
+      </Reveal>
+    </section>
+  )
+}
+
+/**
  * #/about — built from the home page's language: scroll-reveal story, numbers, meet the team, pinned values,
  * travel-with-integrity highlight and plan-a-trip.
  */
@@ -194,42 +305,7 @@ export default function AboutPage() {
           </div>
         </section>
 
-        <section className="ab__founder" aria-labelledby="ab-founder-title">
-          <Reveal className="ab__founder-intro">
-            <p className="eyebrow">{founder.eyebrow}</p>
-            <h2 id="ab-founder-title">{founder.name}</h2>
-            <p className="ab__founder-role">{founder.fullName ? `${founder.fullName} · ${founder.role}` : founder.role}</p>
-          </Reveal>
-          {founder.image ? (
-            <Reveal className="ab__founder-media" delay={80}>
-              <img src={founder.image} alt={`${founder.fullName || founder.name}, ${founder.role}`} loading="lazy" />
-            </Reveal>
-          ) : null}
-          <Reveal className="ab__founder-copy" delay={160}>
-            <p className="ab__founder-bio">{founder.bio}</p>
-            <blockquote className="ab__founder-quote">
-              <p>{founderMessage.title}</p>
-              {founderMessage.text ? <span>{founderMessage.text}</span> : null}
-              {founderMessage.signature ? <cite>{founderMessage.signature}</cite> : null}
-            </blockquote>
-            {featuredNews.length ? (
-              <div className="ab__founder-press">
-                <p className="eyebrow">Featured in</p>
-                <ul>
-                  {featuredNews.map((item, i) => (
-                    <li key={item.url || i}>
-                      <a href={item.url} target="_blank" rel="noopener noreferrer">
-                        <span>{item.source}</span>
-                        <strong>{item.title}</strong>
-                        <span aria-hidden="true">↗</span>
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ) : null}
-          </Reveal>
-        </section>
+        <FounderSection />
 
         <Reveal className="ab__stats">
           {stats.map((s, i) => (

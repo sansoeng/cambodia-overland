@@ -1000,10 +1000,7 @@ export default function PackageDetails({ slug = 'discovery' }: { slug?: string }
 
           <aside className="pd__book">
             {slug === 'angkor-sunrise' && (
-              <div className="pd__deal">
-                <strong>Group discount · up to 50% off</strong>
-                <span>3+: 30% · 4–5: 35% · 6: 45% · 7–8: 50%</span>
-              </div>
+              <p className="pd__deal">Save 30–50% for groups of 3+</p>
             )}
             <div className="pd__price">
               <div>
