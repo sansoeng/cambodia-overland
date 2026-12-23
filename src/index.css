@@ -251,7 +251,7 @@ html.lenis { scroll-behavior: auto; }
 
 .about { min-height: calc(466 * var(--u)); padding: calc(84 * var(--u)) 5.8%; display: grid; grid-template-columns: 44% 1fr; gap: 24px; }
 .eyebrow { margin: 0 0 16px; font-size: var(--fs-subtext); color: var(--color-grey); }
-.about h2 { max-width: 880px; margin: 0; font-family: var(--font-medium); font-size: var(--fs-about); font-weight: var(--fw-title); line-height: 1.2; letter-spacing: -.015em; }
+.about h2 { max-width: 620px; margin: 0; font-family: var(--font-medium); font-size: var(--fs-about); font-weight: var(--fw-title); line-height: 1.2; letter-spacing: -.015em; }
 .reveal-word { display: inline; }
 .about__btn { margin-top: 44px; }
 
