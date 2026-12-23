@@ -19,7 +19,7 @@ import { Reveal, StickyFeatures, usePinRefresh, useSquircles } from './motion'
 import SiteNav from './SiteNav'
 import { CarouselArrows, Footer, PillButton } from './sections'
 import { images } from './siteImages'
-import { lockScroll, scrollToTarget } from './smooth'
+import { lockScroll } from './smooth'
 import Reviews from './Reviews'
 import RouteMap from './RouteMap'
 import Faq from './Faq'
@@ -591,133 +591,39 @@ function PhotoTour({
   )
 }
 
-function StoryHero({
-  img,
-  alt,
-  eyebrow,
-  titleLines,
-  onExplore,
-  onOpenGallery,
+function Gallery({
+  gallery,
+  tourPhotos,
+  title,
 }: {
-  img: string
-  alt: string
-  eyebrow: string
-  titleLines: string[]
-  onExplore: () => void
-  onOpenGallery: () => void
+  gallery: PhotoEntry[]
+  tourPhotos: PhotoEntry[]
+  title: string
 }) {
-  const heroRef = useRef<HTMLElement>(null)
-  const mediaRef = useRef<HTMLDivElement>(null)
-  const scrimRef = useRef<HTMLDivElement>(null)
-  const slotRef = useRef<HTMLDivElement>(null)
-  const plainTitle = titleLines.join(' ')
-
-  useLayoutEffect(() => {
-    const hero = heroRef.current
-    const media = mediaRef.current
-    const scrim = scrimRef.current
-    const slot = slotRef.current
-    if (!hero || !media || !slot) return
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-
-    const mm = gsap.matchMedia(hero)
-    mm.add('(min-width: 768px)', () => {
-      const target = () => {
-        const h = hero.getBoundingClientRect()
-        const s = slot.getBoundingClientRect()
-        return {
-          x: s.left - h.left,
-          y: s.top - h.top,
-          width: s.width,
-          height: s.height,
-        }
-      }
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: hero,
-          pin: true,
-          scrub: true,
-          start: 'top top',
-          end: '+=150%',
-          invalidateOnRefresh: true,
-        },
-      })
-      tl.fromTo(
-        media,
-        { x: 0, y: 0, width: () => hero.clientWidth, height: () => hero.clientHeight },
-        {
-          x: () => target().x,
-          y: () => target().y,
-          width: () => target().width,
-          height: () => target().height,
-          ease: 'none',
-          duration: 1,
-        },
-        0,
-      )
-      if (scrim) {
-        tl.to(scrim, { opacity: 0, ease: 'none', duration: 0.85 }, 0)
-      }
-    })
-
-    return () => mm.revert()
-  }, [img])
-
+  const [tour, setTour] = useState<number | null>(null)
+  const closeTour = useCallback(() => setTour(null), [])
+  const imgs = gallery.slice(0, 3)
+  const indexOf = (src: string) => Math.max(0, tourPhotos.findIndex((p) => p.src === src))
   return (
-    <section className="pd-hero" ref={heroRef} aria-label={plainTitle}>
-      <div
-        className="pd-hero__media"
-        ref={mediaRef}
-        role="button"
-        tabIndex={0}
-        aria-label={`Open gallery for ${plainTitle}`}
-        onClick={onOpenGallery}
-        onKeyDown={(e) => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault()
-            onOpenGallery()
-          }
-        }}
-      >
-        <img src={img} alt={alt} draggable={false} />
-        <div className="pd-hero__scrim" ref={scrimRef} aria-hidden="true" />
+    <div className="pd__gwrap">
+      <div className="pd__gallery">
+        {imgs.map((img, i) => (
+          <button
+            key={`${img.src}-${i}`}
+            type="button"
+            className={`pd__gbtn is-${i + 1}`}
+            onClick={() => setTour(indexOf(img.src))}
+            aria-label={`Photo ${i + 1} of ${tourPhotos.length}, opens gallery`}
+          >
+            <img src={img.src} alt={img.alt} draggable={false} />
+          </button>
+        ))}
+        <button type="button" className="pd__allphotos" onClick={() => setTour(0)} aria-label="Open media gallery">
+          <StackIcon />
+        </button>
       </div>
-
-      <div className="pd-hero__content">
-        <div className="pd-hero__stack">
-          <div className="pd-hero__slot" ref={slotRef} aria-hidden="true" />
-          <p className="pd-hero__eyebrow">{eyebrow}</p>
-          <h1 className="pd-hero__title">
-            {titleLines.map((line, i) => (
-              <Fragment key={i}>
-                {i > 0 && <br />}
-                {line}
-              </Fragment>
-            ))}
-          </h1>
-          <div className="pd-hero__cta-wrap">
-            <button type="button" className="pd-hero__cta" onClick={onExplore}>
-              <span className="pd-hero__cta-mask">
-                <span className="pd-hero__cta-text">
-                  <span>Explore journey</span>
-                  <span aria-hidden="true">Explore journey</span>
-                </span>
-              </span>
-              <span className="pd-hero__cta-icon" aria-hidden="true">
-                <span className="pd-hero__cta-arrows">
-                  <svg viewBox="0 0 12 12" width="12" height="12" fill="none">
-                    <path d="M6 2v8M2.5 6.5 6 10l3.5-3.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                  <svg viewBox="0 0 12 12" width="12" height="12" fill="none">
-                    <path d="M6 2v8M2.5 6.5 6 10l3.5-3.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                </span>
-              </span>
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
+      <PhotoTour open={tour !== null} start={tour} onClose={closeTour} photos={tourPhotos} title={title} />
+    </div>
   )
 }
 
@@ -929,13 +835,10 @@ function TourLeaders({ leaders }: { leaders: PackageLeader[] }) {
 
 export default function PackageDetails({ slug = 'discovery' }: { slug?: string }) {
   const rootRef = useRef<HTMLDivElement>(null)
-  const overviewRef = useRef<HTMLDivElement>(null)
   useSquircles(rootRef)
   usePinRefresh()
   const [stay, setStay] = useState<number | null>(null)
   const closeStay = useCallback(() => setStay(null), [])
-  const [heroTour, setHeroTour] = useState<number | null>(null)
-  const closeHeroTour = useCallback(() => setHeroTour(null), [])
   const [detailTab, setDetailTab] = useState<'know' | 'included' | 'excluded'>('know')
 
   const raw = tourRecordsBySlug[slug] ?? tourRecordsBySlug.discovery ?? Object.values(tourRecordsBySlug)[0]
@@ -985,11 +888,6 @@ export default function PackageDetails({ slug = 'discovery' }: { slug?: string }
   }
 
   const titleLines = pkg.title.split('\n')
-  const heroPhoto = pkg.gallery[0] ?? { src: pkg.image, alt: titleLines.join(' ') }
-  const heroEyebrow = typeof raw?.type === 'string' && raw.type.trim() ? raw.type.trim() : pkg.durationLabel
-  const scrollToOverview = () => {
-    if (overviewRef.current) scrollToTarget(overviewRef.current)
-  }
 
   return (
     <BookingProvider
@@ -1006,19 +904,17 @@ export default function PackageDetails({ slug = 'discovery' }: { slug?: string }
       rooms={pkg.bookingRooms}
     >
       <div className="pd" ref={rootRef} data-bg-root>
-        <SiteNav tone="light" />
+        <SiteNav tone="dark" />
 
-        <StoryHero
-          img={heroPhoto.src}
-          alt={heroPhoto.alt || titleLines.join(' ')}
-          eyebrow={heroEyebrow}
-          titleLines={titleLines}
-          onExplore={scrollToOverview}
-          onOpenGallery={() => setHeroTour(0)}
-        />
-        <PhotoTour open={heroTour !== null} start={heroTour} onClose={closeHeroTour} photos={tourPhotos} title={pkg.title} />
-
-        <div className="pd__facts-band" id="pd-overview" ref={overviewRef}>
+        <header className="pd__head">
+          <h1>
+            {titleLines.map((line, i) => (
+              <Fragment key={i}>
+                {i > 0 && <br />}
+                {line}
+              </Fragment>
+            ))}
+          </h1>
           <dl className="pd__facts">
             {tripFacts.map(([label, value, icon]) => (
               <div className="pd__fact" key={label}>
@@ -1036,7 +932,9 @@ export default function PackageDetails({ slug = 'discovery' }: { slug?: string }
               </div>
             ))}
           </dl>
-        </div>
+        </header>
+
+        <Gallery gallery={pkg.gallery.map((g, i) => ({ src: g.src, alt: g.alt || `Photo ${i + 1}` }))} tourPhotos={tourPhotos} title={pkg.title} />
 
         <div className="pd__body">
           <div className="pd__main">
