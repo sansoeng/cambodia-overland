@@ -839,6 +839,7 @@ export default function PackageDetails({ slug = 'discovery' }: { slug?: string }
   usePinRefresh()
   const [stay, setStay] = useState<number | null>(null)
   const closeStay = useCallback(() => setStay(null), [])
+  const [detailTab, setDetailTab] = useState<'know' | 'included' | 'excluded'>('know')
 
   const raw = tourRecordsBySlug[slug] ?? tourRecordsBySlug.discovery ?? Object.values(tourRecordsBySlug)[0]
   const pkg = mergePackageDetails(raw, slug)
@@ -864,10 +865,27 @@ export default function PackageDetails({ slug = 'discovery' }: { slug?: string }
     ['Activity level', pkg.activityLevel, 'M3 19.5 9.5 8l3.5 6 2-3.5 6 9H3ZM8 11l1.5 1.5L11 11'],
   ] as const
 
-  const inclusions = [
-    { title: 'What’s included', items: pkg.included, no: false },
-    { title: 'Not included', items: pkg.notIncluded, no: true },
+  const detailTabs = [
+    { id: 'know' as const, label: 'Good to know' },
+    { id: 'included' as const, label: 'What’s included' },
+    { id: 'excluded' as const, label: 'Not included' },
   ]
+
+  const onDetailTabKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    const idx = detailTabs.findIndex((t) => t.id === detailTab)
+    let next = -1
+    if (e.key === 'ArrowRight') next = (idx + 1) % detailTabs.length
+    else if (e.key === 'ArrowLeft') next = (idx - 1 + detailTabs.length) % detailTabs.length
+    else if (e.key === 'Home') next = 0
+    else if (e.key === 'End') next = detailTabs.length - 1
+    if (next >= 0) {
+      e.preventDefault()
+      const id = detailTabs[next].id
+      setDetailTab(id)
+      const btn = document.getElementById(`pd-tab-${id}`)
+      btn?.focus()
+    }
+  }
 
   const titleLines = pkg.title.split('\n')
 
@@ -924,26 +942,73 @@ export default function PackageDetails({ slug = 'discovery' }: { slug?: string }
             <p className="pd__lead">{pkg.overview}</p>
 
             <hr />
-            <div className="pd__incl">
-              {inclusions.map(({ title, items, no }) => (
-                <div key={title}>
-                  <h2 className="pd__h3">{title}</h2>
-                  <Reveal>
-                    <ul className={`pd__list${no ? ' is-no' : ''}`}>
-                      {items.map((t, i) => (
-                        <li key={`${t}-${i}`} style={{ '--i': i } as CSSProperties}>
-                          <svg className="pd__check" viewBox="0 0 28 28" width={28} height={28} aria-hidden="true">
-                            <circle cx="14" cy="14" r="13" pathLength={1} />
-                            <path d={no ? 'M10.5 10.5l7 7M17.5 10.5l-7 7' : 'M9 14.5l3.2 3.2L19 11'} pathLength={1} />
-                          </svg>
-                          {t}
-                        </li>
-                      ))}
-                    </ul>
-                  </Reveal>
-                </div>
-              ))}
-            </div>
+            <section className="pd-tabs" aria-label="Trip details">
+              <div className="pd-tabs__list" role="tablist" aria-label="Trip details" onKeyDown={onDetailTabKeyDown}>
+                {detailTabs.map((tab) => {
+                  const active = detailTab === tab.id
+                  return (
+                    <button
+                      key={tab.id}
+                      id={`pd-tab-${tab.id}`}
+                      type="button"
+                      role="tab"
+                      aria-selected={active}
+                      aria-controls={`pd-panel-${tab.id}`}
+                      tabIndex={active ? 0 : -1}
+                      className={`pd-tabs__tab${active ? ' is-active' : ''}`}
+                      onClick={() => setDetailTab(tab.id)}
+                    >
+                      {tab.label}
+                    </button>
+                  )
+                })}
+              </div>
+
+              <div
+                id={`pd-panel-${detailTab}`}
+                role="tabpanel"
+                aria-labelledby={`pd-tab-${detailTab}`}
+                className="pd-tabs__panel"
+                key={detailTab}
+              >
+                {detailTab === 'know' ? (
+                  <ul className="pd-know__grid">
+                    {pkg.goodToKnow.map((g, i) => (
+                      <li key={`${g.title}-${i}`} style={{ '--i': i } as CSSProperties}>
+                        <svg viewBox="0 0 24 24" width={28} height={28} aria-hidden="true">
+                          <path
+                            d={GOOD_TO_KNOW_ICONS[g.iconKey] ?? GOOD_TO_KNOW_ICONS.group}
+                            pathLength={1}
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="1.4"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          />
+                        </svg>
+                        <h3>{g.title}</h3>
+                        <p>{g.text}</p>
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <ul className={`pd__list${detailTab === 'excluded' ? ' is-no' : ''}`}>
+                    {(detailTab === 'included' ? pkg.included : pkg.notIncluded).map((t, i) => (
+                      <li key={`${t}-${i}`} style={{ '--i': i } as CSSProperties}>
+                        <svg className="pd__check" viewBox="0 0 28 28" width={28} height={28} aria-hidden="true">
+                          <circle cx="14" cy="14" r="13" pathLength={1} />
+                          <path
+                            d={detailTab === 'excluded' ? 'M10.5 10.5l7 7M17.5 10.5l-7 7' : 'M9 14.5l3.2 3.2L19 11'}
+                            pathLength={1}
+                          />
+                        </svg>
+                        {t}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            </section>
             <hr />
 
             <section className="pd-stays" aria-labelledby="pd-stays-title">
@@ -967,32 +1032,6 @@ export default function PackageDetails({ slug = 'discovery' }: { slug?: string }
                 </ul>
               </Reveal>
               <StayDialog index={stay} stays={pkg.stays} onSelect={setStay} onClose={closeStay} />
-            </section>
-            <hr />
-
-            <section className="pd-know" aria-labelledby="pd-know-title">
-              <h2 className="pd__h3" id="pd-know-title">Good to know</h2>
-              <Reveal>
-                <ul className="pd-know__grid">
-                  {pkg.goodToKnow.map((g, i) => (
-                    <li key={`${g.title}-${i}`} style={{ '--i': i } as CSSProperties}>
-                      <svg viewBox="0 0 24 24" width={28} height={28} aria-hidden="true">
-                        <path
-                          d={GOOD_TO_KNOW_ICONS[g.iconKey] ?? GOOD_TO_KNOW_ICONS.group}
-                          pathLength={1}
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="1.4"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        />
-                      </svg>
-                      <h3>{g.title}</h3>
-                      <p>{g.text}</p>
-                    </li>
-                  ))}
-                </ul>
-              </Reveal>
             </section>
             <hr />
 
