@@ -88,8 +88,12 @@ export function BookButton({ className = '', onBefore }: { className?: string; o
   return <PillButton href="#/package" className={className} onClick={onClick}>Book our tour now</PillButton>
 }
 
-type Field = 'name' | 'email'
-type Status = { kind: 'form' } | { kind: 'sending' } | { kind: 'sent'; name: string; email: string; viaEmail: boolean } | { kind: 'error' }
+type Field = 'name' | 'email' | 'phone'
+type Status =
+  | { kind: 'form' }
+  | { kind: 'sending' }
+  | { kind: 'sent'; name: string; email: string; phone: string; departure: string; guests: number; viaEmail: boolean }
+  | { kind: 'error' }
 
 function BookingDialog({
   open,
@@ -150,8 +154,9 @@ function BookingDialog({
     const next: Partial<Record<Field, string>> = {}
     if (!v('name')) next.name = 'Please tell us your name.'
     if (!/^\S+@\S+\.\S+$/.test(v('email'))) next.email = 'Please enter a valid email address.'
+    if (v('phone').replace(/\D/g, '').length < 7) next.phone = 'Please enter your phone or WhatsApp number.'
     setErrors(next)
-    const first = (['name', 'email'] as const).find((k) => next[k])
+    const first = (['name', 'email', 'phone'] as const).find((k) => next[k])
     if (first) {
       (form.elements.namedItem(first) as HTMLElement | null)?.focus()
       return
@@ -174,12 +179,12 @@ function BookingDialog({
     const details = {
       Trip: trip.name,
       [isDayTour ? 'Preferred date' : 'Departure']: departureValue,
-      Travellers: String(travellers),
+      Guests: String(travellers),
       ...(isDayTour ? {} : { Room: roomValue }),
       'Estimated total': totalLabel,
       Name: v('name'),
       Email: v('email'),
-      Phone: v('phone') || '—',
+      'Phone / WhatsApp': v('phone'),
       Message: v('message') || '—',
     }
     const subject = `Booking request: ${trip.name} — ${v('name')}`
@@ -207,7 +212,7 @@ function BookingDialog({
       })
       if (apiRes.ok) {
         await settle()
-        setStatus({ kind: 'sent', name: v('name'), email: v('email'), viaEmail: false })
+        setStatus({ kind: 'sent', name: v('name'), email: v('email'), phone: v('phone'), departure: departureValue, guests: travellers, viaEmail: false })
         form.reset()
         setTravellers(2)
         return
@@ -221,7 +226,7 @@ function BookingDialog({
       const body = Object.entries(details).map(([k, val]) => `${k}: ${val}`).join('\n')
       window.location.href = `mailto:${contact.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
       await settle()
-      setStatus({ kind: 'sent', name: v('name'), email: v('email'), viaEmail: true })
+      setStatus({ kind: 'sent', name: v('name'), email: v('email'), phone: v('phone'), departure: departureValue, guests: travellers, viaEmail: true })
       return
     }
 
@@ -234,7 +239,7 @@ function BookingDialog({
       const json = await res.json().catch(() => ({}))
       if (!res.ok || !json.success) throw new Error(json.message || `HTTP ${res.status}`)
       await settle()
-      setStatus({ kind: 'sent', name: v('name'), email: v('email'), viaEmail: false })
+      setStatus({ kind: 'sent', name: v('name'), email: v('email'), phone: v('phone'), departure: departureValue, guests: travellers, viaEmail: false })
       form.reset()
       setTravellers(2)
     } catch {
@@ -258,6 +263,10 @@ function BookingDialog({
   const finalTotal = rawTotal * (1 - discountRate)
   const unitFinal = trip.price * (1 - discountRate)
 
+  const formatDepartureOption = (d: string) =>
+    d.replace(/price based on \d+ adults?/i, `price based on ${travellers} ${travellers === 1 ? 'guest' : 'guests'}`)
+  const departureOptions = departures.map(formatDepartureOption)
+
   return createPortal(
     <div ref={rootRef} className={`pd-dlg bk${open ? ' is-open' : ''}`} inert={!open} onClick={onClose}>
       <div className="pd-dlg__panel bk__panel" role="dialog" aria-modal="true" aria-labelledby={`${uid}-title`} onClick={(e) => e.stopPropagation()}>
@@ -273,14 +282,17 @@ function BookingDialog({
                   <circle className="bk__check-ring" cx="44" cy="44" r="40" />
                   <path className="bk__check-tick" d="M28 45.5 38.5 56 61 33.5" />
                 </svg>
-                <h2 id={`${uid}-title`}>{status.viaEmail ? 'Almost done' : 'Booking request sent'}</h2>
-                <p className="bk__lead">We’ll get back to you as soon as possible, usually within one working day.</p>
+                <h2 id={`${uid}-title`}>{status.viaEmail ? 'Almost done' : 'Request sent'}</h2>
+                <p className="bk__lead">
+                  {status.departure} · {status.guests} {status.guests === 1 ? 'guest' : 'guests'}
+                </p>
                 {status.viaEmail ? (
-                  <p>Thank you, {status.name}. Your email app should have opened with your booking request filled in. Just press send.</p>
+                  <p>Press send in your email app to finish your request.</p>
                 ) : (
-                  <p>Thank you, {status.name}. We’ll reply to <strong>{status.email}</strong> to confirm availability for {trip.dates}. No payment is taken until you confirm.</p>
+                  <p>
+                    Thanks, {status.name}. We’ll reply to <strong>{status.email}</strong> or WhatsApp (<strong>{status.phone}</strong>) within 1 working day.
+                  </p>
                 )}
-                <p className="bk__small">Questions in the meantime? Email <a href={`mailto:${contact.email}`}>{contact.email}</a> or call us on <a href={contact.phoneHref}>{contact.phone}</a>.</p>
                 <button type="button" className="ct__again" onClick={onClose}>Back to the trip</button>
               </div>
             ) : (
@@ -302,7 +314,7 @@ function BookingDialog({
                   <img src={trip.img} alt="" />
                   <div>
                     <strong>{trip.dates}</strong>
-                    <span>{trip.length} · {trip.price > 0 ? `from ${money(trip.price)} per person` : 'price on request'}</span>
+                    <span>{trip.length} · {trip.price > 0 ? `from ${money(trip.price)} / guest` : 'price on request'}</span>
                   </div>
                 </div>
 
@@ -314,25 +326,26 @@ function BookingDialog({
                   </label>
                   <label className="ct__field" htmlFor={`${uid}-email`}>
                     <span>Email</span>
-                    <input {...field('email')} type="email" autoComplete="email" placeholder="you@example.com" />
+                    <input {...field('email')} type="email" autoComplete="email" placeholder="you@example.com" required />
                     {err('email')}
                   </label>
                   <label className="ct__field" htmlFor={`${uid}-phone`}>
-                    <span>Phone number <em>(optional)</em></span>
-                    <input id={`${uid}-phone`} name="phone" type="tel" autoComplete="tel" placeholder="+1 555 000 000" />
+                    <span>Phone / WhatsApp</span>
+                    <input {...field('phone')} type="tel" autoComplete="tel" placeholder="+855 12 345 678" required />
+                    {err('phone')}
                   </label>
                   <div className="ct__field" role="group" aria-labelledby={`${uid}-trav`}>
-                    <span id={`${uid}-trav`}>Travellers</span>
+                    <span id={`${uid}-trav`}>Guests</span>
                     <div className="bk__stepper">
-                      <button type="button" aria-label="Remove a traveller" disabled={travellers <= 1} onClick={() => setTravellers((n) => Math.max(1, n - 1))}>−</button>
-                      <output aria-live="polite">{travellers} {travellers === 1 ? 'traveller' : 'travellers'}</output>
-                      <button type="button" aria-label="Add a traveller" disabled={travellers >= MAX_TRAVELLERS} onClick={() => setTravellers((n) => Math.min(MAX_TRAVELLERS, n + 1))}>+</button>
+                      <button type="button" aria-label="Remove a guest" disabled={travellers <= 1} onClick={() => setTravellers((n) => Math.max(1, n - 1))}>−</button>
+                      <output aria-live="polite">{travellers} {travellers === 1 ? 'guest' : 'guests'}</output>
+                      <button type="button" aria-label="Add a guest" disabled={travellers >= MAX_TRAVELLERS} onClick={() => setTravellers((n) => Math.min(MAX_TRAVELLERS, n + 1))}>+</button>
                     </div>
                     {isSunrise && (
                       <span className={`bk__discount-hint${discountRate > 0 ? ' is-active' : ''}`} aria-live="polite">
                         {discountRate > 0
-                          ? `${Math.round(discountRate * 100)}% group discount applied (${money(unitFinal)} pp)`
-                          : '3+ travellers save 30–50%'}
+                          ? `${Math.round(discountRate * 100)}% group discount applied (${money(unitFinal)} / guest)`
+                          : '3+ guests save 30–50%'}
                       </span>
                     )}
                   </div>
@@ -345,8 +358,8 @@ function BookingDialog({
                     <>
                       <label className="ct__field ct__field--full" htmlFor={`${uid}-departure`}>
                         <span>Departure</span>
-                        <select id={`${uid}-departure`} name="departure" defaultValue={departures[0]}>
-                          {departures.map((d) => <option key={d}>{d}</option>)}
+                        <select id={`${uid}-departure`} name="departure" defaultValue={departureOptions[0]}>
+                          {departureOptions.map((d) => <option key={d} value={d}>{d}</option>)}
                         </select>
                       </label>
                       <label className="ct__field ct__field--full" htmlFor={`${uid}-room`}>
