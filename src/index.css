@@ -89,8 +89,8 @@
   --font-regular: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;   /* Paragraphs & body */
   --font-medium: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;    /* Titles, buttons, labels */
   --fw-body: 450;    /* Sturdy readable body (never light) */
-  --fw-ui: 550;      /* Labels, buttons, prices, badges */
-  --fw-title: 650;   /* Confident titles — bolder than 500, cleaner than 800 */
+  --fw-ui: 520;      /* Labels, buttons, prices, badges */
+  --fw-title: 580;   /* Balanced titles — crisp and refined, not overly bold */
 }
 
 /* ================================================================
@@ -102,7 +102,7 @@
    ================================================================ */
 :root {
   --fs-main-title: clamp(30px, 56 / 1440 * 100vw, 56px);    /* Hero headline, page titles, "A Day with" */
-  --fs-title: clamp(24px, 38 / 1440 * 100vw, 38px);         /* Section headings, big menu links */
+  --fs-title: clamp(26px, 44 / 1440 * 100vw, 44px);         /* Section headings, big menu links */
   --fs-micro: 12px;                                         /* Microcopy, badges, captions, helper notes */
   --fs-subtext: 14px;                                       /* Labels, tags, buttons, dates, footer titles */
   --fs-paragraph: clamp(15px, 16 / 1440 * 100vw, 16px);     /* Body copy, excerpts, footer links */
@@ -430,11 +430,11 @@ html.lenis { scroll-behavior: auto; }
 @media (prefers-reduced-motion: reduce) { .pd-tour, .pd-tour.is-open { transition: visibility 0s; } .pd-tour__scroll { animation: none; } }
 .pd__body { display: grid; grid-template-columns: minmax(0, 720px) minmax(320px, 470px); justify-content: space-between; gap: 48px; padding: calc(64 * var(--u)) var(--pad) calc(100 * var(--u)); align-items: start; }
 .pd__label { margin: 0 0 16px; font-size: var(--fs-subtext); }
-.pd__lead { margin: 0; width: 760px; max-width: 100%; font-family: var(--font-regular); font-weight: var(--fw-body); font-size: clamp(16px, 18 / 1440 * 100vw, 18px); line-height: 1.55; color: var(--color-primary); }
+.pd__lead { margin: 0; width: 100%; max-width: 100%; font-family: var(--font-regular); font-weight: var(--fw-body); font-size: clamp(15px, 16.5 / 1440 * 100vw, 17px); line-height: 1.52; color: var(--color-primary); }
 @media (min-width: 1440px) {
   .pd__body { grid-template-columns: minmax(0, 860px) minmax(320px, 470px); justify-content: space-between; }
   .pd__main { width: 100%; max-width: 860px; }
-  .pd__lead { width: 100%; max-width: 760px; }
+  .pd__lead { width: 100%; max-width: 100%; }
 }
 @media (max-width: 840px) {
   .pd__lead { width: 100%; max-width: 100%; }
