@@ -810,21 +810,24 @@ function TourLeaders({ leaders, teamNote }: { leaders: PackageLeader[]; teamNote
                 onClick={() => setActive(i)}
               >
                 <img src={item.img} alt="" />
+                <span>{item.name}</span>
               </button>
             ))}
           </div>
         )}
       </div>
       <div className="pd__guide">
-        <div className="pd__guide-card" key={leader.name}>
-          <div className="pd__avatar">
-            <img src={leader.img} alt={leader.name} />
-          </div>
-          <h3>{leader.name}</h3>
-          <p>{leader.role}</p>
+        <div className="pd__guide-media" key={`media-${leader.name}`}>
+          <img src={leader.img} alt={leader.name} />
         </div>
         <div className="pd__guide-bio" aria-live="polite">
-          <p key={leader.name} className="pd__guide-copy">{leader.bio}</p>
+          <div className="pd__guide-copy" key={leader.name}>
+            <div className="pd__guide-meta">
+              <h3>{leader.name}</h3>
+              <p className="pd__guide-role">{leader.role}</p>
+            </div>
+            <p className="pd__guide-text">{leader.bio}</p>
+          </div>
           {teamNote && <p className="pd__guide-team">{teamNote}</p>}
         </div>
       </div>
