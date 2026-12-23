@@ -940,7 +940,9 @@ export default function PackageDetails({ slug = 'discovery' }: { slug?: string }
         <div className="pd__body">
           <div className="pd__main">
             <p className="pd__label">Journey Overview</p>
-            <p className="pd__lead">{pkg.overview}</p>
+            {pkg.overview.split(/\n\s*\n/).map((para, i) => (
+              <p className="pd__lead" key={i}>{para.trim()}</p>
+            ))}
 
             <hr />
             <section className="pd-tabs" aria-label="Trip details">
