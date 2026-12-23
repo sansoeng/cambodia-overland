@@ -50,7 +50,7 @@ const wait = (ms: number) => new Promise((r) => setTimeout(r, ms))
 /* The loading animation shows for at least this long, so the hand-off to the check mark never flickers. */
 const MIN_LOADING_MS = 1200
 
-const BookingContext = createContext<() => void>(() => {})
+const BookingContext = createContext<(preselectedDeparture?: string) => void>(() => {})
 
 /** Provides `useBooking()` to the page and renders the booking dialog once. */
 export function BookingProvider({
@@ -65,12 +65,16 @@ export function BookingProvider({
   rooms?: string[]
 }) {
   const [open, setOpen] = useState(false)
-  const show = useCallback(() => setOpen(true), [])
+  const [preselected, setPreselected] = useState<string | undefined>(undefined)
+  const show = useCallback((dep?: string) => {
+    setPreselected(typeof dep === 'string' && dep.trim() ? dep.trim() : undefined)
+    setOpen(true)
+  }, [])
   const close = useCallback(() => setOpen(false), [])
   return (
     <BookingContext.Provider value={show}>
       {children}
-      <BookingDialog open={open} onClose={close} trip={trip} departures={departures} rooms={rooms} />
+      <BookingDialog open={open} onClose={close} trip={trip} departures={departures} rooms={rooms} preselected={preselected} />
     </BookingContext.Provider>
   )
 }
@@ -78,14 +82,24 @@ export function BookingProvider({
 export const useBooking = () => useContext(BookingContext)
 
 /** "Book our tour now" pill that opens the form. `onBefore` closes the dialog it sits in, if any. */
-export function BookButton({ className = '', onBefore }: { className?: string; onBefore?: () => void }) {
+export function BookButton({
+  className = '',
+  onBefore,
+  label = 'Book our tour now',
+  departure,
+}: {
+  className?: string
+  onBefore?: () => void
+  label?: string
+  departure?: string
+}) {
   const open = useBooking()
   const onClick = (e: MouseEvent) => {
     e.preventDefault()
     onBefore?.()
-    open()
+    open(departure)
   }
-  return <PillButton href="#/package" className={className} onClick={onClick}>Book our tour now</PillButton>
+  return <PillButton href="#/package" className={className} onClick={onClick}>{label}</PillButton>
 }
 
 type Field = 'name' | 'email' | 'phone'
@@ -101,12 +115,14 @@ function BookingDialog({
   trip,
   departures,
   rooms,
+  preselected,
 }: {
   open: boolean
   onClose: () => void
   trip: BookingTripInfo
   departures: string[]
   rooms: string[]
+  preselected?: string
 }) {
   const uid = useId()
   const rootRef = useRef<HTMLDivElement>(null)
@@ -114,8 +130,13 @@ function BookingDialog({
   const formRef = useRef<HTMLFormElement>(null)
   useSquircles(rootRef)
   const [travellers, setTravellers] = useState(2)
+  const [departureChoice, setDepartureChoice] = useState(preselected || departures[0] || '')
   const [errors, setErrors] = useState<Partial<Record<Field, string>>>({})
   const [status, setStatus] = useState<Status>({ kind: 'form' })
+
+  useEffect(() => {
+    if (open) setDepartureChoice(preselected || departures[0] || '')
+  }, [open, preselected, departures])
 
   useEffect(() => {
     if (!open) return
@@ -267,7 +288,17 @@ function BookingDialog({
 
   const formatDepartureOption = (d: string) =>
     d.replace(/price based on \d+ adults?/i, `price based on ${travellers} ${travellers === 1 ? 'guest' : 'guests'}`)
-  const departureOptions = departures.map(formatDepartureOption)
+  const baseDepartureOptions = departures.map(formatDepartureOption)
+  const formattedPreselected = preselected ? formatDepartureOption(preselected) : ''
+  const departureOptions =
+    formattedPreselected && !baseDepartureOptions.includes(formattedPreselected)
+      ? [formattedPreselected, ...baseDepartureOptions]
+      : baseDepartureOptions
+  const activeDeparture = departureChoice
+    ? formatDepartureOption(departureChoice)
+    : departureOptions[0] ?? ''
+  const isWaitlist = /^waitlist:/i.test(activeDeparture)
+  const needsCustomDate = /other dates|private|own date|any date/i.test(activeDeparture)
 
   return createPortal(
     <div ref={rootRef} className={`pd-dlg bk${open ? ' is-open' : ''}`} inert={!open} onClick={onClose}>
@@ -310,7 +341,7 @@ function BookingDialog({
               )}
               {/* Kept mounted (just hidden) while sending, so nothing typed is lost if the request fails. */}
               <form ref={formRef} className="bk__form" onSubmit={onSubmit} noValidate hidden={sending}>
-                <p className="bk__eyebrow">Request to book</p>
+                <p className="bk__eyebrow">{isWaitlist ? 'Join waitlist' : 'Request to book'}</p>
                 <h2 id={`${uid}-title`}>{trip.name}</h2>
                 <div className="bk__trip">
                   <img src={trip.img} alt="" />
@@ -360,14 +391,21 @@ function BookingDialog({
                     <>
                       <label className="ct__field ct__field--full" htmlFor={`${uid}-departure`}>
                         <span>Departure</span>
-                        <select id={`${uid}-departure`} name="departure" defaultValue={departureOptions[0]}>
+                        <select
+                          id={`${uid}-departure`}
+                          name="departure"
+                          value={activeDeparture}
+                          onChange={(e) => setDepartureChoice(e.target.value)}
+                        >
                           {departureOptions.map((d) => <option key={d} value={d}>{d}</option>)}
                         </select>
                       </label>
-                      <label className="ct__field ct__field--full" htmlFor={`${uid}-preferred-date`}>
-                        <span>Preferred start date <em>(optional)</em></span>
-                        <input id={`${uid}-preferred-date`} name="preferredDate" type="date" />
-                      </label>
+                      {needsCustomDate && (
+                        <label className="ct__field ct__field--full" htmlFor={`${uid}-preferred-date`}>
+                          <span>Preferred start date <em>(optional)</em></span>
+                          <input id={`${uid}-preferred-date`} name="preferredDate" type="date" />
+                        </label>
+                      )}
                       <label className="ct__field ct__field--full" htmlFor={`${uid}-room`}>
                         <span>Room</span>
                         <select id={`${uid}-room`} name="room" defaultValue={rooms[0]}>
@@ -405,7 +443,7 @@ function BookingDialog({
                     <small>No payment now. We confirm availability and the final price first.</small>
                   </div>
                   <button type="submit" className="btn-split is-light bk__submit" disabled={sending}>
-                    <span className="btn-split__label">Send booking request</span>
+                    <span className="btn-split__label">{isWaitlist ? 'Join waitlist' : 'Send booking request'}</span>
                     <span className="btn-split__icon" aria-hidden="true">
                       <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
                     </span>

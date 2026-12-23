@@ -1,6 +1,14 @@
 import { images } from './siteImages'
 import type { Feature } from './motion'
 
+export type DepartureStatus = 'available' | 'limited' | 'sold_out'
+
+export type GroupDeparture = {
+  label: string
+  status: DepartureStatus
+  wetravelUrl?: string
+}
+
 export type PackageStay = {
   img: string
   name: string
@@ -81,6 +89,7 @@ export type PackageDetailsData = {
   itineraryDays: ItineraryDay[]
   bookingDepartures: string[]
   bookingRooms: string[]
+  groupDepartures?: GroupDeparture[]
 }
 
 export const GOOD_TO_KNOW_ICONS: Record<GoodToKnowIcon, string> = {
@@ -310,6 +319,9 @@ export const DEFAULT_DISCOVERY_DETAILS: Omit<PackageDetailsData, 'slug' | 'title
     'A private trip on my own dates',
   ],
   bookingRooms: ['Twin or double share', 'Single room (supplement applies)', 'Not sure yet'],
+  groupDepartures: [
+    { label: '29 Nov – 8 Dec 2026', status: 'available' },
+  ],
 }
 
 export const DEFAULT_KULEN_MEKONG_DETAILS: Omit<PackageDetailsData, 'slug' | 'title' | 'price' | 'priceNumber' | 'dates' | 'days' | 'image'> = {
@@ -827,6 +839,19 @@ export function mergePackageDetails(
     ? (raw.bookingRooms as unknown[]).filter((s): s is string => typeof s === 'string' && Boolean(s.trim()))
     : []
 
+  const rawGroupDepartures: GroupDeparture[] = Array.isArray(raw?.groupDepartures)
+    ? (raw.groupDepartures as Record<string, unknown>[])
+        .filter((d) => d && typeof d === 'object' && typeof d.label === 'string' && Boolean(String(d.label).trim()))
+        .map((d) => ({
+          label: String(d.label).trim(),
+          status:
+            d.status === 'sold_out' || d.status === 'limited' || d.status === 'available'
+              ? d.status
+              : ('available' as DepartureStatus),
+          wetravelUrl: typeof d.wetravelUrl === 'string' && d.wetravelUrl.trim() ? d.wetravelUrl.trim() : undefined,
+        }))
+    : []
+
   return {
     slug,
     title,
@@ -868,5 +893,6 @@ export function mergePackageDetails(
       ? rawDepartures
       : packageDefaults?.bookingDepartures ?? [`${dates} (group departure)`, 'Other dates in 2026–27', 'A private trip on my own dates'],
     bookingRooms: rawRooms.length ? rawRooms : defaults.bookingRooms,
+    groupDepartures: rawGroupDepartures.length ? rawGroupDepartures : defaults.groupDepartures,
   }
 }

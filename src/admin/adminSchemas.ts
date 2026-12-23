@@ -233,6 +233,7 @@ export const SCHEMAS: Record<string, ContentSchema> = {
           itineraryDays: [],
           bookingDepartures: DEFAULT_DISCOVERY_DETAILS.bookingDepartures,
           bookingRooms: DEFAULT_DISCOVERY_DETAILS.bookingRooms,
+          groupDepartures: DEFAULT_DISCOVERY_DETAILS.groupDepartures ?? [],
         }),
       ) as Record<string, unknown>,
     sections: [
@@ -280,9 +281,9 @@ export const SCHEMAS: Record<string, ContentSchema> = {
       },
       {
         id: 'booking',
-        title: 'Booking modal options',
-        hint: 'Departure dates and room choices inside the "Book our tour now" popup.',
-        keys: ['bookingDepartures', 'bookingRooms'],
+        title: 'Group departures & booking',
+        hint: 'Add fixed group dates with availability status and optional WeTravel link. Leave empty for daily or flexible tours.',
+        keys: ['groupDepartures', 'bookingDepartures', 'bookingRooms'],
       },
     ],
     fields: [
@@ -479,6 +480,27 @@ export const SCHEMAS: Record<string, ContentSchema> = {
         ],
       },
 
+      {
+        key: 'groupDepartures',
+        label: 'Group tour departures (WeTravel)',
+        type: 'objectList',
+        itemLabel: 'departure',
+        hint: 'Only shown as a date dropdown on fixed-date group tours. Sold-out dates automatically switch the button to "Join waitlist".',
+        fields: [
+          { key: 'label', label: 'Date label', type: 'text', placeholder: 'e.g. 29 Nov – 8 Dec 2026' },
+          {
+            key: 'status',
+            label: 'Availability',
+            type: 'select',
+            options: [
+              { value: 'available', label: 'Available' },
+              { value: 'limited', label: 'Limited spots' },
+              { value: 'sold_out', label: 'Sold out' },
+            ],
+          },
+          { key: 'wetravelUrl', label: 'WeTravel URL (optional)', type: 'text', placeholder: 'https://cambodiaoverland.wetravel.com/trips/...', wide: true },
+        ],
+      },
       {
         key: 'bookingDepartures',
         label: 'Departure dropdown choices',

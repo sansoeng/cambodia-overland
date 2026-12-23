@@ -28,12 +28,66 @@ import { tourRecordsBySlug } from './content'
 import {
   GOOD_TO_KNOW_ICONS,
   mergePackageDetails,
+  type GroupDeparture,
   type ItineraryDay,
   type PackageLeader,
   type PackageStay,
 } from './packageDefaults'
 
 type PhotoEntry = { src: string; alt: string }
+
+/** Stay Wild–style Travel dates selector for fixed-date group tours (WeTravel + Waitlist ready). */
+function GroupDepartureCard({ departures }: { departures: GroupDeparture[] }) {
+  const [selectedIdx, setSelectedIdx] = useState(0)
+  const selected = departures[Math.min(selectedIdx, departures.length - 1)]
+  const statusLabel = (status: GroupDeparture['status']) =>
+    status === 'sold_out' ? ' · Sold out' : status === 'limited' ? ' · Limited spots' : ''
+
+  return (
+    <>
+      <label className="pd__date pd__dep" htmlFor="pd-group-departure">
+        <DateIcon className="pd__date-svg" />
+        <div className="pd__date-copy">
+          <span>Travel dates</span>
+          <select
+            id="pd-group-departure"
+            className="pd__dep-select"
+            value={selectedIdx}
+            onChange={(e) => setSelectedIdx(Number(e.target.value))}
+          >
+            {departures.map((d, i) => (
+              <option key={`${d.label}-${i}`} value={i}>
+                {d.label}{statusLabel(d.status)}
+              </option>
+            ))}
+          </select>
+        </div>
+        <svg className="pd__date-chev" viewBox="0 0 24 24" width={18} height={18} aria-hidden="true">
+          <path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      </label>
+      {selected?.status === 'sold_out' ? (
+        <BookButton className="pd__cta" label="Join waitlist" departure={`Waitlist: ${selected.label}`} />
+      ) : selected?.wetravelUrl ? (
+        <a
+          href={selected.wetravelUrl}
+          className="btn-split is-light pd__cta"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span className="btn-split__label">Book on WeTravel</span>
+          <span className="btn-split__icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </span>
+        </a>
+      ) : (
+        <BookButton className="pd__cta" departure={selected ? `${selected.label} (group departure)` : undefined} />
+      )}
+    </>
+  )
+}
 
 /** Smart, tour-type-aware date card that opens the booking dialog on click. */
 function DateCard({ dates, days, slug }: { dates: string; days: number; slug: string }) {
@@ -51,7 +105,7 @@ function DateCard({ dates, days, slug }: { dates: string; days: number; slug: st
           : dates
 
   return (
-    <button type="button" className="pd__date" onClick={openBooking} aria-label={`${label}: ${value}. Click to request dates`}>
+    <button type="button" className="pd__date" onClick={() => openBooking()} aria-label={`${label}: ${value}. Click to request dates`}>
       <DateIcon className="pd__date-svg" />
       <div className="pd__date-copy">
         <span>{label}</span>
@@ -877,16 +931,12 @@ function TourLeaders({ leaders }: { leaders: PackageLeader[] }) {
 
 /** Floating booking dock revealed once the user reaches the "Your route" section. */
 function BookingDock({
-  title,
   price,
   days,
-  dates,
   deal,
 }: {
-  title: string
   price: string
   days: number
-  dates: string
   deal?: string
 }) {
   const [visible, setVisible] = useState(false)
@@ -924,18 +974,16 @@ function BookingDock({
     }
   }, [])
 
-  const tripLabel = `${days} ${days === 1 ? 'day' : 'days'} · ${dates}`
+  const tripLabel = `${days} ${days === 1 ? 'day' : 'days'} trip`
 
   return createPortal(
     <div className={`pd-dock${visible ? ' is-visible' : ''}`} aria-hidden={!visible}>
       <div className="pd-dock__info">
-        <p className="pd-dock__title">
-          {title.replace(/\n/g, ' ')}
+        <p className="pd-dock__price-row">
+          <PriceTag price={price} className="is-sm" />
           {deal && <span className="pd-dock__deal">{deal}</span>}
         </p>
-        <p className="pd-dock__meta">
-          <PriceTag price={price} className="is-sm" /> <span className="pd-dock__trip">· {tripLabel}</span>
-        </p>
+        <p className="pd-dock__meta">{tripLabel}</p>
       </div>
       <BookButton className="pd-dock__cta" />
     </div>,
@@ -1162,8 +1210,14 @@ export default function PackageDetails({ slug = 'discovery' }: { slug?: string }
               <PriceTag price={pkg.price} className="is-lg" />
               <em>{pkg.days} {pkg.days === 1 ? 'day' : 'days'} trip</em>
             </div>
-            <DateCard dates={pkg.dates} days={pkg.days} slug={slug} />
-            <BookButton className="pd__cta" />
+            {pkg.groupDepartures && pkg.groupDepartures.length > 0 ? (
+              <GroupDepartureCard departures={pkg.groupDepartures} />
+            ) : (
+              <>
+                <DateCard dates={pkg.dates} days={pkg.days} slug={slug} />
+                <BookButton className="pd__cta" />
+              </>
+            )}
             <small>{pkg.bookingNote}</small>
           </aside>
         </div>
@@ -1186,11 +1240,9 @@ export default function PackageDetails({ slug = 'discovery' }: { slug?: string }
         <Faq />
 
         <BookingDock
-          title={pkg.title}
           price={pkg.price}
           days={pkg.days}
-          dates={pkg.dates}
-          deal={slug === 'angkor-sunrise' ? 'Save 30–50% (3+)' : undefined}
+          deal={slug === 'angkor-sunrise' ? 'Save 30–50%' : undefined}
         />
 
         <Footer />
