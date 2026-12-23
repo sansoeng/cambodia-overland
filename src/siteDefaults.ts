@@ -53,7 +53,7 @@ export const DEFAULT_ABOUT = {
     name: 'Lao',
     fullName: 'Hak Lao Chheuy',
     role: 'Founder & lead guide',
-    bio: 'Lao grew up in a village near the Thai border, became a licensed Siem Reap tour guide and earned a Chevening Scholarship to study tourism in Bournemouth. He founded Cambodia Overland Travel to share the Cambodia he loves.',
+    bio: 'Former Siem Reap guide and Chevening scholar in tourism. He founded Cambodia Overland Travel to share Cambodia through local eyes.',
     image: images.about.founder,
   },
   founderMessage: {
@@ -64,17 +64,17 @@ export const DEFAULT_ABOUT = {
   featuredNews: [
     {
       source: 'Cambodianess',
-      title: 'Social Media Trailblazer: Haklao’s digital campaign',
+      title: 'Digital campaign feature',
       url: 'https://cambodianess.com/article/social-media-trailblazer-haklaos-digital-campaign-to-showcase-cambodia-to-the-world',
     },
     {
       source: 'Good Morning Cambodia',
-      title: 'Podcast: a tour guide’s Cambodia beyond Angkor Wat',
+      title: 'Cambodia beyond Angkor Wat',
       url: 'https://gmcambodia.com/podcast-hub/haklao-chheuy/',
     },
     {
       source: 'Bournemouth University',
-      title: 'From Angkor Wat to Bournemouth: a Chevening scholar’s story',
+      title: 'Chevening scholar story',
       url: 'https://microsites.bournemouth.ac.uk/student-blog/2022/04/14/from-angkor-wat-to-bournemouth-a-chevening-scholars-story/',
     },
   ],

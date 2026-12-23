@@ -250,14 +250,15 @@ function FounderSection() {
       <Reveal className="ab__founder-intro">
         <p className="eyebrow">{founder.eyebrow}</p>
         <h2 id="ab-founder-title">{founder.name}</h2>
+        {founderMessage.title ? (
+          <blockquote className="ab__founder-quote">
+            <p>{founderMessage.title}</p>
+          </blockquote>
+        ) : null}
       </Reveal>
 
       <Reveal className="ab__founder-copy" delay={100}>
         <p className="ab__founder-bio">{founder.bio}</p>
-        <blockquote className="ab__founder-quote">
-          <p>{founderMessage.title}</p>
-          {founderMessage.text ? <span>{founderMessage.text}</span> : null}
-        </blockquote>
         {featuredNews.length ? (
           <div className="ab__founder-press">
             <p className="eyebrow">Featured in</p>
