@@ -944,15 +944,15 @@ export default function PackageDetails({ slug = 'discovery' }: { slug?: string }
 
             <h2 className="pd__h3 pd__guide-title">Meet your guide</h2>
             <div className="pd__guide">
-              <div className="pd__guide-card">
-                <div className="pd__avatar">
-                  <img src={pkg.guide.img} alt={pkg.guide.name} />
-                </div>
-                <h3>{pkg.guide.name}</h3>
-                <p>{pkg.guide.role}</p>
+              <div className="pd__guide-media">
+                <img src={pkg.guide.img} alt={pkg.guide.name} />
               </div>
               <div className="pd__guide-bio">
-                <p>{pkg.guide.bio}</p>
+                <div className="pd__guide-head">
+                  <h3>{pkg.guide.name}</h3>
+                  <p className="pd__guide-role">{pkg.guide.role}</p>
+                </div>
+                <p className="pd__guide-text">{pkg.guide.bio}</p>
               </div>
             </div>
           </div>
