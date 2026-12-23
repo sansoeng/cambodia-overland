@@ -99,12 +99,6 @@ export const GOOD_TO_KNOW_ICONS: Record<GoodToKnowIcon, string> = {
 /** The hosts and guides on our Airbnb experience page, shown as a switcher on every package. */
 const TOUR_LEADERS: PackageLeader[] = [
   {
-    name: 'Lao',
-    role: 'Lead guide & host',
-    bio: 'As a seasoned guide with 8 years of experience and a recognized social media travel content creator, I design adventures that capture the true spirit of Siem Reap. I also carry a Master’s Degree in Tourism Management from Bournemouth University. My team and I ensure a personalised and enlightening experience.',
-    img: images.leaders.lao,
-  },
-  {
     name: 'Veasna',
     role: 'Local guide & host',
     bio: 'A friendly, knowledgeable local guide and host who knows the quietest corners and best photo spots around Angkor. Guests love how he brings the temples and their history to life, and he speaks excellent English.',
@@ -118,7 +112,7 @@ const TOUR_LEADERS: PackageLeader[] = [
   },
 ]
 
-const TOUR_TEAM_NOTE = 'This tour is guided by one of the team: Li On, Sopheak, Veasna, Thou (Two), Lao, Muen, Sody, and Mony.'
+const TOUR_TEAM_NOTE = ''
 
 export const DEFAULT_DISCOVERY_DETAILS: Omit<PackageDetailsData, 'slug' | 'title' | 'price' | 'priceNumber' | 'dates' | 'days' | 'image'> = {
   durationLabel: '10 days, 9 nights',

@@ -119,7 +119,7 @@ export const DEFAULT_ABOUT = {
       role: 'Group leader',
       intro:
         'Leads travellers across Cambodia’s temples, countryside and communities, making sure every journey runs smoothly from start to finish.',
-      img: '',
+      img: images.about.team[1],
     },
     {
       name: 'JoJo',

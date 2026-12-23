@@ -115,9 +115,10 @@ export const images = {
     ],
     responsible: a('cam-rice-field.webp'), // "Travel with integrity" highlight
     founder: a('leader-lao.webp'),       // Lao, founder — portrait for the founder section
-    /* Meet the team: only Seyha has a portrait (real photo); other members are shown as words only */
+    /* Meet the team portraits */
     team: [
-      a('team-2.webp'), // Seyha, group leader & dirt bike operations specialist
+      a('team-2.webp'),       // Seyha, group leader & dirt bike operations specialist
+      a('team-borith.jpg'),   // Borith, group leader
     ],
   },
 
@@ -143,7 +144,7 @@ export const images = {
   leaders: {
     lao: a('leader-lao.webp'),         // Lao, lead guide & host
     veasna: a('leader-veasna.webp'),   // Veasna, local guide & host
-    muniz: a('leader-muniz.webp'),     // Muniz, local guide (monogram placeholder until a portrait is uploaded)
+    muniz: a('leader-muniz.jpg'),      // Muniz, local guide
   },
   tripHighlights: [
     a('trip/hl-bats.webp'),          // Phnom Sampov bats at dusk

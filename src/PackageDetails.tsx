@@ -783,7 +783,7 @@ function StayDialog({
 }
 
 /** Airbnb-style "Meet your hosts": a circular photo switcher above a profile card and bio. */
-function TourLeaders({ leaders, teamNote }: { leaders: PackageLeader[]; teamNote?: string }) {
+function TourLeaders({ leaders }: { leaders: PackageLeader[] }) {
   const [active, setActive] = useState(0)
   const list = leaders.filter((leader) => leader.name)
   const signature = list.map((leader) => leader.name).join('|')
@@ -810,7 +810,6 @@ function TourLeaders({ leaders, teamNote }: { leaders: PackageLeader[]; teamNote
                 onClick={() => setActive(i)}
               >
                 <img src={item.img} alt="" />
-                <span>{item.name}</span>
               </button>
             ))}
           </div>
@@ -828,7 +827,6 @@ function TourLeaders({ leaders, teamNote }: { leaders: PackageLeader[]; teamNote
             </div>
             <p className="pd__guide-text">{leader.bio}</p>
           </div>
-          {teamNote && <p className="pd__guide-team">{teamNote}</p>}
         </div>
       </div>
     </section>
@@ -998,7 +996,7 @@ export default function PackageDetails({ slug = 'discovery' }: { slug?: string }
             </section>
             <hr />
 
-            <TourLeaders leaders={pkg.leaders} teamNote={pkg.teamNote} />
+            <TourLeaders leaders={pkg.leaders} />
           </div>
 
           <aside className="pd__book">

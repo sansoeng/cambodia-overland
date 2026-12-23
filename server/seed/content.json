@@ -129,7 +129,7 @@
             "name": "Borith",
             "role": "Group leader",
             "intro": "Leads travellers across Cambodia’s temples, countryside and communities, making sure every journey runs smoothly from start to finish.",
-            "img": ""
+            "img": "/assets/team-borith.jpg"
           },
           {
             "name": "JoJo",
@@ -285,12 +285,6 @@
         ],
         "leaders": [
           {
-            "name": "Lao",
-            "role": "Lead guide & host",
-            "bio": "As a seasoned guide with 8 years of experience and a recognized social media travel content creator, I design adventures that capture the true spirit of Siem Reap. I also carry a Master’s Degree in Tourism Management from Bournemouth University. My team and I ensure a personalised and enlightening experience.",
-            "img": "/assets/leader-lao.webp"
-          },
-          {
             "name": "Veasna",
             "role": "Local guide & host",
             "bio": "A friendly, knowledgeable local guide and host who knows the quietest corners and best photo spots around Angkor. Guests love how he brings the temples and their history to life, and he speaks excellent English.",
@@ -300,10 +294,10 @@
             "name": "Muniz",
             "role": "Local guide",
             "bio": "A fun, knowledgeable local guide who brings the temples and their history to life. Guests love his positivity, his patient storytelling and the great photos he takes along the way.",
-            "img": "/assets/leader-muniz.webp"
+            "img": "/assets/leader-muniz.jpg"
           }
         ],
-        "teamNote": "This tour is guided by one of the team: Li On, Sopheak, Veasna, Thou (Two), Lao, Muen, Sody, and Mony.",
+        "teamNote": "",
         "routeTitle": "One morning,\nAngkor’s icons",
         "routeMap": "angkor",
         "routeStops": [
@@ -509,12 +503,6 @@
         ],
         "leaders": [
           {
-            "name": "Lao",
-            "role": "Lead guide & host",
-            "bio": "As a seasoned guide with 8 years of experience and a recognized social media travel content creator, I design adventures that capture the true spirit of Siem Reap. I also carry a Master’s Degree in Tourism Management from Bournemouth University. My team and I ensure a personalised and enlightening experience.",
-            "img": "/assets/leader-lao.webp"
-          },
-          {
             "name": "Veasna",
             "role": "Local guide & host",
             "bio": "A friendly, knowledgeable local guide and host who knows the quietest corners and best photo spots around Angkor. Guests love how he brings the temples and their history to life, and he speaks excellent English.",
@@ -524,10 +512,10 @@
             "name": "Muniz",
             "role": "Local guide",
             "bio": "A fun, knowledgeable local guide who brings the temples and their history to life. Guests love his positivity, his patient storytelling and the great photos he takes along the way.",
-            "img": "/assets/leader-muniz.webp"
+            "img": "/assets/leader-muniz.jpg"
           }
         ],
-        "teamNote": "This tour is guided by one of the team: Li On, Sopheak, Veasna, Thou (Two), Lao, Muen, Sody, and Mony.",
+        "teamNote": "",
         "routeTitle": "Six stops,\none journey",
         "routeMap": "cambodia",
         "routeStops": [
@@ -827,12 +815,6 @@
         ],
         "leaders": [
           {
-            "name": "Lao",
-            "role": "Lead guide & host",
-            "bio": "As a seasoned guide with 8 years of experience and a recognized social media travel content creator, I design adventures that capture the true spirit of Siem Reap. I also carry a Master’s Degree in Tourism Management from Bournemouth University. My team and I ensure a personalised and enlightening experience.",
-            "img": "/assets/leader-lao.webp"
-          },
-          {
             "name": "Veasna",
             "role": "Local guide & host",
             "bio": "A friendly, knowledgeable local guide and host who knows the quietest corners and best photo spots around Angkor. Guests love how he brings the temples and their history to life, and he speaks excellent English.",
@@ -842,10 +824,10 @@
             "name": "Muniz",
             "role": "Local guide",
             "bio": "A fun, knowledgeable local guide who brings the temples and their history to life. Guests love his positivity, his patient storytelling and the great photos he takes along the way.",
-            "img": "/assets/leader-muniz.webp"
+            "img": "/assets/leader-muniz.jpg"
           }
         ],
-        "teamNote": "This tour is guided by one of the team: Li On, Sopheak, Veasna, Thou (Two), Lao, Muen, Sody, and Mony.",
+        "teamNote": "",
         "routeTitle": "Five stops,\none river journey",
         "routeMap": "cambodia",
         "routeStops": [
@@ -1052,12 +1034,6 @@
         ],
         "leaders": [
           {
-            "name": "Lao",
-            "role": "Lead guide & host",
-            "bio": "As a seasoned guide with 8 years of experience and a recognized social media travel content creator, I design adventures that capture the true spirit of Siem Reap. I also carry a Master’s Degree in Tourism Management from Bournemouth University. My team and I ensure a personalised and enlightening experience.",
-            "img": "/assets/leader-lao.webp"
-          },
-          {
             "name": "Veasna",
             "role": "Local guide & host",
             "bio": "A friendly, knowledgeable local guide and host who knows the quietest corners and best photo spots around Angkor. Guests love how he brings the temples and their history to life, and he speaks excellent English.",
@@ -1067,10 +1043,10 @@
             "name": "Muniz",
             "role": "Local guide",
             "bio": "A fun, knowledgeable local guide who brings the temples and their history to life. Guests love his positivity, his patient storytelling and the great photos he takes along the way.",
-            "img": "/assets/leader-muniz.webp"
+            "img": "/assets/leader-muniz.jpg"
           }
         ],
-        "teamNote": "This tour is guided by one of the team: Li On, Sopheak, Veasna, Thou (Two), Lao, Muen, Sody, and Mony.",
+        "teamNote": "",
         "routeTitle": "Three stops,\ntwo days off-grid",
         "routeMap": "cambodia",
         "routeStops": [
