@@ -834,17 +834,19 @@ function TourLeaders({ leaders }: { leaders: PackageLeader[] }) {
   )
 }
 
-/** Floating booking dock revealed once the user scrolls past "Meet your guide(s)". */
+/** Floating booking dock revealed once the user reaches the "Your route" section. */
 function BookingDock({
   title,
   price,
   days,
   dates,
+  deal,
 }: {
   title: string
   price: string
   days: number
   dates: string
+  deal?: string
 }) {
   const [visible, setVisible] = useState(false)
 
@@ -852,16 +854,21 @@ function BookingDock({
     let raf = 0
     const update = () => {
       raf = 0
-      const guides = document.querySelector('.pd-leaders')
-      if (!guides) {
-        setVisible(false)
-        return
-      }
-      const pastGuides = guides.getBoundingClientRect().bottom < 80
+      const route = document.querySelector('.rm')
+      const bookCard = document.querySelector('.pd__book')
+      const reachedRoute = route ? route.getBoundingClientRect().top <= window.innerHeight * 0.85 : false
+      const pastBookCard = bookCard ? bookCard.getBoundingClientRect().bottom <= 100 : false
+      const shouldShow = reachedRoute || pastBookCard
       const footer = document.querySelector('footer, .ft')
       const nearFooter = footer ? footer.getBoundingClientRect().top < window.innerHeight - 40 : false
+      const doFixed = document.querySelector('.pd__do-fixed')
+      const detailsPillVisible = doFixed
+        ? window.getComputedStyle(doFixed).position === 'fixed' &&
+          window.getComputedStyle(doFixed).visibility === 'visible' &&
+          parseFloat(window.getComputedStyle(doFixed).opacity) > 0.2
+        : false
       const dialogOpen = Boolean(document.querySelector('.pd-dlg.is-open, .pd-tour.is-open, .pd-day.is-open, .pd-stay.is-open'))
-      setVisible(pastGuides && !nearFooter && !dialogOpen)
+      setVisible(shouldShow && !nearFooter && !detailsPillVisible && !dialogOpen)
     }
     const onScroll = () => {
       if (!raf) raf = window.requestAnimationFrame(update)
@@ -879,16 +886,20 @@ function BookingDock({
   const priceLabel = price.trim().startsWith('$') ? `from ${price}` : price
   const tripLabel = `${days} ${days === 1 ? 'day' : 'days'} · ${dates}`
 
-  return (
+  return createPortal(
     <div className={`pd-dock${visible ? ' is-visible' : ''}`} aria-hidden={!visible}>
       <div className="pd-dock__info">
-        <p className="pd-dock__title">{title.replace(/\n/g, ' ')}</p>
+        <p className="pd-dock__title">
+          {title.replace(/\n/g, ' ')}
+          {deal && <span className="pd-dock__deal">{deal}</span>}
+        </p>
         <p className="pd-dock__meta">
           <strong>{priceLabel}</strong> <span>· {tripLabel}</span>
         </p>
       </div>
       <BookButton className="pd-dock__cta" />
-    </div>
+    </div>,
+    document.body,
   )
 }
 
@@ -1143,7 +1154,13 @@ export default function PackageDetails({ slug = 'discovery' }: { slug?: string }
 
         <Faq />
 
-        <BookingDock title={pkg.title} price={pkg.price} days={pkg.days} dates={pkg.dates} />
+        <BookingDock
+          title={pkg.title}
+          price={pkg.price}
+          days={pkg.days}
+          dates={pkg.dates}
+          deal={slug === 'angkor-sunrise' ? 'Save 30–50% (3+)' : undefined}
+        />
 
         <Footer />
 
