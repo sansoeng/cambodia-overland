@@ -78,13 +78,13 @@
    clamp(smallest, fluid, desktop size)
    ================================================================ */
 :root {
-  --fs-main-title: clamp(44px, 96 / 1440 * 100vw, 96px);    /* Hero headline, page titles, "A Day with" */
-  --fs-title: clamp(32px, 64 / 1440 * 100vw, 64px);         /* Section headings, big menu links */
+  --fs-main-title: clamp(32px, 64 / 1440 * 100vw, 64px);    /* Hero headline, page titles, "A Day with" */
+  --fs-title: clamp(24px, 42 / 1440 * 100vw, 42px);         /* Section headings, big menu links */
   --fs-subtext: 14px;                                       /* Labels, tags, buttons, dates, footer titles */
   --fs-paragraph: clamp(16px, 18 / 1440 * 100vw, 18px);     /* Body copy, footer links */
   --fs-lead: clamp(20px, 24 / 1440 * 100vw, 24px);          /* "Plan a trip" introduction copy */
-  --fs-about: clamp(28px, 44 / 1440 * 100vw, 44px);         /* About us statement */
-  --fs-statement: clamp(24px, 34 / 1440 * 100vw, 34px);     /* Community purpose statement */
+  --fs-about: clamp(20px, 30 / 1440 * 100vw, 30px);         /* About us statement */
+  --fs-statement: clamp(18px, 24 / 1440 * 100vw, 24px);     /* Community purpose statement */
   --fs-card-title: clamp(20px, 24 / 1440 * 100vw, 24px);    /* Tour package and blog card titles */
 }
 
@@ -198,7 +198,7 @@ html.lenis { scroll-behavior: auto; }
 .hero-player__close { position: absolute; top: 24px; right: 24px; height: 40px; padding: 0 18px; border: 0; border-radius: 100px; background: color-mix(in srgb, var(--color-background-alt) 18%, transparent); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); color: var(--color-background-alt); font: var(--fs-subtext)/1 var(--font-medium); cursor: pointer; transition: background-color .3s; }
 .hero-player__close:hover, .hero-player__close:focus-visible { background: color-mix(in srgb, var(--color-background-alt) 34%, transparent); }
 @keyframes hero-player-in { from { opacity: 0; } }
-.home-hero h1 { width: fit-content; max-width: 100%; margin: 0 auto; font-family: var(--font-regular); font-weight: 400; font-size: clamp(44px, 8.6vw, 126px); line-height: 1.2; letter-spacing: -.0296em; }
+.home-hero h1 { width: fit-content; max-width: 100%; margin: 0 auto; font-family: var(--font-regular); font-weight: 400; font-size: clamp(32px, 5.8vw, 84px); line-height: 1.2; letter-spacing: -.0296em; }
 .home-hero h1 .hero__line { display: block; overflow: visible; white-space: nowrap; }
 .home-hero h1 .hero__line2 { margin-left: 0; padding-left: 1.6em; }
 .home-hero h1 .hero__line > span { display: inline; overflow: visible; }
@@ -406,7 +406,7 @@ html.lenis { scroll-behavior: auto; }
 @media (prefers-reduced-motion: reduce) { .pd-tour, .pd-tour.is-open { transition: visibility 0s; } .pd-tour__scroll { animation: none; } }
 .pd__body { display: grid; grid-template-columns: minmax(0, 720px) minmax(320px, 470px); justify-content: space-between; gap: 48px; padding: calc(64 * var(--u)) var(--pad) calc(100 * var(--u)); align-items: start; }
 .pd__label { margin: 0 0 16px; font-size: var(--fs-subtext); }
-.pd__lead { margin: 0; width: 760px; max-width: 100%; font-family: var(--font-medium); font-size: var(--fs-lead); line-height: 1.45; }
+.pd__lead { margin: 0; width: 760px; max-width: 100%; font-family: var(--font-medium); font-size: clamp(17px, 20 / 1440 * 100vw, 20px); line-height: 1.5; }
 @media (min-width: 1440px) {
   .pd__body { grid-template-columns: minmax(0, 860px) minmax(320px, 470px); justify-content: space-between; }
   .pd__main { width: 100%; max-width: 860px; }
@@ -1374,7 +1374,8 @@ html.lenis { scroll-behavior: auto; }
 .rv__who { display: flex; align-items: center; gap: 14px; }
 .rv__who strong { display: block; font: 500 var(--fs-paragraph)/1.2 var(--font-medium); }
 .rv__who div span { display: block; margin-top: 3px; font-size: var(--fs-subtext); color: var(--color-grey); }
-.rv__avatar { display: grid; place-items: center; flex: none; width: 48px; height: 48px; border-radius: 50%; background: var(--color-primary); color: var(--color-background-alt); font: 500 19px/1 var(--font-medium); }
+.rv__avatar { display: grid; place-items: center; flex: none; width: 48px; height: 48px; overflow: hidden; border-radius: 50%; background: var(--color-primary); color: var(--color-background-alt); font: 500 19px/1 var(--font-medium); }
+.rv__avatar img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .rv__text { margin: auto 0 0; padding-top: 20px; font: 500 16px/1.5 var(--font-medium); }
 @media (max-width: 1100px) { .rv__track { grid-auto-columns: min(380px, 62%); } }
 @media (max-width: 760px) {
@@ -1504,7 +1505,7 @@ html.lenis { scroll-behavior: auto; }
 .ab__founder-media img { position: absolute; left: 0; top: -8%; width: 100%; height: 116%; object-fit: cover; object-position: 50% 18%; will-change: transform; }
 .ab__founder-intro { grid-column: 1; }
 .ab__founder-intro .eyebrow { margin: 0 0 10px; }
-.ab__founder-intro h2 { margin: 0; font-family: var(--font-medium); font-weight: 500; font-size: clamp(36px, 56 / 1440 * 100vw, 56px); line-height: .98; letter-spacing: -.035em; }
+.ab__founder-intro h2 { margin: 0; font-family: var(--font-medium); font-weight: 500; font-size: clamp(26px, 38 / 1440 * 100vw, 38px); line-height: .98; letter-spacing: -.035em; }
 .ab__founder-copy { grid-column: 2; }
 .ab__founder-bio { margin: 0; font-family: var(--font-medium); font-weight: 400; font-size: clamp(20px, 24 / 1440 * 100vw, 24px); line-height: 1.32; letter-spacing: -.015em; color: var(--color-primary); }
 .ab__founder-quote { margin: 24px 0 0; padding: 20px 24px; border: 0; border-radius: 22px; background: var(--color-background-alt); }
@@ -1783,7 +1784,7 @@ html.ptx-covered #root > :not(.ptx) { visibility: hidden; }
 /* Legal pages (#/privacy, #/terms): title block, sticky contents on the left, sections on the right. */
 .legal__head { padding: max(130px, calc(180 * var(--u))) var(--pad) calc(64 * var(--u)); border-bottom: 1px solid color-mix(in srgb, var(--color-primary) 12%, transparent); }
 .legal__head .eyebrow { margin: 0 0 16px; }
-.legal__head h1 { margin: 0; font-family: var(--font-regular); font-weight: 400; font-size: clamp(44px, 7vw, 104px); line-height: 1.05; letter-spacing: -.035em; }
+.legal__head h1 { margin: 0; font-family: var(--font-regular); font-weight: 400; font-size: clamp(30px, 4.8vw, 70px); line-height: 1.05; letter-spacing: -.035em; }
 .legal__updated { margin: 20px 0 0; font-size: var(--fs-subtext); color: var(--color-grey); }
 .legal__body { display: grid; grid-template-columns: minmax(200px, 300px) minmax(0, 720px); justify-content: space-between; gap: 48px; padding: calc(64 * var(--u)) var(--pad) calc(120 * var(--u)); }
 .legal__toc { position: sticky; top: 110px; align-self: start; }
@@ -1915,7 +1916,7 @@ html.ptx-covered #root > :not(.ptx) { visibility: hidden; }
   flex-wrap: wrap;
   margin: 0;
   font-family: var(--font-regular);
-  font-size: clamp(40px, 8.5vw, 120px);
+  font-size: clamp(28px, 5.7vw, 80px);
   font-weight: 400;
   line-height: 1.05;
   letter-spacing: -0.035em;
