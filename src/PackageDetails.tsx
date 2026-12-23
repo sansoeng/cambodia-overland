@@ -35,6 +35,18 @@ import {
 
 type PhotoEntry = { src: string; alt: string }
 
+function PriceTag({ price, className }: { price: string; className?: string }) {
+  const trimmed = price.trim()
+  if (!trimmed.startsWith('$')) return <span className={`pd-price-line${className ? ` ${className}` : ''}`}><strong>{trimmed}</strong></span>
+  return (
+    <span className={`pd-price-line${className ? ` ${className}` : ''}`}>
+      <span className="pd-price-line__from">From </span>
+      <strong>{trimmed}</strong>
+      <span className="pd-price-line__unit"> / guest</span>
+    </span>
+  )
+}
+
 /* Airbnb-style "What you'll do" dialog: every stop as thumbnail, title and full description. */
 function DetailsDialog({
   open,
@@ -132,8 +144,8 @@ function DetailsDialog({
             </ol>
             <div className="pd-dlg__foot" ref={footRef}>
               <div className="pd-dlg__price">
-                <strong>{price.trim().startsWith('$') ? `from ${price}` : price}</strong>
-                <span>for 1 person · {daysCount} {daysCount === 1 ? 'day' : 'days'} trip</span>
+                <PriceTag price={price} />
+                <span>{daysCount} {daysCount === 1 ? 'day' : 'days'} trip</span>
               </div>
               <BookButton className="pd-dlg__cta" onBefore={onClose} />
             </div>
@@ -883,7 +895,6 @@ function BookingDock({
     }
   }, [])
 
-  const priceLabel = price.trim().startsWith('$') ? `from ${price}` : price
   const tripLabel = `${days} ${days === 1 ? 'day' : 'days'} · ${dates}`
 
   return createPortal(
@@ -894,7 +905,7 @@ function BookingDock({
           {deal && <span className="pd-dock__deal">{deal}</span>}
         </p>
         <p className="pd-dock__meta">
-          <strong>{priceLabel}</strong> <span>· {tripLabel}</span>
+          <PriceTag price={price} className="is-sm" /> <span className="pd-dock__trip">· {tripLabel}</span>
         </p>
       </div>
       <BookButton className="pd-dock__cta" />
@@ -1119,10 +1130,7 @@ export default function PackageDetails({ slug = 'discovery' }: { slug?: string }
               <p className="pd__deal">Save 30–50% for groups of 3+</p>
             )}
             <div className="pd__price">
-              <div>
-                <strong>{pkg.price.trim().startsWith('$') ? `from ${pkg.price}` : pkg.price}</strong>
-                <span>for 1 person</span>
-              </div>
+              <PriceTag price={pkg.price} className="is-lg" />
               <em>{pkg.days} {pkg.days === 1 ? 'day' : 'days'} trip</em>
             </div>
             <div className="pd__date">
@@ -1166,8 +1174,7 @@ export default function PackageDetails({ slug = 'discovery' }: { slug?: string }
 
         <div className="pd-bar">
           <div className="pd-bar__price">
-            <strong>{pkg.price.trim().startsWith('$') ? `from ${pkg.price}` : pkg.price}</strong>
-            <span>for 1 person</span>
+            <PriceTag price={pkg.price} className="is-sm" />
             <span className="pd-bar__date">{pkg.dates}</span>
           </div>
           <BookButton className="pd-bar__cta" />
