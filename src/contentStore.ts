@@ -14,13 +14,43 @@ let contentVersion = 0
 let bootstrapped = false
 let rawContent: Record<string, Record<string, unknown>[]> = {}
 
+/* Rewrite legacy DB image paths (monks, children, template leftovers, duplicates, baked-in text)
+   so live API responses can never resurrect removed photos before the VPS database is re-seeded. */
+const LEGACY_IMAGE_REPLACEMENTS: Record<string, string> = {
+  '/assets/cam-monks-angkor.webp': '/assets/unsplash-bayon-dawn.jpg',
+  '/assets/cam-bicycles.webp': '/assets/unsplash-rice-trail.jpg',
+  '/assets/cam-stilt-village.webp': '/assets/unsplash-tonle-sap.jpg',
+  '/assets/people-1.webp': '/assets/unsplash-khmer-craft.jpg',
+  '/assets/people-2.webp': '/assets/unsplash-kampot-spices.jpg',
+  '/assets/people-4.webp': '/assets/unsplash-rice-trail.jpg',
+  '/assets/b351f.webp': '/assets/unsplash-ta-prohm.jpg',
+  '/assets/7563c.webp': '/assets/unsplash-tonle-sap.jpg',
+  '/assets/83bf1.webp': '/assets/unsplash-angkor-dawn.jpg',
+  '/assets/cc9ad.webp': '/assets/unsplash-banteay-srei.jpg',
+  '/assets/blog-guide-hero.webp': '/assets/blog-guide-angkor-park.webp',
+  '/assets/blog-guide-angkor-wat.webp': '/assets/unsplash-angkor-dawn.jpg',
+  '/assets/blog-guide-bayon.webp': '/assets/unsplash-kulen-jeep.jpg',
+  '/assets/blog-guide-ta-prohm.webp': '/assets/unsplash-ta-prohm.jpg',
+}
+
 const resolveMediaUrls = <T,>(value: T): T => {
-  if (!API_BASE) return value
   if (typeof value === 'string') {
-    return (value.startsWith('/api/media/') ? `${API_BASE}${value}` : value) as T
+    const clean = LEGACY_IMAGE_REPLACEMENTS[value] ?? value
+    return (API_BASE && clean.startsWith('/api/media/') ? `${API_BASE}${clean}` : clean) as T
   }
   if (Array.isArray(value)) {
-    return value.map((item) => resolveMediaUrls(item)) as T
+    const mapped = value.map((item) => resolveMediaUrls(item))
+    // Deduplicate { src, alt } gallery arrays by src so rewritten legacy photos never appear twice.
+    if (mapped.length > 1 && mapped.every((x) => x && typeof x === 'object' && !Array.isArray(x) && typeof (x as { src?: unknown }).src === 'string')) {
+      const seen = new Set<string>()
+      return mapped.filter((x) => {
+        const src = (x as { src: string }).src
+        if (seen.has(src)) return false
+        seen.add(src)
+        return true
+      }) as T
+    }
+    return mapped as T
   }
   if (value && typeof value === 'object') {
     const out: Record<string, unknown> = {}
