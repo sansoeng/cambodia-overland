@@ -939,18 +939,25 @@ export function mergePackageDetails(
   const routeMap: RouteMapKind =
     raw?.routeMap === 'angkor' ? 'angkor' : raw?.routeMap === 'cambodia' ? 'cambodia' : defaults.routeMap
 
+  const defaultStopDesc = new Map(
+    defaults.routeStops.map((st) => [st.name.trim().toLowerCase(), st.description]),
+  )
   const rawStops = Array.isArray(raw?.routeStops)
     ? (raw.routeStops as Record<string, unknown>[])
         .filter((s) => s && typeof s.name === 'string' && s.name.trim() && Number.isFinite(Number(s.lon)) && Number.isFinite(Number(s.lat)))
-        .map((s) => ({
-          name: String(s.name),
-          days: String(s.days ?? ''),
-          description: typeof s.description === 'string' && s.description.trim() ? s.description.trim() : undefined,
-          lon: Number(s.lon),
-          lat: Number(s.lat),
-          label: (s.label === 'l' ? 'l' : 'r') as 'l' | 'r',
-          img: typeof s.img === 'string' && s.img ? s.img : image,
-        }))
+        .map((s) => {
+          const name = String(s.name)
+          const savedDesc = typeof s.description === 'string' && s.description.trim() ? s.description.trim() : ''
+          return {
+            name,
+            days: String(s.days ?? ''),
+            description: savedDesc || defaultStopDesc.get(name.trim().toLowerCase()),
+            lon: Number(s.lon),
+            lat: Number(s.lat),
+            label: (s.label === 'l' ? 'l' : 'r') as 'l' | 'r',
+            img: typeof s.img === 'string' && s.img ? s.img : image,
+          }
+        })
     : []
 
   const rawHighlights = Array.isArray(raw?.highlights)
