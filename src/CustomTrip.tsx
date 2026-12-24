@@ -23,7 +23,6 @@ import {
   TRIP_INTERESTS,
   TRIP_STYLES,
   TRIP_SUGGESTIONS,
-  estimateForNights,
   stopsForSuggestion,
   type TripInterestId,
   type TripStyleId,
@@ -50,7 +49,6 @@ type TripDialog = 'none' | 'request'
 const MAX_TRAVELLERS = 16
 const ACCESS_KEY = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY as string | undefined
 const MIN_LOADING_MS = 1200
-const money = (n: number) => `USD ${n.toLocaleString('en-US')}`
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms))
 
 const PACE_OPTIONS = [
@@ -261,10 +259,9 @@ const deriveJourney = (suggestion: TripSuggestion, stops: ReturnType<typeof stop
   const included = stops.filter((s) => state.plan[s.id]?.included)
   const totalNights = cursor - 1
   const totalDays = included.length ? totalNights + 1 : 0
-  const estimate = estimateForNights(suggestion.price, suggestion.nights, totalNights)
   const styleLabel = TRIP_STYLES.find((s) => s.id === state.style)?.label ?? ''
   const interestLabels = TRIP_INTERESTS.filter((i) => state.interests.includes(i.id)).map((i) => i.label)
-  return { ranges, included, totalNights, totalDays, estimate, styleLabel, interestLabels }
+  return { ranges, included, totalNights, totalDays, styleLabel, interestLabels }
 }
 
 /** Shared dialog behaviour: lock page scroll, focus the close button and close on Esc. */
@@ -530,9 +527,7 @@ function TripDetail({
         <aside className="pd__book ctrip-pd__book" aria-label="Plan summary">
           <div className="pd__price">
             <span className="pd-price-line is-lg">
-              <span className="pd-price-line__from">From</span>
-              <strong>{money(suggestion.price)}</strong>
-              <span className="pd-price-line__unit">per person</span>
+              <strong>Price on request</strong>
             </span>
             <em>Free tailored quote · no payment now</em>
           </div>
@@ -659,7 +654,7 @@ function RequestDialog({
       .map((s) => `${s.name} (${plan[s.id].nights} ${plan[s.id].nights === 1 ? 'night' : 'nights'})`)
       .join(' → ')
     const duration = `${journey.totalDays} days / ${journey.totalNights} nights`
-    const guidePrice = `from ${money(journey.estimate)} per person (indicative)`
+    const guidePrice = 'Price on request'
     const interestsValue = journey.interestLabels.length ? journey.interestLabels.join(', ') : 'Open to suggestions'
     const summary = [
       'Customised private journey request',
@@ -926,9 +921,9 @@ function RequestDialog({
 
                   <div className="bk__foot">
                     <div className="bk__total">
-                      <span>Rough guide price</span>
-                      <strong>from {money(journey.estimate)} pp</strong>
-                      <small>Guide price · no payment now</small>
+                      <span>Pricing</span>
+                      <strong>Price on request</strong>
+                      <small>Free tailored quote · no payment now</small>
                     </div>
                     <button type="submit" className="btn-split is-light bk__submit" disabled={sending || !journey.included.length}>
                       <span className="btn-split__label">{sending ? 'Sending…' : 'Send request'}</span>
