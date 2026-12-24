@@ -23,6 +23,7 @@ import { lockScroll } from './smooth'
 import Reviews from './Reviews'
 import RouteMap from './RouteMap'
 import Faq from './Faq'
+import AskStrip from './AskStrip'
 import { BookButton, BookingProvider, useBooking } from './BookingDialog'
 import { tourRecordsBySlug } from './content'
 import {
@@ -714,8 +715,9 @@ function Gallery({
             <img src={img.src} alt={img.alt} draggable={false} />
           </button>
         ))}
-        <button type="button" className="pd__allphotos" onClick={() => setTour(0)} aria-label="Open media gallery">
+        <button type="button" className="pd__allphotos" onClick={() => setTour(0)} aria-label={`Open all ${tourPhotos.length} photos`}>
           <StackIcon />
+          <span>All photos</span>
         </button>
       </div>
       <PhotoTour open={tour !== null} start={tour} onClose={closeTour} photos={tourPhotos} title={title} />
@@ -1046,6 +1048,15 @@ export default function PackageDetails({ slug = 'discovery' }: { slug?: string }
   }
 
   const titleLines = pkg.title.split('\n')
+  const flatTitle = pkg.title.replace(/\s*\n\s*/g, ' ').trim()
+
+  useEffect(() => {
+    const prev = document.title
+    document.title = `${flatTitle} — Cambodia Overland`
+    return () => {
+      document.title = prev
+    }
+  }, [flatTitle])
 
   return (
     <BookingProvider
@@ -1238,6 +1249,8 @@ export default function PackageDetails({ slug = 'discovery' }: { slug?: string }
         <Reviews />
 
         <Faq />
+
+        <AskStrip className="pd__ask" />
 
         <BookingDock
           price={pkg.price}
