@@ -8,6 +8,7 @@ import { images } from './siteImages'
 export const primaryNav: NavItem[] = [
   { label: 'Home', route: '/home' },
   { label: 'Tour Packages', route: '/tours' },
+  { label: 'Customize', route: '/customize' },
   { label: 'Community', section: 'community' },
   { label: 'Stories', route: '/stories' },
 ]
