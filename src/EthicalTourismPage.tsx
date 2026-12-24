@@ -149,7 +149,7 @@ export default function EthicalTourismPage() {
           <Reveal className="et__ask-box">
             <h2 id="et-ask-title">Questions about travelling responsibly in Cambodia?</h2>
             <p>Our Siem Reap team is always happy to help, from what to pack for temple visits to which sanctuaries we trust.</p>
-            <PillButton href="#/contact">Get in touch</PillButton>
+            <PillButton href="/contact">Get in touch</PillButton>
           </Reveal>
         </section>
 

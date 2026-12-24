@@ -14,15 +14,33 @@ export function startSmoothScroll() {
   lenis.on('scroll', ScrollTrigger.update)
   gsap.ticker.add((time) => lenis?.raf(time * 1000))
   gsap.ticker.lagSmoothing(0)
-  // In-page "#section" links glide via Lenis; "#/route" hashes are left to the router.
+  // In-page "#section" links glide via Lenis; internal "/route" links navigate via History API.
   document.addEventListener('click', (e) => {
-    const a = (e.target as Element | null)?.closest?.('a[href^="#"]') as HTMLAnchorElement | null
-    const id = a?.getAttribute('href')?.slice(1)
-    if (e.defaultPrevented || !id || id.startsWith('/')) return
-    const el = document.getElementById(id)
-    if (!el) return
-    e.preventDefault()
-    scrollToTarget(el)
+    const a = (e.target as Element | null)?.closest?.('a[href]') as HTMLAnchorElement | null
+    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+    if (a.target && a.target !== '_self') return
+    if (a.hasAttribute('download')) return
+    const raw = a.getAttribute('href') || ''
+    if (raw.startsWith('#')) {
+      const id = raw.slice(1)
+      if (!id || id.startsWith('/')) return
+      const el = document.getElementById(id)
+      if (!el) return
+      e.preventDefault()
+      scrollToTarget(el)
+      return
+    }
+    if (
+      raw.startsWith('/') &&
+      !raw.startsWith('//') &&
+      !raw.startsWith('/api/') &&
+      !raw.startsWith('/admin') &&
+      !raw.startsWith('/assets/') &&
+      raw !== '/admin'
+    ) {
+      e.preventDefault()
+      navigateRoute(raw)
+    }
   })
   return lenis
 }
@@ -48,12 +66,29 @@ export function scrollToTarget(target: HTMLElement | number, immediate = false) 
 
 export type NavItem = { label: string; route?: string; section?: string; href?: string }
 
-/** Hash-route or in-page navigation that works from either page. */
+/** History API navigation for clean URLs (fires app:navigate so App's page transition runs). */
+export function navigateRoute(next: string, replace = false) {
+  const normalized = next.replace(/^#/, '') || '/'
+  const path = normalized.startsWith('/') ? normalized : `/${normalized}`
+  const here = window.location.pathname === path && !window.location.hash
+  if (here) {
+    scrollToTarget(0)
+    return
+  }
+  if (replace) {
+    window.history.replaceState({}, '', path)
+  } else {
+    window.history.pushState({}, '', path)
+  }
+  window.dispatchEvent(new Event('app:navigate'))
+}
+
+/** Route or in-page navigation that works from either page. */
 export function goTo(item: NavItem) {
   if (item.section) {
     const el = document.getElementById(item.section)
     if (el) return scrollToTarget(el)
-    window.location.hash = '#/'
+    navigateRoute('/')
     // The home page mounts after the page transition, so wait for the section to exist (up to ~3s).
     let tries = 0
     const find = () => {
@@ -64,8 +99,6 @@ export function goTo(item: NavItem) {
     window.setTimeout(find, 300)
     return
   }
-  const route = item.route ?? '#/'
-  const here = window.location.hash === route || (route === '#/' && window.location.hash === '')
-  if (here) scrollToTarget(0)
-  else window.location.hash = route
+  const route = item.route ?? '/'
+  navigateRoute(route)
 }

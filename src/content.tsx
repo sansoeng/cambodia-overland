@@ -78,7 +78,7 @@ export function TourCard({ tour, showLength = false, datePrefix = 'from ', spotl
   const hasFromPrice = tour.price.trim().startsWith('$')
   const showDatePrefix = !/^(On request|Daily)/i.test(tour.dates)
   return (
-    <a className={`pillar${spotlight ? ' pillar--spotlight' : ''}`} href={tour.id ? `#/package/${encodeURIComponent(tour.id)}` : '#/package'} ref={card}>
+    <a className={`pillar${spotlight ? ' pillar--spotlight' : ''}`} href={tour.id ? `#/package/${encodeURIComponent(tour.id)}` : '/package'} ref={card}>
       <div className="pillar__img" ref={media} data-squircle="44">
         <img src={tour.image} alt="" loading="lazy" />
         {(tour.badge || tour.id === 'angkor-sunrise') && (
@@ -154,7 +154,7 @@ export const formatDate = (iso: string) => new Date(`${iso}T00:00:00`).toLocaleD
 export function StoryCard({ story, detailed = false, featured = false }: { story: Story; detailed?: boolean; featured?: boolean }) {
   const Title = featured ? 'h2' : 'h3'
   return (
-    <a className={`story${featured ? ' story--featured' : ''}`} href={`#/stories/${story.slug}`}>
+    <a className={`story${featured ? ' story--featured' : ''}`} href={`/stories/${story.slug}`}>
       <div className="story__media">
         <img src={story.img} alt="" loading={featured ? undefined : 'lazy'} />
       </div>

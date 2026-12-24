@@ -35,9 +35,9 @@ registerContentType('homepage', (items) => {
 
 
 const days: Feature[] = [
-  { img: images.homePanels[0], alt: 'Angkor Wat temple towers', eyebrow: 'Explore 3 regions', title: 'Culture & History', text: 'Begin where time stands still among ancient stones, flooded forests, and floating villages on Tonle Sap. Every carving tells a millennium-old story of living heritage and hidden temples.', link: { href: '#/regions/culture-history', label: 'Explore more' } },
-  { img: images.homePanels[1], alt: 'Travellers kayaking on a Cambodian lake', eyebrow: 'Explore 3 regions', title: 'Eco-East', text: 'The Mekong greets you with endless life: fishermen, bird-filled trails. Beyond the river, highland forests showcase authentic community conservation.', link: { href: '#/regions/eco-east', label: 'Explore more' } },
-  { img: images.homePanels[2], alt: 'Jungle temple ruins at dusk', eyebrow: 'Explore 3 regions', title: 'Southern Coast & Mountains', text: 'Where emerald peaks meet the sea, unwind along sleepy riverside towns, fragrant pepper plantations, and Kep’s crab markets. Deeper in the Cardamom ridges, secluded jungle waterways await.', link: { href: '#/regions/southern-coast', label: 'Explore more' } },
+  { img: images.homePanels[0], alt: 'Angkor Wat temple towers', eyebrow: 'Explore 3 regions', title: 'Culture & History', text: 'Begin where time stands still among ancient stones, flooded forests, and floating villages on Tonle Sap. Every carving tells a millennium-old story of living heritage and hidden temples.', link: { href: '/regions/culture-history', label: 'Explore more' } },
+  { img: images.homePanels[1], alt: 'Travellers kayaking on a Cambodian lake', eyebrow: 'Explore 3 regions', title: 'Eco-East', text: 'The Mekong greets you with endless life: fishermen, bird-filled trails. Beyond the river, highland forests showcase authentic community conservation.', link: { href: '/regions/eco-east', label: 'Explore more' } },
+  { img: images.homePanels[2], alt: 'Jungle temple ruins at dusk', eyebrow: 'Explore 3 regions', title: 'Southern Coast & Mountains', text: 'Where emerald peaks meet the sea, unwind along sleepy riverside towns, fragrant pepper plantations, and Kep’s crab markets. Deeper in the Cardamom ridges, secluded jungle waterways await.', link: { href: '/regions/southern-coast', label: 'Explore more' } },
 ]
 
 /* Tour packages in a Here & Away-style carousel: arrows in the header step one card at a time. */
@@ -68,7 +68,7 @@ function Tours() {
         {tours.map((tour) => <TourCard key={tour.id} tour={tour} datePrefix="" spotlight={Boolean(tour.badge)} />)}
       </div>
       <div className="section-more">
-        <PillButton href="#/tours">{homeCopy.toursCta}</PillButton>
+        <PillButton href="/tours">{homeCopy.toursCta}</PillButton>
       </div>
     </section>
   )
@@ -156,7 +156,7 @@ function Home() {
         <p className="eyebrow">{homeCopy.aboutEyebrow}</p>
         <div>
           <ScrollRevealText text={homeCopy.aboutStatement} />
-          <PillButton href="#/about" className="about__btn">{homeCopy.aboutCta}</PillButton>
+          <PillButton href="/about" className="about__btn">{homeCopy.aboutCta}</PillButton>
         </div>
       </section>
 
@@ -183,6 +183,7 @@ function isStagingEnvironment(): boolean {
   if (typeof window === 'undefined') return false
   const host = window.location.hostname
   const search = window.location.search
+  const path = window.location.pathname
   const hash = window.location.hash
   if (host.startsWith('staging.') || host.includes('staging') || host.includes('localhost') || host.includes('127.0.0.1')) {
     return true
@@ -191,7 +192,7 @@ function isStagingEnvironment(): boolean {
     try { sessionStorage.setItem('cambodia_staging_mode', 'true') } catch {}
     return true
   }
-  if (hash.startsWith('#/staging') || hash.startsWith('#/preview')) {
+  if (path.startsWith('/staging') || path.startsWith('/preview') || hash.startsWith('#/staging') || hash.startsWith('#/preview')) {
     try { sessionStorage.setItem('cambodia_staging_mode', 'true') } catch {}
     return true
   }
@@ -262,7 +263,7 @@ function StagingBadge() {
       </div>
       <div style={{ display: 'flex', alignItems: 'center', gap: 8, borderLeft: '1px solid rgba(255,255,255,0.15)', paddingLeft: 8 }}>
         <a
-          href="#/maintenance"
+          href="/maintenance"
           style={{ color: '#E85118', textDecoration: 'underline', fontSize: 11, fontWeight: 500 }}
         >
           Maintenance
@@ -279,12 +280,19 @@ function StagingBadge() {
   )
 }
 
-// Old #/blog links (and #/blog/<slug>) still work: they open the Stories pages.
-const normRoute = (hash: string, current: string) => {
-  if (hash === '#/staging' || hash === '#/preview') return '#/'
-  if (hash === '' || hash === '#/') return '#/'
-  if (hash.startsWith('#/blog')) return hash.replace('#/blog', '#/stories')
-  return hash.startsWith('#/') ? hash : current
+// Old #/blog and /blog links (and /blog/<slug>) still work: they open the Stories pages.
+const normRoute = (raw: string, current: string) => {
+  const cleaned = (raw.startsWith('#/') ? raw.slice(1) : raw).replace(/\/+$/, '') || '/'
+  if (cleaned === '/staging' || cleaned === '/preview') return '/'
+  if (cleaned === '' || cleaned === '/') return '/'
+  if (cleaned.startsWith('/blog')) return cleaned.replace('/blog', '/stories')
+  return cleaned.startsWith('/') ? cleaned : current
+}
+
+const currentLocationRoute = () => {
+  const hashPath = window.location.hash.replace(/^#/, '')
+  if (hashPath.startsWith('/')) return hashPath
+  return window.location.pathname
 }
 
 /** Resolves once the new page's banner photo (or first image) is decoded, or after `max` ms. */
@@ -323,7 +331,7 @@ function holdScroll(on: boolean) {
 export default function App() {
   const [, rerender] = useReducer((n: number) => n + 1, 0)
   const [isStaging, setIsStaging] = useState(isStagingEnvironment)
-  const [route, setRoute] = useState(() => normRoute(window.location.hash, '#/'))
+  const [route, setRoute] = useState(() => normRoute(currentLocationRoute(), '/'))
   const routeRef = useRef(route)
   const overlay = useRef<HTMLDivElement>(null)
   const logo = useRef<SVGSVGElement>(null)
@@ -350,17 +358,18 @@ export default function App() {
             holdScroll(false)
             busy.current = false
             // A link clicked by browser history while we were busy: catch up now.
-            if (normRoute(window.location.hash, routeRef.current) !== routeRef.current) on()
+            if (normRoute(currentLocationRoute(), routeRef.current) !== routeRef.current) on()
           },
         })
       })
     }
     const on = () => {
-      if (window.location.hash.startsWith('#/staging') || window.location.hash.startsWith('#/preview')) {
+      const raw = currentLocationRoute()
+      if (raw.startsWith('/staging') || raw.startsWith('/preview')) {
         try { sessionStorage.setItem('cambodia_staging_mode', 'true') } catch {}
         setIsStaging(true)
       }
-      const next = normRoute(window.location.hash, routeRef.current)
+      const next = normRoute(raw, routeRef.current)
       if (next === routeRef.current || busy.current) return
       const el = overlay.current, mark = logo.current
       if (!el || !mark || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return swap(next)
@@ -384,7 +393,7 @@ export default function App() {
       gsap.timeline({
         onComplete: () => {
           root.classList.add('is-page-loading')
-          swap(normRoute(window.location.hash, routeRef.current))
+          swap(normRoute(currentLocationRoute(), routeRef.current))
           // Let the new page mount, then wait for its banner photo before lifting the panel.
           requestAnimationFrame(() => requestAnimationFrame(() => { heroReady().then(reveal) }))
         },
@@ -402,36 +411,47 @@ export default function App() {
         .to(l2, { y: 0, duration: 0.3, ease: 'expo.out', stagger: 0.015 }, 0.34)
         .to({}, { duration: 0.02 })
     }
+    // Upgrade any legacy #/... URL to a clean path on mount.
+    const hashPath = window.location.hash.replace(/^#/, '')
+    if (hashPath.startsWith('/')) {
+      window.history.replaceState({}, '', normRoute(hashPath, '/'))
+    }
+    window.addEventListener('popstate', on)
+    window.addEventListener('app:navigate', on)
     window.addEventListener('hashchange', on)
-    return () => window.removeEventListener('hashchange', on)
+    return () => {
+      window.removeEventListener('popstate', on)
+      window.removeEventListener('app:navigate', on)
+      window.removeEventListener('hashchange', on)
+    }
   }, [])
   useTitleReveal(route)
   const pages: Record<string, ComponentType> = {
-    '#/': isStaging ? Home : ComingSoonPage,
-    '#/home': Home,
-    '#/coming-soon': ComingSoonPage,
-    '#/maintenance': ComingSoonPage,
-    '#/package': PackageDetails,
-    '#/customize': CustomTripPage,
-    '#/tours': ToursPage,
-    '#/stories': BlogPage,
-    '#/about': AboutPage,
-    '#/ethical-tourism': EthicalTourismPage,
-    '#/contact': ContactPage,
-    '#/privacy': PrivacyPage,
-    '#/terms': TermsPage,
+    '/': isStaging ? Home : ComingSoonPage,
+    '/home': Home,
+    '/coming-soon': ComingSoonPage,
+    '/maintenance': ComingSoonPage,
+    '/package': PackageDetails,
+    '/customize': CustomTripPage,
+    '/tours': ToursPage,
+    '/stories': BlogPage,
+    '/about': AboutPage,
+    '/ethical-tourism': EthicalTourismPage,
+    '/contact': ContactPage,
+    '/privacy': PrivacyPage,
+    '/terms': TermsPage,
   }
-  // Story articles live at #/stories/<slug>, tour packages at #/package/<slug>, regions at #/regions/<slug>,
-  // and suggested journeys at #/customize/<suggestion-id> so the app transition runs on planner ↔ detail.
-  const isDynamic = route.startsWith('#/stories/') || route.startsWith('#/regions/') || route.startsWith('#/package/') || route.startsWith('#/customize/')
+  // Story articles live at /stories/<slug>, tour packages at /package/<slug>, regions at /regions/<slug>,
+  // and suggested journeys at /customize/<suggestion-id> so the app transition runs on planner ↔ detail.
+  const isDynamic = route.startsWith('/stories/') || route.startsWith('/regions/') || route.startsWith('/package/') || route.startsWith('/customize/')
   const Page = isDynamic ? null : pages[route] ?? Home
   return (
     <>
       {Page ? <Page key={route} />
-        : route.startsWith('#/package/') ? <PackageDetails key={route} slug={decodeURIComponent(route.slice('#/package/'.length))} />
-        : route.startsWith('#/regions/') ? <RegionPage key={route} slug={decodeURIComponent(route.slice('#/regions/'.length))} />
-        : route.startsWith('#/customize/') ? <CustomTripPage key={route} slug={decodeURIComponent(route.slice('#/customize/'.length))} />
-        : <BlogPostPage key={route} slug={decodeURIComponent(route.slice('#/stories/'.length))} />}
+        : route.startsWith('/package/') ? <PackageDetails key={route} slug={decodeURIComponent(route.slice('/package/'.length))} />
+        : route.startsWith('/regions/') ? <RegionPage key={route} slug={decodeURIComponent(route.slice('/regions/'.length))} />
+        : route.startsWith('/customize/') ? <CustomTripPage key={route} slug={decodeURIComponent(route.slice('/customize/'.length))} />
+        : <BlogPostPage key={route} slug={decodeURIComponent(route.slice('/stories/'.length))} />}
       {isStaging && <StagingBadge />}
       <div className="ptx" ref={overlay} aria-hidden="true">
         {/* Logo built from separate pieces (src/logoParts.ts) so the transition can animate it. Static masks:

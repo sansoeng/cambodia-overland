@@ -21,7 +21,7 @@ export default function BlogPostPage({ slug }: { slug: string }) {
         <main className="post post--missing">
           <p className="eyebrow">Stories</p>
           <h1 className="post__title">We couldn’t find that story.</h1>
-          <PillButton href="#/stories">Back to all stories</PillButton>
+          <PillButton href="/stories">Back to all stories</PillButton>
         </main>
         <Footer />
       </div>
@@ -37,7 +37,7 @@ export default function BlogPostPage({ slug }: { slug: string }) {
       <main>
         <article className="post">
           <header className="post__head">
-            <Reveal><a className="post__back" href="#/stories"><span aria-hidden="true">←</span> All stories</a></Reveal>
+            <Reveal><a className="post__back" href="/stories"><span aria-hidden="true">←</span> All stories</a></Reveal>
             <Reveal delay={60}>
               <p className="post__meta"><span>{story.tag}</span><span><time dateTime={story.date}>{formatDate(story.date)}</time></span><span>{story.read} min read</span></p>
             </Reveal>
@@ -100,7 +100,7 @@ export default function BlogPostPage({ slug }: { slug: string }) {
 
         <div className="listing__bar">
           <h2 className="listing__sub">Keep reading</h2>
-          <a className="listing__count post__all" href="#/stories">View all stories</a>
+          <a className="listing__count post__all" href="/stories">View all stories</a>
         </div>
         <div className="listing__grid">
           {related.map((s, i) => (

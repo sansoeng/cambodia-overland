@@ -50,19 +50,19 @@ const PAGE_SIZE = 50
 const previewUrl = (type: string, slug: string) => {
   switch (type) {
     case 'about':
-      return '/#/about'
+      return '/about'
     case 'ethical':
-      return '/#/ethical-tourism'
+      return '/ethical-tourism'
     case 'tours':
-      return slug ? `/#/package/${encodeURIComponent(slug)}` : '/#/tours'
+      return slug ? `/package/${encodeURIComponent(slug)}` : '/tours'
     case 'regions':
-      return `/#/regions/${encodeURIComponent(slug)}`
+      return `/regions/${encodeURIComponent(slug)}`
     case 'stories':
-      return `/#/stories/${encodeURIComponent(slug)}`
+      return `/stories/${encodeURIComponent(slug)}`
     case 'pages':
-      return slug === 'contact' ? '/#/contact' : '/#/'
+      return slug === 'contact' ? '/contact' : '/'
     default:
-      return '/#/'
+      return '/'
   }
 }
 

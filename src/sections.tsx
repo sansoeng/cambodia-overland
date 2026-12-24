@@ -142,7 +142,7 @@ export function Purpose() {
         <Reveal>
           <h2>{homeCopy.purposeStatement}</h2>
         </Reveal>
-        <Reveal className="purpose__btn" delay={120}><PillButton href="#/ethical-tourism">{homeCopy.purposeCta}</PillButton></Reveal>
+        <Reveal className="purpose__btn" delay={120}><PillButton href="/ethical-tourism">{homeCopy.purposeCta}</PillButton></Reveal>
       </div>
       <div className="purpose__marquee">
         <div className="purpose__track">
@@ -284,7 +284,7 @@ export function Stories() {
         {stories.map((s) => <StoryCard key={s.title} story={s} />)}
       </div>
       <div className="section-more">
-        <PillButton href="#/stories">View all stories</PillButton>
+        <PillButton href="/stories">View all stories</PillButton>
       </div>
     </section>
   )
@@ -428,8 +428,8 @@ export function Footer() {
             <div className="footer__meta">
               <p>© 2026 Cambodia Overland · Reg. No. 5000636459 · All rights reserved.</p>
               <nav className="footer__legal" aria-label="Legal">
-                <a className="footer__link" href="#/privacy">Privacy Policy</a>
-                <a className="footer__link" href="#/terms">Terms &amp; Conditions</a>
+                <a className="footer__link" href="/privacy">Privacy Policy</a>
+                <a className="footer__link" href="/terms">Terms &amp; Conditions</a>
               </nav>
               <button type="button" className="footer__link footer__top-btn" onClick={() => scrollToTarget(0)}>Back to top</button>
             </div>

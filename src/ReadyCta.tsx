@@ -236,7 +236,7 @@ export function ReadyCta() {
             </h2>
             <div className="ready__copy">
               <p>{homeCopy.readyIntro}</p>
-              <PillButton href="#/customize" className="ready__cta">{homeCopy.readyCta || 'Customise your trip'}</PillButton>
+              <PillButton href="/customize" className="ready__cta">{homeCopy.readyCta || 'Customise your trip'}</PillButton>
             </div>
           </div>
         </div>

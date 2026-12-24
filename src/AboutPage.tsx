@@ -302,7 +302,7 @@ export default function AboutPage() {
               <Reveal><p>Our founder grew up in a farming village in Banteay Meanchey and began guiding at the temples of Angkor after moving to Siem Reap. Travellers kept asking to see more: the countryside, the markets, the families behind the food. So he started showing them.</p></Reveal>
               <Reveal delay={100}><p>Today we are a close team of guides, drivers and trip specialists, still based in Siem Reap. We plan every trip ourselves, travel every route we sell, and stay with you from the first message to the ride back to the airport.</p></Reveal>
             </div>
-            <PillButton href="#/tours" className="about__btn">Explore our tours</PillButton>
+            <PillButton href="/tours" className="about__btn">Explore our tours</PillButton>
           </div>
         </section>
 
@@ -334,7 +334,7 @@ export default function AboutPage() {
             <div className="ab__integrity-copy">
               <Reveal delay={120}><h2 id="ab-integrity-title">Travel integrity</h2></Reveal>
               <Reveal delay={200}><p>We are guests in Cambodia&apos;s temples, forests and villages. Fair pay for local teams, no animal or orphanage tourism, and a lighter footprint on every trip. Here is how we travel, and how you can too.</p></Reveal>
-              <Reveal delay={280}><PillButton href="#/ethical-tourism">See more</PillButton></Reveal>
+              <Reveal delay={280}><PillButton href="/ethical-tourism">See more</PillButton></Reveal>
             </div>
           </div>
         </section>

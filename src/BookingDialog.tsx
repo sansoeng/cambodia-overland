@@ -99,7 +99,7 @@ export function BookButton({
     onBefore?.()
     open(departure)
   }
-  return <PillButton href="#/package" className={className} onClick={onClick}>{label}</PillButton>
+  return <PillButton href="/package" className={className} onClick={onClick}>{label}</PillButton>
 }
 
 type Field = 'name' | 'email' | 'phone'

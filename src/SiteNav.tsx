@@ -6,18 +6,18 @@ import { images } from './siteImages'
 
 
 export const primaryNav: NavItem[] = [
-  { label: 'Home', route: '#/home' },
-  { label: 'Tour Packages', route: '#/tours' },
+  { label: 'Home', route: '/home' },
+  { label: 'Tour Packages', route: '/tours' },
   { label: 'Community', section: 'community' },
-  { label: 'Stories', route: '#/stories' },
+  { label: 'Stories', route: '/stories' },
 ]
 
 export const secondaryNav: NavItem[] = [
-  { label: 'About Us', route: '#/about' },
+  { label: 'About Us', route: '/about' },
   { label: 'Our Story', section: 'overview' },
   { label: 'Plan Your Trip', section: 'plan' },
-  { label: 'Contact', route: '#/contact' },
-  { label: 'Coming Soon Mode', route: '#/coming-soon' },
+  { label: 'Contact', route: '/contact' },
+  { label: 'Coming Soon Mode', route: '/coming-soon' },
 ]
 
 export const socials = [
@@ -164,7 +164,7 @@ export default function SiteNav({ tone = 'light' }: { tone?: 'light' | 'dark' })
     wasOpen.current = open
   }, [open])
 
-  const home = (e: MouseEvent) => { e.preventDefault(); goTo({ label: 'Home', route: '#/home' }) }
+  const home = (e: MouseEvent) => { e.preventDefault(); goTo({ label: 'Home', route: '/home' }) }
   const cls = ['header', `is-${tone}`, scrolled && 'is-scrolled', hidden && 'is-hidden', animated && 'has-transitions'].filter(Boolean).join(' ')
 
   return (
@@ -172,7 +172,7 @@ export default function SiteNav({ tone = 'light' }: { tone?: 'light' | 'dark' })
       {createPortal(
         <header className={cls}>
           <div className="header__container">
-            <a className="header__logo" href="#/" onClick={home} aria-label="Cambodia Overland home">
+            <a className="header__logo" href="/" onClick={home} aria-label="Cambodia Overland home">
               {/* Cream wordmark over photos; the green one fades in on light pages and the scrolled bar. */}
               <img className="header__logo-light" src={images.logoLight} alt="" />
               <img className="header__logo-dark" src={images.logo} alt="" />

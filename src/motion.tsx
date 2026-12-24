@@ -297,7 +297,7 @@ export function ScrollRevealText({ text, className }: { text: string; className?
 const TITLE_SKIP = '.hero, .wtitle, .pd-dlg, .ptx, .pd__do-title, [data-no-title-reveal]'
 export function useTitleReveal(route: string) {
   useEffect(() => {
-    if (route === '#/' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    if (route === '/' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const root = document.documentElement
     const heads = [...document.querySelectorAll<HTMLElement>('main h1, .pd h1')]
       .filter((h, i, all) => all.indexOf(h) === i && !h.closest(TITLE_SKIP) && !h.querySelector('.reveal-word'))

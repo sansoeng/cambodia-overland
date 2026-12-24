@@ -52,7 +52,7 @@ export default function ComingSoonPage() {
 
       {/* Top Header with Logo */}
       <header className="coming-soon__top">
-        <a href="#/" aria-label="Cambodia Overland">
+        <a href="/" aria-label="Cambodia Overland">
           <img
             src={images.logoLight}
             alt="Cambodia Overland"

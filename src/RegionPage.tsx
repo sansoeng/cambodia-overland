@@ -57,7 +57,7 @@ export default function RegionPage({ slug }: { slug: string }) {
               <Reveal key={tour.id} delay={(i % 3) * 80}><TourCard tour={tour} showLength /></Reveal>
             ))}
           </div>
-          <div className="rg__more"><PillButton href="#/tours">View all tour packages</PillButton></div>
+          <div className="rg__more"><PillButton href="/tours">View all tour packages</PillButton></div>
         </section>
 
         <section className="rg__others" aria-labelledby="rg-others-title">
@@ -67,7 +67,7 @@ export default function RegionPage({ slug }: { slug: string }) {
           <div className="rg__others-grid">
             {others.map((r, i) => (
               <Reveal key={r.slug} delay={i * 90}>
-                <a className="rg__region" href={`#/regions/${r.slug}`}>
+                <a className="rg__region" href={`/regions/${r.slug}`}>
                   <div className="rg__region-img" data-squircle="34"><img src={r.hero} alt="" loading="lazy" /></div>
                   <div className="rg__region-copy">
                     <h3>{r.name}</h3>

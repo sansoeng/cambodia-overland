@@ -17,7 +17,7 @@ import {
 import { apiUrl } from './apiBase'
 import { images } from './siteImages'
 import { homeCopy } from './siteDefaults'
-import { lockScroll } from './smooth'
+import { lockScroll, navigateRoute } from './smooth'
 import {
   STOP_LIBRARY,
   TRIP_INTERESTS,
@@ -113,12 +113,12 @@ export default function CustomTripPage({ slug }: { slug?: string }) {
   const suggestions = TRIP_SUGGESTIONS.filter((s) => s.months.some((m) => period.months.includes(m)))
   const selected = slug ? TRIP_SUGGESTIONS.find((s) => s.id === slug) ?? null : null
 
-  // Real hash routes: the app's page transition (and browser Back) handles the planner ↔ journey detail switch.
+  // Real clean routes: the app's page transition (and browser Back) handles the planner ↔ journey detail switch.
   const openSuggestion = (id: string) => {
-    window.location.hash = `#/customize/${encodeURIComponent(id)}`
+    navigateRoute(`/customize/${encodeURIComponent(id)}`)
   }
   const closeSuggestion = () => {
-    window.location.hash = '#/customize'
+    navigateRoute('/customize')
   }
 
   return (
