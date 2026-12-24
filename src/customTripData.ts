@@ -66,6 +66,11 @@ export type CustomTripStop = {
   alt: string
   /** One short line describing the stop. */
   summary: string
+  /** Longitude / latitude for the sidebar route map. */
+  lon: number
+  lat: number
+  /** Label placement on the mini map ('l' = left of pin). */
+  mapLabel?: 'l' | 'r'
 }
 
 /** Every destination that appears in a sample journey. */
@@ -78,6 +83,9 @@ export const STOP_LIBRARY: Record<string, CustomTripStop> = {
     img: images.tours.phnomPenh,
     alt: 'Riverside buildings and boats in Phnom Penh',
     summary: 'Royal Palace, riverside cafés and Cambodia’s history.',
+    lon: 104.916,
+    lat: 11.556,
+    mapLabel: 'l',
   },
   kampot: {
     id: 'kampot',
@@ -87,6 +95,9 @@ export const STOP_LIBRARY: Record<string, CustomTripStop> = {
     img: images.tripStays.kampot,
     alt: 'Riverside hotel in Kampot with Bokor Mountain in the distance',
     summary: 'Colonial riverfront and pepper-farm countryside.',
+    lon: 104.181,
+    lat: 10.61,
+    mapLabel: 'r',
   },
   'phum-teuk-sre': {
     id: 'phum-teuk-sre',
@@ -96,6 +107,9 @@ export const STOP_LIBRARY: Record<string, CustomTripStop> = {
     img: images.tripStays.phumTeukSre,
     alt: 'Wooden riverfront bungalow at Phum Teuk Sre in the Sre Ambel countryside',
     summary: 'Riverfront bungalow in the Cardamom foothills.',
+    lon: 103.75,
+    lat: 11.12,
+    mapLabel: 'l',
   },
   'tatai-river': {
     id: 'tatai-river',
@@ -105,6 +119,9 @@ export const STOP_LIBRARY: Record<string, CustomTripStop> = {
     img: images.tripStays.tatai,
     alt: 'Floating safari tents at Canvas & Orchids Retreat on the Tatai River',
     summary: 'Rainforest, waterfalls and floating tents.',
+    lon: 103.13,
+    lat: 11.58,
+    mapLabel: 'r',
   },
   battambang: {
     id: 'battambang',
@@ -114,6 +131,9 @@ export const STOP_LIBRARY: Record<string, CustomTripStop> = {
     img: images.tripStays.battambang,
     alt: 'Colonial-era shophouses on a quiet street in Battambang',
     summary: 'Countryside villages and the Phnom Sampov bats.',
+    lon: 103.198,
+    lat: 13.095,
+    mapLabel: 'l',
   },
   'siem-reap': {
     id: 'siem-reap',
@@ -123,6 +143,9 @@ export const STOP_LIBRARY: Record<string, CustomTripStop> = {
     img: images.homePanels[0],
     alt: 'Ancient temple ruins at Angkor',
     summary: 'Angkor Wat sunrise, Ta Prohm and Bayon.',
+    lon: 103.856,
+    lat: 13.363,
+    mapLabel: 'l',
   },
   'phnom-kulen': {
     id: 'phnom-kulen',
@@ -132,6 +155,9 @@ export const STOP_LIBRARY: Record<string, CustomTripStop> = {
     img: images.tripHighlights[1],
     alt: 'Waterfall in a Cambodian forest',
     summary: 'Waterfall, River of a Thousand Lingas and Beng Mealea.',
+    lon: 104.12,
+    lat: 13.56,
+    mapLabel: 'r',
   },
   mekong: {
     id: 'mekong',
@@ -141,6 +167,9 @@ export const STOP_LIBRARY: Record<string, CustomTripStop> = {
     img: images.sampleTrips.mekong,
     alt: 'The Mekong River near Kratie in Cambodia',
     summary: 'Mekong kayaking, Sopheakmit falls and Koh Han camping.',
+    lon: 105.97,
+    lat: 13.52,
+    mapLabel: 'r',
   },
   kratie: {
     id: 'kratie',
@@ -150,6 +179,9 @@ export const STOP_LIBRARY: Record<string, CustomTripStop> = {
     img: images.community[1],
     alt: 'River homes and boats along a quiet Cambodian waterway',
     summary: 'Dolphin kayaking at Kampi and peaceful Koh Trong.',
+    lon: 106.019,
+    lat: 12.488,
+    mapLabel: 'r',
   },
   'tonle-sap': {
     id: 'tonle-sap',
@@ -159,6 +191,9 @@ export const STOP_LIBRARY: Record<string, CustomTripStop> = {
     img: images.community[3],
     alt: 'Brightly painted stilt houses in a Cambodian fishing village',
     summary: 'Stilted village, flooded forest and lake sunsets.',
+    lon: 103.98,
+    lat: 13.21,
+    mapLabel: 'r',
   },
 }
 
@@ -219,6 +254,10 @@ export type TripSuggestion = {
   itinerary: TripSuggestionDay[]
   included: string[]
   notIncluded?: string[]
+  /** One short line summarizing what isn't included. */
+  exclusionsLine?: string
+  /** Short pace label for the key-facts strip under the title. */
+  activityLevel?: string
 }
 
 export const TRIP_SUGGESTIONS: TripSuggestion[] = [
@@ -327,13 +366,8 @@ export const TRIP_SUGGESTIONS: TripSuggestion[] = [
       'Private car/minivan, tuk-tuk, bikes and kayaks',
       'One-way Siem Reap airport transfer',
     ],
-    notIncluded: [
-      'International flights & Cambodia visa fees',
-      'City hotels in Siem Reap & Phnom Penh (Days 1–3 & 7), unless requested',
-      'Meals & drinks not listed in the itinerary',
-      'Travel insurance & personal expenses',
-      'Tips for guides and drivers',
-    ],
+    exclusionsLine: 'Flights, visa, insurance, city hotels (optional), unlisted meals & tips.',
+    activityLevel: 'Easy–Moderate',
   },
   {
     id: 'cambodia-discovery',
@@ -481,13 +515,8 @@ export const TRIP_SUGGESTIONS: TripSuggestion[] = [
       'English-speaking guide for the trip, except airport transfers',
       'All excursions mentioned, by private air-conditioned minivan with water',
     ],
-    notIncluded: [
-      'International flights & Cambodia visa fees',
-      'Meals & drinks not listed in the itinerary',
-      'Travel insurance & personal expenses',
-      'Optional activities not mentioned',
-      'Tips for guides and drivers',
-    ],
+    exclusionsLine: 'Flights, visa, insurance, unlisted meals & tips.',
+    activityLevel: 'Moderate',
   },
   {
     id: 'cardamoms-tonle-sap',
@@ -586,12 +615,8 @@ export const TRIP_SUGGESTIONS: TripSuggestion[] = [
       'Private air-conditioned minivan and transfers',
       'Kayaking, boat trips and excursions as mentioned',
     ],
-    notIncluded: [
-      'International flights & Cambodia visa fees',
-      'Meals & drinks not listed in the itinerary',
-      'Travel insurance & personal expenses',
-      'Tips for guides and drivers',
-    ],
+    exclusionsLine: 'Flights, visa, insurance, unlisted meals & tips.',
+    activityLevel: 'Easy–Moderate',
   },
 ]
 

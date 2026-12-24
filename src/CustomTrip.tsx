@@ -1,10 +1,18 @@
 import { useCallback, useEffect, useId, useMemo, useRef, useState, type FormEvent, type RefObject } from 'react'
 import { createPortal } from 'react-dom'
 import { PageHero } from './Hero'
-import SiteNav from './SiteNav'
+import SiteNav, { socials } from './SiteNav'
 import { Footer } from './sections'
 import { Reveal, useFloatingLabel, usePinRefresh, useSquircles } from './motion'
 import { contact } from './ContactPage'
+import {
+  cambodiaPath,
+  lakePath,
+  mekongPath,
+  project,
+  provincesPath,
+  tonleSapRiverPath,
+} from './cambodiaGeo'
 import { apiUrl } from './apiBase'
 import { images } from './siteImages'
 import { homeCopy } from './siteDefaults'
@@ -287,6 +295,76 @@ function ArrowIcon() {
   return <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
 }
 
+function smoothRoutePath(pts: [number, number][]) {
+  const f = (v: number) => v.toFixed(1)
+  let d = `M${f(pts[0][0])} ${f(pts[0][1])}`
+  for (let i = 0; i < pts.length - 1; i++) {
+    const a = pts[i - 1] ?? pts[i], b = pts[i], c = pts[i + 1], e = pts[i + 2] ?? c
+    d += `C${f(b[0] + (c[0] - a[0]) / 6)} ${f(b[1] + (c[1] - a[1]) / 6)} ${f(c[0] - (e[0] - b[0]) / 6)} ${f(c[1] - (e[1] - b[1]) / 6)} ${f(c[0])} ${f(c[1])}`
+  }
+  return d
+}
+
+/** Compact dark-green route card embedded in the sticky booking sidebar. */
+function MiniRouteMap({ stops, routeNames }: { stops: ReturnType<typeof stopsForSuggestion>; routeNames: string[] }) {
+  const pts = useMemo(() => stops.map((s) => project([s.lon, s.lat])), [stops])
+  const route = useMemo(() => (pts.length >= 2 ? smoothRoutePath(pts) : ''), [pts])
+  if (!pts.length) return null
+  return (
+    <div className="ctrip-minimap" aria-label={`Route map: ${routeNames.join(' to ')}`}>
+      <svg viewBox="20 18 560 472" role="img" aria-hidden="true">
+        <path className="ctrip-minimap__kh" d={cambodiaPath} />
+        <path className="ctrip-minimap__prov" d={provincesPath} />
+        <path className="ctrip-minimap__lake" d={lakePath} />
+        <path className="ctrip-minimap__river" d={mekongPath} />
+        <path className="ctrip-minimap__river ctrip-minimap__river--thin" d={tonleSapRiverPath} />
+        {route && <path className="ctrip-minimap__route" d={route} />}
+        {stops.map((s, i) => {
+          const [x, y] = pts[i]
+          const left = s.mapLabel === 'l'
+          const shortName = routeNames[i] || s.name.split(' & ')[0]
+          return (
+            <g key={s.id} transform={`translate(${x.toFixed(1)} ${y.toFixed(1)})`}>
+              <circle className="ctrip-minimap__dot" r={i === 0 || i === stops.length - 1 ? 6.5 : 4.5} />
+              <text
+                className="ctrip-minimap__label"
+                x={left ? -10 : 10}
+                y={4}
+                textAnchor={left ? 'end' : 'start'}
+              >
+                {shortName}
+              </text>
+            </g>
+          )
+        })}
+      </svg>
+    </div>
+  )
+}
+
+function AskStrip() {
+  const instagram = socials.find((s) => s.label === 'Instagram')?.href || 'https://www.instagram.com/cambodiaoverland.travel/'
+  return (
+    <section className="ctrip-ask" aria-label="Questions before you request">
+      <p className="ctrip-ask__title">Got questions first?</p>
+      <div className="ctrip-ask__btns">
+        <a className="ctrip-ask__btn" href={`mailto:${contact.email}`}>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></svg>
+          Email
+        </a>
+        <a className="ctrip-ask__btn" href={contact.whatsapp} target="_blank" rel="noopener noreferrer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.5 7.5L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5Z" /></svg>
+          WhatsApp
+        </a>
+        <a className="ctrip-ask__btn" href={instagram} target="_blank" rel="noopener noreferrer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r=".7" fill="currentColor" stroke="none" /></svg>
+          Instagram
+        </a>
+      </div>
+    </section>
+  )
+}
+
 function TripDetail({
   suggestion,
   periodLabel,
@@ -350,6 +428,28 @@ function TripDetail({
         </button>
         <p className="eyebrow">Past guest trip · {periodLabel}</p>
         <h1>{suggestion.title}</h1>
+        <ul className="ctrip-pd__facts" aria-label="Trip facts">
+          <li>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2" /><path d="M4 10h16M8 3v4M16 3v4" /></svg>
+            {suggestion.days} days
+          </li>
+          {suggestion.route.length >= 2 && (
+            <li>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z" /><circle cx="12" cy="9.5" r="2.2" /></svg>
+              {suggestion.route[0]} → {suggestion.route[suggestion.route.length - 1]}
+            </li>
+          )}
+          <li>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8" /></svg>
+            Private
+          </li>
+          {suggestion.activityLevel && (
+            <li>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m3 17 5-5 4 4 6-8 3 4" /></svg>
+              {suggestion.activityLevel}
+            </li>
+          )}
+        </ul>
       </header>
 
       <div className="pd__gwrap">
@@ -422,38 +522,21 @@ function TripDetail({
             })}
           </div>
           <hr />
-          <div className="ctrip-pd__incgrid">
-            <div>
-              <h2 className="pd__h3">What’s included</h2>
-              <ul className="pd__list ctrip-pd__list">
-                {suggestion.included.map((item) => (
-                  <li key={item}>
-                    <svg className="pd__check" viewBox="0 0 28 28" width={28} height={28} aria-hidden="true">
-                      <circle cx="14" cy="14" r="13" pathLength={1} />
-                      <path d="M9 14.5l3.2 3.2L19 11" pathLength={1} />
-                    </svg>
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            {suggestion.notIncluded && suggestion.notIncluded.length > 0 && (
-              <div>
-                <h2 className="pd__h3">Not included</h2>
-                <ul className="pd__list is-no ctrip-pd__list">
-                  {suggestion.notIncluded.map((item) => (
-                    <li key={item}>
-                      <svg className="pd__check" viewBox="0 0 28 28" width={28} height={28} aria-hidden="true">
-                        <circle cx="14" cy="14" r="13" pathLength={1} />
-                        <path d="M10.5 10.5l7 7M17.5 10.5l-7 7" pathLength={1} />
-                      </svg>
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-          </div>
+          <h2 className="pd__h3">What’s included</h2>
+          <ul className="pd__list ctrip-pd__list ctrip-pd__list--cols">
+            {suggestion.included.map((item) => (
+              <li key={item}>
+                <svg className="pd__check" viewBox="0 0 28 28" width={24} height={24} aria-hidden="true">
+                  <circle cx="14" cy="14" r="13" pathLength={1} />
+                  <path d="M9 14.5l3.2 3.2L19 11" pathLength={1} />
+                </svg>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+          {suggestion.exclusionsLine && (
+            <p className="ctrip-pd__excl"><strong>Not included:</strong> {suggestion.exclusionsLine}</p>
+          )}
           {suggestion.stayNote && (
             <p className="ctrip-pd__staynote">{suggestion.stayNote}</p>
           )}
@@ -466,7 +549,7 @@ function TripDetail({
               <strong>{money(suggestion.price)}</strong>
               <span className="pd-price-line__unit">per person</span>
             </span>
-            <em>{suggestion.days} days · {suggestion.nights} nights · private trip</em>
+            <em>Free tailored quote · no payment now</em>
           </div>
           <div className="pd__date ctrip-pd__date">
             <svg className="pd__date-svg" viewBox="0 0 24 24" width={40} height={40} fill="none" aria-hidden="true">
@@ -481,9 +564,11 @@ function TripDetail({
             <span className="btn-split__label">Customise this trip</span>
             <span className="btn-split__icon" aria-hidden="true"><ArrowIcon /></span>
           </button>
-          <small>Tailored quote in 1 working day. No payment now.</small>
+          <MiniRouteMap stops={stops} routeNames={suggestion.route} />
         </aside>
       </div>
+
+      <AskStrip />
 
       <RequestDialog
         open={dialog === 'request'}
