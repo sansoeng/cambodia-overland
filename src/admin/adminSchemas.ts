@@ -212,7 +212,7 @@ export const SCHEMAS: Record<string, ContentSchema> = {
           days: 5,
           featured: true,
           badge: '',
-          image: '/assets/cinema-angkor-dawn.jpg',
+          image: '/assets/unsplash-angkor-dawn.jpg',
           durationLabel: '5 days, 4 nights',
           groupSize: '8–22 travellers',
           activityLevel: 'Moderate',
