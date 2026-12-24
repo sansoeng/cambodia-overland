@@ -71,7 +71,10 @@ export default function RouteMap({
                 onMouseEnter={hover(i)} onMouseLeave={hover(null)} onFocus={hover(i)} onBlur={hover(null)}
               >
                 <span className="rm__num">{String(i + 1).padStart(2, '0')}</span>
-                <span className="rm__name">{s.name}</span>
+                <span className="rm__main">
+                  <span className="rm__name">{s.name}</span>
+                  {s.description && <span className="rm__desc">{s.description}</span>}
+                </span>
                 <span className="rm__days">{s.days}</span>
               </button>
             </li>

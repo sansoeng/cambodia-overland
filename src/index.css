@@ -1565,8 +1565,10 @@ html.lenis { scroll-behavior: auto; }
 .rm__stop.is-dim { opacity: .35; }
 .rm__stop:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; border-radius: 8px; }
 .rm__num { font-size: var(--fs-subtext); color: var(--color-grey); font-variant-numeric: tabular-nums; }
-.rm__name { font: var(--fw-title) clamp(20px, 1.8vw, 26px)/1.15 var(--font-medium); letter-spacing: -.02em; transition: transform .4s cubic-bezier(.2, .8, .2, 1); }
-.rm__stop.is-active .rm__name { transform: translateX(6px); }
+.rm__main { display: flex; flex-direction: column; gap: 4px; min-width: 0; transition: transform .4s cubic-bezier(.2, .8, .2, 1); }
+.rm__name { font: var(--fw-title) clamp(20px, 1.8vw, 26px)/1.15 var(--font-medium); letter-spacing: -.02em; }
+.rm__desc { font-size: var(--fs-subtext); line-height: 1.45; color: var(--color-grey); }
+.rm__stop.is-active .rm__main { transform: translateX(6px); }
 .rm__days { font-size: var(--fs-subtext); color: var(--color-grey); white-space: nowrap; }
 /* Quiet map: cream card, white Cambodia, route drawn once, small dots; names appear only on hover. */
 .rm__map { margin: 0; padding: calc(32 * var(--u)); border-radius: 44px; background: var(--color-background-alt); overflow: hidden; }

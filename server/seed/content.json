@@ -300,6 +300,7 @@
           {
             "name": "Siem Reap",
             "days": "5:00 AM pick-up",
+            "description": "Early 5:00 AM pick-up from your hotel.",
             "lon": 103.86,
             "lat": 13.362,
             "label": "r",
@@ -308,6 +309,7 @@
           {
             "name": "Angkor Wat",
             "days": "Sunrise",
+            "description": "First light over the towers reflected in the moat.",
             "lon": 103.867,
             "lat": 13.412,
             "label": "l",
@@ -316,6 +318,7 @@
           {
             "name": "Ta Prohm",
             "days": "Morning",
+            "description": "Local coffee stop and tree-root temple ruins.",
             "lon": 103.879,
             "lat": 13.435,
             "label": "r",
@@ -324,6 +327,7 @@
           {
             "name": "Angkor Thom & Bayon",
             "days": "Morning",
+            "description": "Victory Gate, quiet Preah Palilay and stone faces.",
             "lon": 103.859,
             "lat": 13.443,
             "label": "l",
@@ -574,6 +578,7 @@
           {
             "name": "Siem Reap",
             "days": "Day 01–02",
+            "description": "Arrival, Angkor Wat and quiet forest temples by bike.",
             "lon": 103.86,
             "lat": 13.362,
             "label": "r",
@@ -582,6 +587,7 @@
           {
             "name": "Battambang",
             "days": "Day 03–04",
+            "description": "Tonle Sap boat cruise, village cycling and bats at dusk.",
             "lon": 103.198,
             "lat": 13.095,
             "label": "l",
@@ -590,6 +596,7 @@
           {
             "name": "Tatai River",
             "days": "Day 05–06",
+            "description": "Cardamom rainforest, mangrove kayaking and waterfalls.",
             "lon": 103.12,
             "lat": 11.58,
             "label": "l",
@@ -598,6 +605,7 @@
           {
             "name": "Phum Teuk Sre",
             "days": "Day 07",
+            "description": "Rural bungalow stay with golden-hour countryside views.",
             "lon": 103.77,
             "lat": 11.12,
             "label": "r",
@@ -606,6 +614,7 @@
           {
             "name": "Kampot",
             "days": "Day 08–09",
+            "description": "Cloud River sunrise, riverside cafés and pepper farms.",
             "lon": 104.18,
             "lat": 10.61,
             "label": "l",
@@ -614,6 +623,7 @@
           {
             "name": "Ha Tien, Vietnam",
             "days": "Day 10",
+            "description": "Overland border crossing to Vietnam, or onward via Phnom Penh.",
             "lon": 104.48,
             "lat": 10.38,
             "label": "r",
@@ -892,6 +902,7 @@
           {
             "name": "Siem Reap",
             "days": "Day 01 & 04",
+            "description": "Start and finish in Siem Reap.",
             "lon": 103.86,
             "lat": 13.362,
             "label": "r",
@@ -900,6 +911,7 @@
           {
             "name": "Phnom Kulen",
             "days": "Day 01–02",
+            "description": "Hidden temples, Reclining Buddha and waterfall swim.",
             "lon": 104.11,
             "lat": 13.58,
             "label": "l",
@@ -908,6 +920,7 @@
           {
             "name": "Koh Han",
             "days": "Day 02–03",
+            "description": "Kayaking and riverside camping on the upper Mekong.",
             "lon": 105.98,
             "lat": 13.73,
             "label": "r",
@@ -916,6 +929,7 @@
           {
             "name": "Sopheakmit Waterfall",
             "days": "Day 03",
+            "description": "Thundering border cascades along the Mekong.",
             "lon": 105.97,
             "lat": 14.05,
             "label": "l",
@@ -924,6 +938,7 @@
           {
             "name": "Beng Mealea Lodge",
             "days": "Day 03",
+            "description": "Quiet overnight stay near the jungle temple.",
             "lon": 104.23,
             "lat": 13.47,
             "label": "r",
@@ -1111,6 +1126,7 @@
           {
             "name": "Siem Reap",
             "days": "Day 01 & 02",
+            "description": "Departure and return by vintage Jeep.",
             "lon": 103.86,
             "lat": 13.362,
             "label": "r",
@@ -1119,6 +1135,7 @@
           {
             "name": "Beng Mealea",
             "days": "Day 01",
+            "description": "Overgrown jungle courtyards and fallen stones.",
             "lon": 104.23,
             "lat": 13.47,
             "label": "r",
@@ -1127,6 +1144,7 @@
           {
             "name": "Phnom Kulen",
             "days": "Day 01–02",
+            "description": "Quiet dusk waterfall swim and cliffside camping.",
             "lon": 104.11,
             "lat": 13.58,
             "label": "l",

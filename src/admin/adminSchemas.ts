@@ -465,6 +465,13 @@ export const SCHEMAS: Record<string, ContentSchema> = {
         itemFields: [
           { key: 'name', label: 'Stop name', type: 'text', placeholder: 'e.g. Siem Reap' },
           { key: 'days', label: 'Days label', type: 'text', placeholder: 'e.g. Day 01–02' },
+          {
+            key: 'description',
+            label: 'Short description',
+            type: 'text',
+            placeholder: 'e.g. Arrival, Angkor Wat and quiet forest temples by bike.',
+            wide: true,
+          },
           { key: 'lat', label: 'Latitude', type: 'number', hint: 'e.g. 13.362' },
           { key: 'lon', label: 'Longitude', type: 'number', hint: 'e.g. 103.86' },
           {

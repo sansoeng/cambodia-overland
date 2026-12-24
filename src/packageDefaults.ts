@@ -39,6 +39,7 @@ export type PackageGuide = PackageLeader
 export type RouteStop = {
   name: string
   days: string
+  description?: string
   lon: number
   lat: number
   label: 'l' | 'r'
@@ -197,12 +198,60 @@ export const DEFAULT_DISCOVERY_DETAILS: Omit<PackageDetailsData, 'slug' | 'title
   routeTitle: 'Six stops,\none journey',
   routeMap: 'cambodia',
   routeStops: [
-    { name: 'Siem Reap', days: 'Day 01–02', lon: 103.86, lat: 13.362, label: 'r', img: images.itineraryDays[1].main },
-    { name: 'Battambang', days: 'Day 03–04', lon: 103.198, lat: 13.095, label: 'l', img: images.itineraryDays[3].main },
-    { name: 'Tatai River', days: 'Day 05–06', lon: 103.12, lat: 11.58, label: 'l', img: images.tripHighlights[1] },
-    { name: 'Phum Teuk Sre', days: 'Day 07', lon: 103.77, lat: 11.12, label: 'r', img: images.itineraryDays[6].main },
-    { name: 'Kampot', days: 'Day 08–09', lon: 104.18, lat: 10.61, label: 'l', img: images.itineraryDays[8].main },
-    { name: 'Ha Tien, Vietnam', days: 'Day 10', lon: 104.48, lat: 10.38, label: 'r', img: images.itineraryDays[9].main },
+    {
+      name: 'Siem Reap',
+      days: 'Day 01–02',
+      description: 'Arrival, Angkor Wat and quiet forest temples by bike.',
+      lon: 103.86,
+      lat: 13.362,
+      label: 'r',
+      img: images.itineraryDays[1].main,
+    },
+    {
+      name: 'Battambang',
+      days: 'Day 03–04',
+      description: 'Tonle Sap boat cruise, village cycling and bats at dusk.',
+      lon: 103.198,
+      lat: 13.095,
+      label: 'l',
+      img: images.itineraryDays[3].main,
+    },
+    {
+      name: 'Tatai River',
+      days: 'Day 05–06',
+      description: 'Cardamom rainforest, mangrove kayaking and waterfalls.',
+      lon: 103.12,
+      lat: 11.58,
+      label: 'l',
+      img: images.tripHighlights[1],
+    },
+    {
+      name: 'Phum Teuk Sre',
+      days: 'Day 07',
+      description: 'Rural bungalow stay with golden-hour countryside views.',
+      lon: 103.77,
+      lat: 11.12,
+      label: 'r',
+      img: images.itineraryDays[6].main,
+    },
+    {
+      name: 'Kampot',
+      days: 'Day 08–09',
+      description: 'Cloud River sunrise, riverside cafés and pepper farms.',
+      lon: 104.18,
+      lat: 10.61,
+      label: 'l',
+      img: images.itineraryDays[8].main,
+    },
+    {
+      name: 'Ha Tien, Vietnam',
+      days: 'Day 10',
+      description: 'Overland border crossing to Vietnam, or onward via Phnom Penh.',
+      lon: 104.48,
+      lat: 10.38,
+      label: 'r',
+      img: images.itineraryDays[9].main,
+    },
   ],
   highlights: [
     {
@@ -393,11 +442,51 @@ export const DEFAULT_KULEN_MEKONG_DETAILS: Omit<PackageDetailsData, 'slug' | 'ti
   routeTitle: 'Five stops,\none river journey',
   routeMap: 'cambodia',
   routeStops: [
-    { name: 'Siem Reap', days: 'Day 01 & 04', lon: 103.86, lat: 13.362, label: 'r', img: images.kulenMekong.waterfallClose },
-    { name: 'Phnom Kulen', days: 'Day 01–02', lon: 104.11, lat: 13.58, label: 'l', img: images.kulenMekong.waterfall },
-    { name: 'Koh Han', days: 'Day 02–03', lon: 105.98, lat: 13.73, label: 'r', img: images.kulenMekong.kayak },
-    { name: 'Sopheakmit Waterfall', days: 'Day 03', lon: 105.97, lat: 14.05, label: 'l', img: images.kulenMekong.river },
-    { name: 'Beng Mealea Lodge', days: 'Day 03', lon: 104.23, lat: 13.47, label: 'r', img: images.kulenMekong.floodedForest },
+    {
+      name: 'Siem Reap',
+      days: 'Day 01 & 04',
+      description: 'Start and finish in Siem Reap.',
+      lon: 103.86,
+      lat: 13.362,
+      label: 'r',
+      img: images.kulenMekong.waterfallClose,
+    },
+    {
+      name: 'Phnom Kulen',
+      days: 'Day 01–02',
+      description: 'Hidden temples, Reclining Buddha and waterfall swim.',
+      lon: 104.11,
+      lat: 13.58,
+      label: 'l',
+      img: images.kulenMekong.waterfall,
+    },
+    {
+      name: 'Koh Han',
+      days: 'Day 02–03',
+      description: 'Kayaking and riverside camping on the upper Mekong.',
+      lon: 105.98,
+      lat: 13.73,
+      label: 'r',
+      img: images.kulenMekong.kayak,
+    },
+    {
+      name: 'Sopheakmit Waterfall',
+      days: 'Day 03',
+      description: 'Thundering border cascades along the Mekong.',
+      lon: 105.97,
+      lat: 14.05,
+      label: 'l',
+      img: images.kulenMekong.river,
+    },
+    {
+      name: 'Beng Mealea Lodge',
+      days: 'Day 03',
+      description: 'Quiet overnight stay near the jungle temple.',
+      lon: 104.23,
+      lat: 13.47,
+      label: 'r',
+      img: images.kulenMekong.floodedForest,
+    },
   ],
   highlights: [
     {
@@ -497,10 +586,42 @@ export const DEFAULT_ANGKOR_SUNRISE_DETAILS: Omit<PackageDetailsData, 'slug' | '
   routeTitle: 'One morning,\nAngkor’s icons',
   routeMap: 'angkor',
   routeStops: [
-    { name: 'Siem Reap', days: '5:00 AM pick-up', lon: 103.86, lat: 13.362, label: 'r', img: images.angkorSunriseTour.cover },
-    { name: 'Angkor Wat', days: 'Sunrise', lon: 103.867, lat: 13.412, label: 'l', img: images.angkorSunriseTour.sunrise },
-    { name: 'Ta Prohm', days: 'Morning', lon: 103.879, lat: 13.435, label: 'r', img: images.angkorSunriseTour.explore },
-    { name: 'Angkor Thom & Bayon', days: 'Morning', lon: 103.859, lat: 13.443, label: 'l', img: images.angkorSunriseTour.forestTemple },
+    {
+      name: 'Siem Reap',
+      days: '5:00 AM pick-up',
+      description: 'Early 5:00 AM pick-up from your hotel.',
+      lon: 103.86,
+      lat: 13.362,
+      label: 'r',
+      img: images.angkorSunriseTour.cover,
+    },
+    {
+      name: 'Angkor Wat',
+      days: 'Sunrise',
+      description: 'First light over the towers reflected in the moat.',
+      lon: 103.867,
+      lat: 13.412,
+      label: 'l',
+      img: images.angkorSunriseTour.sunrise,
+    },
+    {
+      name: 'Ta Prohm',
+      days: 'Morning',
+      description: 'Local coffee stop and tree-root temple ruins.',
+      lon: 103.879,
+      lat: 13.435,
+      label: 'r',
+      img: images.angkorSunriseTour.explore,
+    },
+    {
+      name: 'Angkor Thom & Bayon',
+      days: 'Morning',
+      description: 'Victory Gate, quiet Preah Palilay and stone faces.',
+      lon: 103.859,
+      lat: 13.443,
+      label: 'l',
+      img: images.angkorSunriseTour.forestTemple,
+    },
   ],
   highlights: [
     {
@@ -644,9 +765,33 @@ export const DEFAULT_KULEN_JEEP_DETAILS: Omit<PackageDetailsData, 'slug' | 'titl
   routeTitle: 'Three stops,\ntwo days off-grid',
   routeMap: 'cambodia',
   routeStops: [
-    { name: 'Siem Reap', days: 'Day 01 & 02', lon: 103.86, lat: 13.362, label: 'r', img: images.kulenJeep.countryside },
-    { name: 'Beng Mealea', days: 'Day 01', lon: 104.23, lat: 13.47, label: 'r', img: images.kulenJeep.bengMealea },
-    { name: 'Phnom Kulen', days: 'Day 01–02', lon: 104.11, lat: 13.58, label: 'l', img: images.kulenJeep.waterfall },
+    {
+      name: 'Siem Reap',
+      days: 'Day 01 & 02',
+      description: 'Departure and return by vintage Jeep.',
+      lon: 103.86,
+      lat: 13.362,
+      label: 'r',
+      img: images.kulenJeep.countryside,
+    },
+    {
+      name: 'Beng Mealea',
+      days: 'Day 01',
+      description: 'Overgrown jungle courtyards and fallen stones.',
+      lon: 104.23,
+      lat: 13.47,
+      label: 'r',
+      img: images.kulenJeep.bengMealea,
+    },
+    {
+      name: 'Phnom Kulen',
+      days: 'Day 01–02',
+      description: 'Quiet dusk waterfall swim and cliffside camping.',
+      lon: 104.11,
+      lat: 13.58,
+      label: 'l',
+      img: images.kulenJeep.waterfall,
+    },
   ],
   highlights: [
     {
@@ -800,6 +945,7 @@ export function mergePackageDetails(
         .map((s) => ({
           name: String(s.name),
           days: String(s.days ?? ''),
+          description: typeof s.description === 'string' && s.description.trim() ? s.description.trim() : undefined,
           lon: Number(s.lon),
           lat: Number(s.lat),
           label: (s.label === 'l' ? 'l' : 'r') as 'l' | 'r',
