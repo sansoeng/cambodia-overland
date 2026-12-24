@@ -1213,24 +1213,27 @@ export default function PackageDetails({ slug = 'discovery' }: { slug?: string }
             <TourLeaders leaders={pkg.leaders} />
           </div>
 
-          <aside className="pd__book">
-            {slug === 'angkor-sunrise' && (
-              <p className="pd__deal">Save 30–50% for groups of 3+</p>
-            )}
-            <div className="pd__price">
-              <PriceTag price={pkg.price} className="is-lg" />
-              <em>{pkg.days} {pkg.days === 1 ? 'day' : 'days'} trip</em>
-            </div>
-            {pkg.groupDepartures && pkg.groupDepartures.length > 0 ? (
-              <GroupDepartureCard departures={pkg.groupDepartures} />
-            ) : (
-              <>
-                <DateCard dates={pkg.dates} days={pkg.days} slug={slug} />
-                <BookButton className="pd__cta" />
-              </>
-            )}
-            <small>{pkg.bookingNote}</small>
-          </aside>
+          <div className="pd__aside">
+            <aside className="pd__book">
+              {slug === 'angkor-sunrise' && (
+                <p className="pd__deal">Save 30–50% for groups of 3+</p>
+              )}
+              <div className="pd__price">
+                <PriceTag price={pkg.price} className="is-lg" />
+                <em>{pkg.days} {pkg.days === 1 ? 'day' : 'days'} trip</em>
+              </div>
+              {pkg.groupDepartures && pkg.groupDepartures.length > 0 ? (
+                <GroupDepartureCard departures={pkg.groupDepartures} />
+              ) : (
+                <>
+                  <DateCard dates={pkg.dates} days={pkg.days} slug={slug} />
+                  <BookButton className="pd__cta" />
+                </>
+              )}
+              <small>{pkg.bookingNote}</small>
+            </aside>
+            <AskStrip className="ctrip-ask--compact" />
+          </div>
         </div>
 
         <RouteMap title={pkg.routeTitle} stops={pkg.routeStops} map={pkg.routeMap} />
@@ -1249,8 +1252,6 @@ export default function PackageDetails({ slug = 'discovery' }: { slug?: string }
         <Reviews />
 
         <Faq />
-
-        <AskStrip className="pd__ask" />
 
         <BookingDock
           price={pkg.price}

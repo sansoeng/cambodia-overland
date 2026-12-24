@@ -569,7 +569,9 @@ html.lenis { scroll-behavior: auto; }
 .pd__guide-media, .pd__guide-copy { animation: pd-leader-in .38s cubic-bezier(.2, .8, .2, 1) both; }
 @media (prefers-reduced-motion: reduce) { .pd__guide-media, .pd__guide-copy { animation: none; } }
 /* Booking card: fixed 470×400 on every screen (narrower only when the screen itself is). */
+.pd__aside { position: sticky; align-self: start; top: 110px; display: flex; flex-direction: column; gap: 16px; width: 470px; max-width: 100%; }
 .pd__book { position: sticky; align-self: start; top: 110px; display: flex; flex-direction: column; width: 470px; max-width: 100%; height: auto; min-height: 400px; border: 0; border-radius: 38px; box-shadow: 0 26px 64px rgb(0 0 0 / .1); padding: 34px; background: var(--color-background); }
+.pd__aside .pd__book { position: static; width: 100%; }
 .pd__price { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
 .pd__price em { font-style: normal; font-family: var(--font-medium); font-size: var(--fs-subtext); color: var(--color-grey); padding-top: 0; white-space: nowrap; }
 .pd-price-line { display: inline-flex; align-items: baseline; gap: 0.26em; white-space: nowrap; font-family: var(--font-regular); color: var(--color-primary); line-height: 1.2; }
@@ -645,7 +647,7 @@ html.lenis { scroll-behavior: auto; }
 /* Tablets: stack the booking card under the trip copy instead of squeezing the copy beside it. */
 @media (max-width: 1023px) {
   .pd__body { grid-template-columns: minmax(0, 1fr); }
-  .pd__book { position: static; }
+  .pd__aside, .pd__book { position: static; width: 100%; }
 }
 @media (max-width: 760px) {
   .pd { --pad: 24px; }
@@ -1177,6 +1179,9 @@ html.lenis { scroll-behavior: auto; }
 .ctrip-minimap__dot { fill: var(--color-background-alt); stroke: var(--color-primary); stroke-width: 2; }
 .ctrip-minimap__label { fill: var(--color-background-alt); font: 500 18px/1 var(--font-medium); letter-spacing: -.01em; paint-order: stroke; stroke: var(--color-primary); stroke-width: 4px; stroke-linejoin: round; }
 .ctrip-ask { display: flex; flex-direction: column; align-items: center; gap: 16px; margin: 0 var(--pad) calc(100 * var(--u)); padding: 36px 24px; border-radius: 28px; background: var(--color-background-alt); text-align: center; }
+.ctrip-ask--compact { margin: 0; padding: 20px 18px; gap: 12px; border-radius: 26px; }
+.ctrip-ask--compact .ctrip-ask__title { font-size: var(--fs-subtext); }
+.ctrip-ask--compact .ctrip-ask__btn { height: 38px; padding: 0 14px; font-size: 13px; }
 .pd__ask { margin-top: calc(40 * var(--u)); }
 .ctrip-ask__title { margin: 0; font: 500 var(--fs-card-title)/1.2 var(--font-medium); letter-spacing: -.02em; color: var(--color-primary); }
 .ctrip-ask__btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
