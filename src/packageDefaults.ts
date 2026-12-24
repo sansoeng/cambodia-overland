@@ -201,7 +201,7 @@ export const DEFAULT_DISCOVERY_DETAILS: Omit<PackageDetailsData, 'slug' | 'title
     {
       name: 'Siem Reap',
       days: 'Day 01–02',
-      description: 'Arrival, Angkor Wat and quiet forest temples by bike.',
+      description: 'Arrival, Angkor Wat and quiet forest temples by bike',
       lon: 103.86,
       lat: 13.362,
       label: 'r',
@@ -210,7 +210,7 @@ export const DEFAULT_DISCOVERY_DETAILS: Omit<PackageDetailsData, 'slug' | 'title
     {
       name: 'Battambang',
       days: 'Day 03–04',
-      description: 'Tonle Sap boat cruise, village cycling and bats at dusk.',
+      description: 'Tonle Sap boat cruise, village cycling and bats at dusk',
       lon: 103.198,
       lat: 13.095,
       label: 'l',
@@ -219,7 +219,7 @@ export const DEFAULT_DISCOVERY_DETAILS: Omit<PackageDetailsData, 'slug' | 'title
     {
       name: 'Tatai River',
       days: 'Day 05–06',
-      description: 'Cardamom rainforest, mangrove kayaking and waterfalls.',
+      description: 'Cardamom rainforest, mangrove kayaking and waterfalls',
       lon: 103.12,
       lat: 11.58,
       label: 'l',
@@ -228,7 +228,7 @@ export const DEFAULT_DISCOVERY_DETAILS: Omit<PackageDetailsData, 'slug' | 'title
     {
       name: 'Phum Teuk Sre',
       days: 'Day 07',
-      description: 'Rural bungalow stay with golden-hour countryside views.',
+      description: 'Rural bungalow stay with golden-hour countryside views',
       lon: 103.77,
       lat: 11.12,
       label: 'r',
@@ -237,7 +237,7 @@ export const DEFAULT_DISCOVERY_DETAILS: Omit<PackageDetailsData, 'slug' | 'title
     {
       name: 'Kampot',
       days: 'Day 08–09',
-      description: 'Cloud River sunrise, riverside cafés and pepper farms.',
+      description: 'Cloud River sunrise, riverside cafés and pepper farms',
       lon: 104.18,
       lat: 10.61,
       label: 'l',
@@ -246,7 +246,7 @@ export const DEFAULT_DISCOVERY_DETAILS: Omit<PackageDetailsData, 'slug' | 'title
     {
       name: 'Ha Tien, Vietnam',
       days: 'Day 10',
-      description: 'Overland border crossing to Vietnam, or onward via Phnom Penh.',
+      description: 'Overland border crossing to Vietnam, or onward via Phnom Penh',
       lon: 104.48,
       lat: 10.38,
       label: 'r',
@@ -445,7 +445,7 @@ export const DEFAULT_KULEN_MEKONG_DETAILS: Omit<PackageDetailsData, 'slug' | 'ti
     {
       name: 'Siem Reap',
       days: 'Day 01 & 04',
-      description: 'Start and finish in Siem Reap.',
+      description: 'Start and finish in Siem Reap',
       lon: 103.86,
       lat: 13.362,
       label: 'r',
@@ -454,7 +454,7 @@ export const DEFAULT_KULEN_MEKONG_DETAILS: Omit<PackageDetailsData, 'slug' | 'ti
     {
       name: 'Phnom Kulen',
       days: 'Day 01–02',
-      description: 'Hidden temples, Reclining Buddha and waterfall swim.',
+      description: 'Hidden temples, Reclining Buddha and waterfall swim',
       lon: 104.11,
       lat: 13.58,
       label: 'l',
@@ -463,7 +463,7 @@ export const DEFAULT_KULEN_MEKONG_DETAILS: Omit<PackageDetailsData, 'slug' | 'ti
     {
       name: 'Koh Han',
       days: 'Day 02–03',
-      description: 'Kayaking and riverside camping on the upper Mekong.',
+      description: 'Kayaking and riverside camping on the upper Mekong',
       lon: 105.98,
       lat: 13.73,
       label: 'r',
@@ -472,7 +472,7 @@ export const DEFAULT_KULEN_MEKONG_DETAILS: Omit<PackageDetailsData, 'slug' | 'ti
     {
       name: 'Sopheakmit Waterfall',
       days: 'Day 03',
-      description: 'Thundering border cascades along the Mekong.',
+      description: 'Thundering border cascades along the Mekong',
       lon: 105.97,
       lat: 14.05,
       label: 'l',
@@ -481,7 +481,7 @@ export const DEFAULT_KULEN_MEKONG_DETAILS: Omit<PackageDetailsData, 'slug' | 'ti
     {
       name: 'Beng Mealea Lodge',
       days: 'Day 03',
-      description: 'Quiet overnight stay near the jungle temple.',
+      description: 'Quiet overnight stay near the jungle temple',
       lon: 104.23,
       lat: 13.47,
       label: 'r',
@@ -589,7 +589,7 @@ export const DEFAULT_ANGKOR_SUNRISE_DETAILS: Omit<PackageDetailsData, 'slug' | '
     {
       name: 'Siem Reap',
       days: '5:00 AM pick-up',
-      description: 'Early 5:00 AM pick-up from your hotel.',
+      description: 'Early 5:00 AM pick-up from your hotel',
       lon: 103.86,
       lat: 13.362,
       label: 'r',
@@ -598,7 +598,7 @@ export const DEFAULT_ANGKOR_SUNRISE_DETAILS: Omit<PackageDetailsData, 'slug' | '
     {
       name: 'Angkor Wat',
       days: 'Sunrise',
-      description: 'First light over the towers reflected in the moat.',
+      description: 'First light over the towers reflected in the moat',
       lon: 103.867,
       lat: 13.412,
       label: 'l',
@@ -607,7 +607,7 @@ export const DEFAULT_ANGKOR_SUNRISE_DETAILS: Omit<PackageDetailsData, 'slug' | '
     {
       name: 'Ta Prohm',
       days: 'Morning',
-      description: 'Local coffee stop and tree-root temple ruins.',
+      description: 'Local coffee stop and tree-root temple ruins',
       lon: 103.879,
       lat: 13.435,
       label: 'r',
@@ -616,7 +616,7 @@ export const DEFAULT_ANGKOR_SUNRISE_DETAILS: Omit<PackageDetailsData, 'slug' | '
     {
       name: 'Angkor Thom & Bayon',
       days: 'Morning',
-      description: 'Victory Gate, quiet Preah Palilay and stone faces.',
+      description: 'Victory Gate, quiet Preah Palilay and stone faces',
       lon: 103.859,
       lat: 13.443,
       label: 'l',
@@ -768,7 +768,7 @@ export const DEFAULT_KULEN_JEEP_DETAILS: Omit<PackageDetailsData, 'slug' | 'titl
     {
       name: 'Siem Reap',
       days: 'Day 01 & 02',
-      description: 'Departure and return by vintage Jeep.',
+      description: 'Departure and return by vintage Jeep',
       lon: 103.86,
       lat: 13.362,
       label: 'r',
@@ -777,7 +777,7 @@ export const DEFAULT_KULEN_JEEP_DETAILS: Omit<PackageDetailsData, 'slug' | 'titl
     {
       name: 'Beng Mealea',
       days: 'Day 01',
-      description: 'Overgrown jungle courtyards and fallen stones.',
+      description: 'Overgrown jungle courtyards and fallen stones',
       lon: 104.23,
       lat: 13.47,
       label: 'r',
@@ -786,7 +786,7 @@ export const DEFAULT_KULEN_JEEP_DETAILS: Omit<PackageDetailsData, 'slug' | 'titl
     {
       name: 'Phnom Kulen',
       days: 'Day 01–02',
-      description: 'Quiet dusk waterfall swim and cliffside camping.',
+      description: 'Quiet dusk waterfall swim and cliffside camping',
       lon: 104.11,
       lat: 13.58,
       label: 'l',

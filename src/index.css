@@ -1561,15 +1561,15 @@ html.lenis { scroll-behavior: auto; }
 .rm__list li { border-bottom: 1px solid var(--color-line); }
 .rise .rm__list li { opacity: 0; transform: translateY(12px); transition: opacity .6s ease, transform .8s cubic-bezier(.2, .8, .2, 1); transition-delay: calc(.15s + var(--i) * 70ms); }
 .rise.is-in .rm__list li { opacity: 1; transform: none; }
-.rm__stop { display: grid; grid-template-columns: 2.4em minmax(0, 1fr) auto; align-items: baseline; gap: 16px; width: 100%; padding: 20px 0; border: 0; background: none; color: inherit; text-align: left; font: inherit; transition: opacity .3s ease; }
+.rm__stop { display: grid; grid-template-columns: 2.4em minmax(0, 1fr) auto; align-items: first baseline; gap: 20px; width: 100%; padding: 26px 0; border: 0; background: none; color: inherit; text-align: left; font: inherit; transition: opacity .3s ease; }
 .rm__stop.is-dim { opacity: .35; }
 .rm__stop:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; border-radius: 8px; }
 .rm__num { font-size: var(--fs-subtext); color: var(--color-grey); font-variant-numeric: tabular-nums; }
-.rm__main { display: flex; flex-direction: column; gap: 4px; min-width: 0; transition: transform .4s cubic-bezier(.2, .8, .2, 1); }
+.rm__main { display: flex; flex-direction: column; gap: 6px; min-width: 0; transition: transform .4s cubic-bezier(.2, .8, .2, 1); }
 .rm__name { font: var(--fw-title) clamp(20px, 1.8vw, 26px)/1.15 var(--font-medium); letter-spacing: -.02em; }
-.rm__desc { font-size: var(--fs-subtext); line-height: 1.45; color: var(--color-grey); }
+.rm__desc { font-size: clamp(13px, 1vw, 15px); line-height: 1.5; color: var(--color-grey); max-width: 44ch; }
 .rm__stop.is-active .rm__main { transform: translateX(6px); }
-.rm__days { font-size: var(--fs-subtext); color: var(--color-grey); white-space: nowrap; }
+.rm__days { font-size: clamp(12px, .9vw, 13.5px); color: var(--color-grey); font-variant-numeric: tabular-nums; letter-spacing: .01em; white-space: nowrap; text-align: right; opacity: .9; }
 /* Quiet map: cream card, white Cambodia, route drawn once, small dots; names appear only on hover. */
 .rm__map { margin: 0; padding: calc(32 * var(--u)); border-radius: 44px; background: var(--color-background-alt); overflow: hidden; }
 .rm__map svg { display: block; width: 100%; height: auto; overflow: visible; }
