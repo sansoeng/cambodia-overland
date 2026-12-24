@@ -202,7 +202,6 @@ function MonthPlanner({
     <>
       <div className="ctrip__pagehead">
         <div>
-          <p className="eyebrow">Step 1 · Choose your months</p>
           <h2>When would you like to travel?</h2>
         </div>
         <div className="ctrip__filterbar" role="group" aria-label="Preferred travel period">

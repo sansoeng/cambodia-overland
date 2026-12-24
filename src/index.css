@@ -1097,7 +1097,7 @@ html.lenis { scroll-behavior: auto; }
 
 /* Month filter + suggested journeys */
 /* Month filter — four season pills under the title, styled like the Tour Packages listing filters. */
-.ctrip__filterbar { display: flex; flex-wrap: wrap; gap: 8px; width: 100%; padding-top: 22px; border-top: 1px solid color-mix(in srgb, var(--color-grey) 30%, transparent); }
+.ctrip__filterbar { display: flex; flex-wrap: wrap; gap: 8px; width: 100%; }
 .ctrip__filter { height: 40px; padding: 0 18px; border: 1px solid color-mix(in srgb, var(--color-primary) 20%, transparent); border-radius: 100px; background: none; color: var(--color-primary); font: var(--fs-subtext)/1 var(--font-medium); cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background-color .3s, color .3s, border-color .3s, transform .1s ease-out; }
 @media (hover: hover) { .ctrip__filter:hover { border-color: var(--color-primary); } }
 .ctrip__filter[aria-pressed='true'] { border-color: var(--color-primary); background: var(--color-primary); color: var(--color-background-alt); }
