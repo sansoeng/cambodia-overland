@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useId, useMemo, useRef, useState, type CSSProperties, type FormEvent, type RefObject } from 'react'
+import { useCallback, useEffect, useId, useMemo, useRef, useState, type FormEvent, type RefObject } from 'react'
 import { createPortal } from 'react-dom'
 import { PageHero } from './Hero'
 import SiteNav from './SiteNav'
@@ -41,8 +41,22 @@ type TripDialog = 'none' | 'request'
 const MAX_TRAVELLERS = 16
 const ACCESS_KEY = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY as string | undefined
 const MIN_LOADING_MS = 1200
-const money = (n: number) => `$${n.toLocaleString('en-US')}`
+const money = (n: number) => `USD ${n.toLocaleString('en-US')}`
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms))
+
+const PACE_OPTIONS = [
+  { id: 'as-is', label: 'Keep as suggested' },
+  { id: 'longer', label: 'Add 1–2 extra days' },
+  { id: 'shorter', label: 'Make it shorter' },
+] as const
+type PaceId = (typeof PACE_OPTIONS)[number]['id']
+
+const STAY_OPTIONS = [
+  { id: 'suggested', label: 'Keep suggested stays' },
+  { id: 'boutique', label: 'More comfort / boutique' },
+  { id: 'simple', label: 'Simple & local' },
+] as const
+type StayId = (typeof STAY_OPTIONS)[number]['id']
 
 const headingLines = () => {
   const lines = (homeCopy.customHeading || 'Cambodia Discovery,\nmade yours.').split('\n')
@@ -334,7 +348,7 @@ function TripDetail({
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M14 8H3M7 4 3 8l4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
           All suggestions
         </button>
-        <p className="eyebrow">Suggested journey · Planning for {periodLabel}</p>
+        <p className="eyebrow">Past guest itinerary · Your travel window: {periodLabel}</p>
         <h1>{suggestion.title}</h1>
       </header>
 
@@ -352,8 +366,24 @@ function TripDetail({
         <div className="pd__main ctrip-pd__main">
           <p className="pd__label">Journey Overview</p>
           <p className="pd__lead">{suggestion.summary}</p>
+          {suggestion.pastTripNote && (
+            <p className="ctrip-pd__proven">{suggestion.pastTripNote}</p>
+          )}
+          {suggestion.route.length > 0 && (
+            <ol className="ctrip-pd__route" aria-label="Suggested route">
+              {suggestion.route.map((stopName, i) => (
+                <li key={stopName}>
+                  <span>{stopName}</span>
+                  {i < suggestion.route.length - 1 && (
+                    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                  )}
+                </li>
+              ))}
+            </ol>
+          )}
           <hr />
           <h2 className="pd__h3">Suggested itinerary</h2>
+          <p className="ctrip-pd__sub">{suggestion.days === 8 || suggestion.days === 11 ? 'An' : 'A'} {suggestion.days}-day flow we have run before — tap any day to see the plan.</p>
           <div className="ctrip-days ctrip-days--pd">
             {suggestion.itinerary.map((d, index) => {
               const isOpen = openDays.has(d.day)
@@ -370,7 +400,7 @@ function TripDetail({
                     onClick={() => toggleDay(d.day)}
                   >
                     <span className="ctrip-day__img" aria-hidden="true">
-                      <img src={dayPhotos[index] || suggestion.img} alt="" loading="lazy" />
+                      <img src={d.img || dayPhotos[index] || suggestion.img} alt="" loading="lazy" />
                     </span>
                     <span className="ctrip-day__title">
                       <span className="ctrip-day__eyebrow">Day {String(d.day).padStart(2, '0')} · {d.label}</span>
@@ -392,37 +422,79 @@ function TripDetail({
               )
             })}
           </div>
+          {suggestion.customTweaks && suggestion.customTweaks.length > 0 && (
+            <>
+              <hr />
+              <div className="ctrip-pd__tweaks-head">
+                <h2 className="pd__h3">Easy ways to adjust this trip</h2>
+                <button type="button" className="ctrip-pd__tweaks-link" onClick={openCustomise}>
+                  Customise these details
+                  <ArrowIcon />
+                </button>
+              </div>
+              <ul className="ctrip-pd__tweaks">
+                {suggestion.customTweaks.map((tweak) => (
+                  <li key={tweak}>
+                    <svg viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>
+                    {tweak}
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
           <hr />
-          <h2 className="pd__h3">What’s included</h2>
-          <Reveal>
-            <ul className="pd__list">
-              {suggestion.included.map((item, i) => (
-                <li key={item} style={{ '--i': i } as CSSProperties}>
-                  <svg className="pd__check" viewBox="0 0 28 28" width={28} height={28} aria-hidden="true">
-                    <circle cx="14" cy="14" r="13" pathLength={1} />
-                    <path d="M9 14.5l3.2 3.2L19 11" pathLength={1} />
-                  </svg>
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </Reveal>
+          <div className="ctrip-pd__incgrid">
+            <div>
+              <h2 className="pd__h3">What’s included</h2>
+              <ul className="pd__list ctrip-pd__list">
+                {suggestion.included.map((item) => (
+                  <li key={item}>
+                    <svg className="pd__check" viewBox="0 0 28 28" width={28} height={28} aria-hidden="true">
+                      <circle cx="14" cy="14" r="13" pathLength={1} />
+                      <path d="M9 14.5l3.2 3.2L19 11" pathLength={1} />
+                    </svg>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            {suggestion.notIncluded && suggestion.notIncluded.length > 0 && (
+              <div>
+                <h2 className="pd__h3">Not included</h2>
+                <ul className="pd__list is-no ctrip-pd__list">
+                  {suggestion.notIncluded.map((item) => (
+                    <li key={item}>
+                      <svg className="pd__check" viewBox="0 0 28 28" width={28} height={28} aria-hidden="true">
+                        <circle cx="14" cy="14" r="13" pathLength={1} />
+                        <path d="M10.5 10.5l7 7M17.5 10.5l-7 7" pathLength={1} />
+                      </svg>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
+          {suggestion.stayNote && (
+            <p className="ctrip-pd__staynote">{suggestion.stayNote}</p>
+          )}
         </div>
 
         <aside className="pd__book ctrip-pd__book" aria-label="Plan summary">
           <div className="pd__price">
-            <div>
-              <strong>from USD {suggestion.price.toLocaleString('en-US')}</strong>
-              <span>per person</span>
-            </div>
-            <em>{suggestion.days} days</em>
+            <span className="pd-price-line is-lg">
+              <span className="pd-price-line__from">From</span>
+              <strong>{money(suggestion.price)}</strong>
+              <span className="pd-price-line__unit">per person</span>
+            </span>
+            <em>{suggestion.days} days · {suggestion.nights} nights · private trip</em>
           </div>
-          <div className="pd__date">
+          <div className="pd__date ctrip-pd__date">
             <svg className="pd__date-svg" viewBox="0 0 24 24" width={40} height={40} fill="none" aria-hidden="true">
               <path d="M5 5.5h14a1 1 0 0 1 1 1V19a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6.5a1 1 0 0 1 1-1ZM4 10h16M8 3.5v4M16 3.5v4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
             <div>
-              <span>Best months</span>
+              <span>Best season</span>
               <strong>{suggestion.bestMonths}</strong>
             </div>
           </div>
@@ -430,7 +502,7 @@ function TripDetail({
             <span className="btn-split__label">Customise this trip</span>
             <span className="btn-split__icon" aria-hidden="true"><ArrowIcon /></span>
           </button>
-          <small>Tell us what you’d like to change. No payment now.</small>
+          <small>Keep it as planned or tweak a few details — we’ll send a tailored quote within 1 working day. No payment now.</small>
         </aside>
       </div>
 
@@ -475,8 +547,21 @@ function RequestDialog({
   useDialogOpen(open, onClose, closeRef)
   const journey = deriveJourney(suggestion, stops, { plan, style, interests })
   const [travellers, setTravellers] = useState(2)
+  const [pace, setPace] = useState<PaceId>('as-is')
+  const [stayTier, setStayTier] = useState<StayId>('suggested')
+  const [travelWindow, setTravelWindow] = useState(periodLabel)
+  const [startDate, setStartDate] = useState('')
+  const [selectedTweaks, setSelectedTweaks] = useState<string[]>([])
   const [errors, setErrors] = useState<Partial<Record<Field, string>>>({})
   const [status, setStatus] = useState<RequestStatus>({ kind: 'form' })
+
+  useEffect(() => {
+    setTravelWindow(periodLabel)
+  }, [periodLabel])
+
+  const toggleTweak = (tweak: string) => {
+    setSelectedTweaks((prev) => (prev.includes(tweak) ? prev.filter((t) => t !== tweak) : [...prev, tweak]))
+  }
 
   // A finished request resets to a fresh form the next time the dialog opens.
   useEffect(() => {
@@ -489,6 +574,15 @@ function RequestDialog({
   }, [open])
 
   const sending = status.kind === 'sending'
+
+  const resetCustomFields = () => {
+    setTravellers(2)
+    setPace('as-is')
+    setStayTier('suggested')
+    setTravelWindow(periodLabel)
+    setStartDate('')
+    setSelectedTweaks([])
+  }
 
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
@@ -507,6 +601,11 @@ function RequestDialog({
     }
     if (f.get('botcheck')) return // honeypot ticked: a bot, drop silently
 
+    const paceLabel = PACE_OPTIONS.find((p) => p.id === pace)?.label ?? 'Keep as suggested'
+    const stayLabel = STAY_OPTIONS.find((s) => s.id === stayTier)?.label ?? 'Keep suggested stays'
+    const tweaksLabel = selectedTweaks.length ? selectedTweaks.join('; ') : 'None selected'
+    const dateLabel = startDate ? `${travelWindow} (around ${startDate})` : travelWindow
+
     const routeSummary = journey.included
       .map((s) => `${s.name} (${plan[s.id].nights} ${plan[s.id].nights === 1 ? 'night' : 'nights'})`)
       .join(' → ')
@@ -516,9 +615,11 @@ function RequestDialog({
     const summary = [
       'Customised private journey request',
       `Suggested journey: ${suggestion.title}`,
-      `Preferred period: ${periodLabel}`,
-      `Duration: ${duration}`,
+      `Preferred dates: ${dateLabel}`,
+      `Duration: ${duration} (${paceLabel})`,
       `Route: ${routeSummary}`,
+      `Stays: ${stayLabel}`,
+      `Small tweaks: ${tweaksLabel}`,
       `Travel style: ${journey.styleLabel}`,
       `Interests: ${interestsValue}`,
       `Travellers: ${travellers}`,
@@ -528,16 +629,18 @@ function RequestDialog({
 
     const details = {
       Trip: `${suggestion.title} — customised private journey`,
-      'Preferred period': periodLabel,
-      Duration: duration,
+      'Preferred dates': dateLabel,
+      Duration: `${duration} (${paceLabel})`,
       Route: routeSummary,
+      Stays: stayLabel,
+      'Small tweaks': tweaksLabel,
       'Travel style': journey.styleLabel,
       Interests: interestsValue,
       Travellers: String(travellers),
       'Guide price': guidePrice,
       Name: v('name'),
       Email: v('email'),
-      Phone: v('phone') || '—',
+      'Phone / WhatsApp': v('phone') || '—',
       Notes: v('message') || '—',
     }
     const subject = `Customised trip request: ${suggestion.title} — ${v('name')}`
@@ -555,12 +658,12 @@ function RequestDialog({
           email: v('email'),
           phone: v('phone') || undefined,
           trip: `${suggestion.title} — customised private journey`,
-          departure: periodLabel,
-          preferredPeriod: periodLabel,
+          departure: dateLabel,
+          preferredPeriod: dateLabel,
           travellers,
-          duration,
+          duration: `${duration} (${paceLabel})`,
           route: routeSummary,
-          travelStyle: journey.styleLabel,
+          travelStyle: `${stayLabel} · ${journey.styleLabel}`,
           interests: interestsValue,
           guidePrice,
           message: summary,
@@ -570,7 +673,7 @@ function RequestDialog({
       if (apiRes.ok) {
         await settle()
         form.reset()
-        setTravellers(2)
+        resetCustomFields()
         setStatus({ kind: 'sent', name: v('name'), email: v('email'), viaEmail: false })
         return
       }
@@ -583,7 +686,7 @@ function RequestDialog({
       window.location.href = `mailto:${contact.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
       await settle()
       form.reset()
-      setTravellers(2)
+      resetCustomFields()
       setStatus({ kind: 'sent', name: v('name'), email: v('email'), viaEmail: true })
       return
     }
@@ -598,7 +701,7 @@ function RequestDialog({
       if (!res.ok || !json.success) throw new Error(json.message || `HTTP ${res.status}`)
       await settle()
       form.reset()
-      setTravellers(2)
+      resetCustomFields()
       setStatus({ kind: 'sent', name: v('name'), email: v('email'), viaEmail: false })
     } catch {
       await settle()
@@ -648,13 +751,13 @@ function RequestDialog({
                   </div>
                 )}
                 <form ref={formRef} className="bk__form" onSubmit={onSubmit} noValidate hidden={sending}>
-                  <p className="bk__eyebrow">Customise trip request</p>
-                  <h2 id={`${uid}-title`}>Send your request</h2>
+                  <p className="bk__eyebrow">Lightly customise &amp; request</p>
+                  <h2 id={`${uid}-title`}>Make this trip yours</h2>
                   <div className="bk__trip">
                     <img src={suggestion.img} alt="" />
                     <div>
                       <strong>{suggestion.title}</strong>
-                      <span>{journey.totalDays} days · {journey.totalNights} nights · {periodLabel}</span>
+                      <span>{journey.totalDays} days · {journey.totalNights} nights · Best season {suggestion.bestMonths}</span>
                     </div>
                   </div>
                   {journey.included.length > 0 && (
@@ -663,19 +766,93 @@ function RequestDialog({
                     </p>
                   )}
 
+                  <div className="ctrip-req__custom">
+                    <fieldset className="ctrip-req__group">
+                      <legend>Trip length &amp; pace</legend>
+                      <div className="ctrip-req__pills">
+                        {PACE_OPTIONS.map((opt) => (
+                          <button
+                            key={opt.id}
+                            type="button"
+                            className="ctrip-req__pill"
+                            aria-pressed={pace === opt.id}
+                            onClick={() => setPace(opt.id)}
+                          >
+                            {opt.id === 'as-is' ? `${opt.label} (${journey.totalDays} days)` : opt.label}
+                          </button>
+                        ))}
+                      </div>
+                    </fieldset>
+
+                    <fieldset className="ctrip-req__group">
+                      <legend>Accommodation level</legend>
+                      <div className="ctrip-req__pills">
+                        {STAY_OPTIONS.map((opt) => (
+                          <button
+                            key={opt.id}
+                            type="button"
+                            className="ctrip-req__pill"
+                            aria-pressed={stayTier === opt.id}
+                            onClick={() => setStayTier(opt.id)}
+                          >
+                            {opt.label}
+                          </button>
+                        ))}
+                      </div>
+                    </fieldset>
+
+                    {suggestion.customTweaks && suggestion.customTweaks.length > 0 && (
+                      <fieldset className="ctrip-req__group">
+                        <legend>Small tweaks <em>(optional)</em></legend>
+                        <div className="ctrip-req__pills">
+                          {suggestion.customTweaks.map((tweak) => {
+                            const active = selectedTweaks.includes(tweak)
+                            return (
+                              <button
+                                key={tweak}
+                                type="button"
+                                className="ctrip-req__pill ctrip-req__pill--check"
+                                aria-pressed={active}
+                                onClick={() => toggleTweak(tweak)}
+                              >
+                                {active && (
+                                  <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                                )}
+                                {tweak}
+                              </button>
+                            )
+                          })}
+                        </div>
+                      </fieldset>
+                    )}
+                  </div>
+
                   <div className="ct__grid bk__grid">
+                    <label className="ct__field" htmlFor={`${uid}-window`}>
+                      <span>Travel window</span>
+                      <select id={`${uid}-window`} value={travelWindow} onChange={(e) => setTravelWindow(e.target.value)}>
+                        {TRIP_PERIODS.map((p) => (
+                          <option key={p.id} value={p.period}>{p.period}</option>
+                        ))}
+                        <option value="Flexible dates">Flexible dates</option>
+                      </select>
+                    </label>
+                    <label className="ct__field" htmlFor={`${uid}-start`}>
+                      <span>Target start date <em>(optional)</em></span>
+                      <input id={`${uid}-start`} type="date" value={startDate} onChange={(e) => setStartDate(e.target.value)} />
+                    </label>
                     <label className="ct__field" htmlFor={`${uid}-name`}>
-                      <span>Full name</span>
-                      <input {...field('name')} type="text" autoComplete="name" placeholder="Your name" />
+                      <span>Full name <abbr className="ctrip-req__req" title="required">*</abbr></span>
+                      <input {...field('name')} type="text" autoComplete="name" placeholder="Your name" required />
                       {err('name')}
                     </label>
                     <label className="ct__field" htmlFor={`${uid}-email`}>
-                      <span>Email</span>
-                      <input {...field('email')} type="email" autoComplete="email" placeholder="you@example.com" />
+                      <span>Email <abbr className="ctrip-req__req" title="required">*</abbr></span>
+                      <input {...field('email')} type="email" autoComplete="email" placeholder="you@example.com" required />
                       {err('email')}
                     </label>
                     <label className="ct__field" htmlFor={`${uid}-phone`}>
-                      <span>Phone number <em>(optional)</em></span>
+                      <span>Phone / WhatsApp <em>(optional)</em></span>
                       <input id={`${uid}-phone`} name="phone" type="tel" autoComplete="tel" placeholder="+1 555 000 000" />
                     </label>
                     <div className="ct__field" role="group" aria-labelledby={`${uid}-trav`}>
@@ -687,8 +864,8 @@ function RequestDialog({
                       </div>
                     </div>
                     <label className="ct__field ct__field--full" htmlFor={`${uid}-message`}>
-                      <span>Anything we should know? <em>(optional)</em></span>
-                      <textarea id={`${uid}-message`} name="message" rows={2} placeholder="Exact dates, dietary needs, celebrations, must-see places…" />
+                      <span>Other requests <em>(optional)</em></span>
+                      <textarea id={`${uid}-message`} name="message" rows={2} placeholder="Dietary needs, flight times, or a must-see stop…" />
                     </label>
                     {/* Honeypot for spam bots: hidden from people and screen readers. */}
                     <input type="checkbox" name="botcheck" className="bk__hp" tabIndex={-1} autoComplete="off" aria-hidden="true" />
@@ -701,7 +878,7 @@ function RequestDialog({
                   <div className="bk__foot">
                     <div className="bk__total">
                       <span>Rough guide price</span>
-                      <strong>{journey.included.length ? `from ${money(journey.estimate)} pp` : '—'}</strong>
+                      <strong>from {money(journey.estimate)} pp</strong>
                       <small>Guide price · no payment now</small>
                     </div>
                     <button type="submit" className="btn-split is-light bk__submit" disabled={sending || !journey.included.length}>

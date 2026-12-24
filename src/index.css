@@ -1146,8 +1146,30 @@ html.lenis { scroll-behavior: auto; }
 .ctrip-pd__gallery .pd__gbtn { cursor: default; }
 .ctrip-pd__body .pd__main hr { margin: 44px 0; }
 .ctrip-pd__book { height: auto; min-height: 400px; }
+.ctrip-pd__date { cursor: default; }
+.ctrip-pd__date:hover { border-color: transparent; }
 .ctrip-pd__cta { display: flex; width: 100%; margin-top: 24px; padding: 0; border: 0; background: none; cursor: pointer; }
 .ctrip-pd__cta .btn-split__label { flex: 1; }
+.ctrip-pd__proven { margin: 18px 0 0; padding: 14px 18px; border-left: 3px solid color-mix(in srgb, var(--color-primary) 30%, transparent); border-radius: 0 12px 12px 0; background: var(--color-background-alt); font-size: var(--fs-subtext); line-height: 1.55; color: var(--color-primary); }
+.ctrip-pd__route { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; list-style: none; margin: 22px 0 0; padding: 0; }
+.ctrip-pd__route li { display: inline-flex; align-items: center; gap: 10px; font: 500 var(--fs-subtext)/1.2 var(--font-medium); color: var(--color-primary); }
+.ctrip-pd__route li span { display: inline-flex; align-items: center; height: 32px; padding: 0 14px; border-radius: 100px; background: var(--color-background-alt); }
+.ctrip-pd__route li svg { flex: none; color: var(--color-grey); }
+.ctrip-pd__sub { margin: 8px 0 0; font-size: var(--fs-subtext); line-height: 1.5; color: var(--color-grey); }
+.ctrip-pd__tweaks-head { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 12px 24px; }
+.ctrip-pd__tweaks-link { display: inline-flex; align-items: center; gap: 8px; padding: 0; border: 0; background: none; color: var(--color-primary); font: 500 var(--fs-subtext)/1 var(--font-medium); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.ctrip-pd__tweaks-link:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 4px; border-radius: 4px; }
+.ctrip-pd__tweaks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; list-style: none; margin: 20px 0 0; padding: 0; }
+.ctrip-pd__tweaks li { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-radius: 14px; background: var(--color-background-alt); font-size: var(--fs-subtext); line-height: 1.4; color: var(--color-primary); }
+.ctrip-pd__tweaks li svg { flex: none; color: var(--color-grey); }
+.ctrip-pd__incgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 40px; }
+.ctrip-pd__list { margin-top: 20px; }
+.ctrip-pd__list li { align-items: flex-start; gap: 12px; font-size: var(--fs-subtext); }
+.ctrip-pd__list .pd__check circle, .ctrip-pd__list .pd__check path { stroke-dashoffset: 0; }
+.ctrip-pd__staynote { margin: 24px 0 0; padding: 14px 18px; border-radius: 14px; background: var(--color-background-alt); font-size: var(--fs-subtext); line-height: 1.55; color: var(--color-grey); }
+@media (max-width: 760px) {
+  .ctrip-pd__tweaks, .ctrip-pd__incgrid { grid-template-columns: 1fr; }
+}
 /* Suggested itinerary — the same white, soft-shadow cards as the tour package "Where you'll stay",
    with a circular plus that turns into a close icon and a smoothly unfolding day description. */
 .ctrip-days--pd { display: flex; flex-direction: column; gap: 20px; margin-top: 24px; }
@@ -1272,6 +1294,16 @@ html.lenis { scroll-behavior: auto; }
 .ctrip-dlg .bk__foot { margin-top: 24px; }
 .ctrip-req__back { margin-bottom: 14px; }
 .ctrip-req__route { margin: 10px 0 0; font-size: var(--fs-subtext); line-height: 1.45; color: var(--color-grey); }
+.ctrip-req__custom { display: grid; gap: 14px; margin: 18px 0 20px; padding: 16px; border-radius: 18px; background: var(--color-background-alt); }
+.ctrip-req__group { margin: 0; padding: 0; border: 0; min-width: 0; }
+.ctrip-req__group legend { margin: 0 0 8px; padding: 0; font: 500 13px/1.2 var(--font-medium); color: var(--color-primary); }
+.ctrip-req__group legend em { font-style: normal; font-weight: 400; color: var(--color-grey); }
+.ctrip-req__pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.ctrip-req__pill { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 6px 14px; border: 1px solid color-mix(in srgb, var(--color-primary) 18%, transparent); border-radius: 100px; background: var(--color-background); color: var(--color-primary); font: 500 13px/1.2 var(--font-medium); cursor: pointer; text-align: left; transition: background-color .2s ease, border-color .2s ease, color .2s ease; }
+@media (hover: hover) { .ctrip-req__pill:hover { border-color: var(--color-primary); } }
+.ctrip-req__pill[aria-pressed='true'] { border-color: var(--color-primary); background: var(--color-primary); color: var(--color-background-alt); }
+.ctrip-req__pill:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+.ctrip-req__req { color: #b42318; text-decoration: none; font-weight: 600; }
 @keyframes ctrip-rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
 @keyframes ctrip-route-in { from { opacity: 0; transform: translateX(-8px); } to { opacity: 1; transform: none; } }
 @keyframes ctrip-pop { from { opacity: .45; transform: scale(.88); } to { opacity: 1; transform: none; } }
