@@ -472,7 +472,7 @@ export const DEFAULT_ANGKOR_SUNRISE_DETAILS: Omit<PackageDetailsData, 'slug' | '
     "Angkor Wat's 12th-century silhouette rising against a pink-streaked sky is one of the world's great sights. We'll have you at the moat's edge to watch it happen. Please note that this is weather dependent but an early start is always a great way to avoid heat and crowds.\n\nOn this 6-hour tuk-tuk tour, you'll move from Angkor Wat to Ta Prohm's fig-strangled ruins before finishing at Bayon's stone-faced towers. Hotel pickup at 5:00 AM is included. Entrance tickets and food are not.",
   gallery: [
     { src: images.angkorSunriseTour.sunrise, alt: 'Sunrise behind Angkor Wat reflected in the lotus pond' },
-    { src: images.angkorSunriseTour.monks, alt: 'Monks walking towards Angkor Wat' },
+    { src: images.angkorSunriseTour.monks, alt: 'Bayon temple towers in misty morning light' },
     { src: images.angkorSunriseTour.explore, alt: 'Exploring the galleries of Angkor Wat' },
     { src: images.angkorSunriseTour.aerial, alt: 'Aerial view of Angkor Archaeological Park at dawn' },
     { src: images.angkorSunriseTour.forestTemple, alt: 'Temple in the forest near Angkor Thom' },

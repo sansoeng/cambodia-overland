@@ -204,16 +204,15 @@ function isStagingEnvironment(): boolean {
 }
 
 function StagingBadge() {
-  const [collapsed, setCollapsed] = useState(false)
+  const [collapsed, setCollapsed] = useState(true)
   if (collapsed) {
     return (
       <button
+        className="staging-pill"
         onClick={() => setCollapsed(false)}
         title="Open Staging Info"
         style={{
           position: 'fixed',
-          bottom: 18,
-          right: 18,
           zIndex: 9999,
           background: '#09201A',
           color: '#E85118',
@@ -237,11 +236,10 @@ function StagingBadge() {
   }
   return (
     <aside
+      className="staging-pill"
       aria-label="Staging environment notice"
       style={{
         position: 'fixed',
-        bottom: 18,
-        right: 18,
         zIndex: 9999,
         background: 'rgba(9, 32, 26, 0.95)',
         backdropFilter: 'blur(10px)',

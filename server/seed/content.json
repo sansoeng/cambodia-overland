@@ -1,5 +1,5 @@
 {
-  "exportedAt": "2026-12-23T08:46:23.201Z",
+  "exportedAt": "2026-12-24T06:36:59.143Z",
   "documents": [
     {
       "type": "homepage",
@@ -47,7 +47,7 @@
         "slug": "home",
         "title": "About Cambodia Overland",
         "statement": "We are a Cambodian team of guides, drivers and trip planners showing travellers the country we love.",
-        "heroImage": "/assets/cam-monks-angkor.webp",
+        "heroImage": "/assets/blog-guide-angkor-park.webp",
         "founder": {
           "eyebrow": "Our founder",
           "name": "Lao",
@@ -97,21 +97,21 @@
         ],
         "values": [
           {
-            "img": "/assets/cam-bicycles.webp",
-            "alt": "Two children with bicycles on a village road",
+            "img": "/assets/cinema-khmer-craft.jpg",
+            "alt": "Handcrafted Khmer pottery, woven krama scarves and lotus buds",
             "eyebrow": "What we believe",
             "title": "Local first.",
             "text": "Every guide, driver and host we work with is Cambodian. They lead the way, set the pace and share the stories only locals know."
           },
           {
-            "img": "/assets/cam-river-homes.webp",
+            "img": "/assets/trip/day5-cardamoms.webp",
             "alt": "Stilt homes and boats along the Tonlé Sap",
             "eyebrow": "What we believe",
             "title": "Travel slowly.",
             "text": "We leave room in every day for long lunches, quiet temples and unplanned conversations, because that is where the best moments happen."
           },
           {
-            "img": "/assets/cam-cardamom.webp",
+            "img": "/assets/trip/day8-cloud-river.webp",
             "alt": "Rainforest hills of the Cardamom Mountains",
             "eyebrow": "What we believe",
             "title": "Leave it better.",
@@ -153,8 +153,8 @@
       "data": {
         "slug": "home",
         "title": "Ethical Tourism",
-        "heroImage": "/assets/cam-banteay-srei.webp",
-        "promisesImage": "/assets/cam-monks-angkor.webp",
+        "heroImage": "/assets/cinema-banteay-srei.jpg",
+        "promisesImage": "/assets/cinema-ta-prohm.jpg",
         "commitments": [
           {
             "title": "Fair pay, always",
@@ -219,11 +219,11 @@
             "alt": "Sunrise behind Angkor Wat reflected in the lotus pond"
           },
           {
-            "src": "/assets/cam-monks-angkor.webp",
-            "alt": "Monks walking towards Angkor Wat"
+            "src": "/assets/cinema-bayon-dawn.jpg",
+            "alt": "Bayon temple towers in misty morning light"
           },
           {
-            "src": "/assets/cc9ad.webp",
+            "src": "/assets/cinema-ta-prohm.jpg",
             "alt": "Exploring the galleries of Angkor Wat"
           },
           {
@@ -319,7 +319,7 @@
             "lon": 103.879,
             "lat": 13.435,
             "label": "r",
-            "img": "/assets/cc9ad.webp"
+            "img": "/assets/cinema-ta-prohm.jpg"
           },
           {
             "name": "Angkor Thom & Bayon",
@@ -339,7 +339,7 @@
             "text": "Hotel pick-up at 5:00 AM, then watch the first light over the towers of Angkor Wat from the moat’s edge"
           },
           {
-            "img": "/assets/cc9ad.webp",
+            "img": "/assets/cinema-ta-prohm.jpg",
             "eyebrow": "Trip highlight",
             "alt": "Exploring the galleries of Angkor Wat",
             "title": "Angkor Wat & Ta Prohm",
@@ -353,7 +353,7 @@
             "text": "Enter Angkor Thom by the Victory Gate, seek out quiet Preah Palilay and finish among the stone faces of Bayon"
           }
         ],
-        "itineraryIntroImg": "/assets/cam-monks-angkor.webp",
+        "itineraryIntroImg": "/assets/cinema-bayon-dawn.jpg",
         "itineraryDays": [
           {
             "layout": "h",
@@ -371,22 +371,22 @@
           },
           {
             "layout": "v",
-            "img": "/assets/cc9ad.webp",
-            "img2": "/assets/blog-guide-angkor-wat.webp",
+            "img": "/assets/cinema-ta-prohm.jpg",
+            "img2": "/assets/cinema-angkor-dawn.jpg",
             "place": "Explore Angkor Wat",
             "text": "Explore the highlights of this stunning 12th-century temple.",
             "details": "Explore the highlights of this stunning 12th-century temple."
           },
           {
             "layout": "h",
-            "img": "/assets/cam-monks-angkor.webp",
+            "img": "/assets/cinema-bayon-dawn.jpg",
             "place": "Coffee break",
             "text": "Take a quick stop at a local cafe run by a woman from this area.",
             "details": "Take a quick stop at a local cafe run by a woman from this area."
           },
           {
             "layout": "w",
-            "img": "/assets/blog-guide-ta-prohm.webp",
+            "img": "/assets/cinema-ta-prohm.jpg",
             "place": "Discover Ta Prohm temple",
             "text": "Visit Ta Prohm, renowned for its entwined tree roots and Tomb Raider film scenes.",
             "details": "Visit Ta Prohm, renowned for its entwined tree roots and Tomb Raider film scenes."
@@ -407,7 +407,7 @@
           },
           {
             "layout": "w",
-            "img": "/assets/blog-guide-bayon.webp",
+            "img": "/assets/cinema-bayon-dawn.jpg",
             "place": "Walk through Bayon temple",
             "text": "Bayon Temple stands out for its serene stone faces gazing over Angkor Thom.",
             "details": "Bayon Temple stands out for its serene stone faces, each gazing over Angkor Thom. Known for its detailed bas-reliefs, this iconic temple merges art with mysticism in the heart of ancient Cambodia."
@@ -437,7 +437,7 @@
       "sort": 1,
       "data": {
         "slug": "discovery",
-        "image": "/assets/83bf1.webp",
+        "image": "/assets/cinema-angkor-dawn.jpg",
         "type": "Adventure",
         "title": "Cambodia Discovery:\nTemples to Rainforests",
         "price": "$1,350",
@@ -452,7 +452,7 @@
         "overview": "This itinerary brings together Cambodia's ancient heritage, welcoming communities and remarkable natural landscapes. Travel from Siem Reap to Battambang, continue through the Cardamom Mountains and Tatai River, and finish in Kampot with onward connections to Vietnam.",
         "gallery": [
           {
-            "src": "/assets/cc9ad.webp",
+            "src": "/assets/cinema-angkor-dawn.jpg",
             "alt": "Cambodia trip photo 1"
           },
           {
@@ -460,15 +460,15 @@
             "alt": "Cambodia trip photo 2"
           },
           {
-            "src": "/assets/a40d9.webp",
+            "src": "/assets/cinema-ta-prohm.jpg",
             "alt": "Cambodia trip photo 3"
           },
           {
-            "src": "/assets/7563c.webp",
+            "src": "/assets/cinema-tonle-sap.jpg",
             "alt": "Cambodia trip photo 4"
           },
           {
-            "src": "/assets/83bf1.webp",
+            "src": "/assets/cinema-cardamom-lodge.jpg",
             "alt": "Cambodia trip photo 5"
           }
         ],
@@ -577,7 +577,7 @@
             "lon": 103.86,
             "lat": 13.362,
             "label": "r",
-            "img": "/assets/83bf1.webp"
+            "img": "/assets/cinema-bayon-dawn.jpg"
           },
           {
             "name": "Battambang",
@@ -643,7 +643,7 @@
             "text": "A pre-dawn ride to Cloud River Mountain for sunrise and breakfast above a sea of mist"
           }
         ],
-        "itineraryIntroImg": "/assets/cc9ad.webp",
+        "itineraryIntroImg": "/assets/cinema-angkor-dawn.jpg",
         "itineraryDays": [
           {
             "layout": "h",
@@ -654,7 +654,7 @@
           },
           {
             "layout": "v",
-            "img": "/assets/83bf1.webp",
+            "img": "/assets/cinema-bayon-dawn.jpg",
             "img2": "/assets/a40d9.webp",
             "place": "Angkor Wat and quiet temples",
             "text": "Angkor Wat and quieter temples, ideally by bike through the forest.",
@@ -1004,7 +1004,7 @@
       "sort": 3,
       "data": {
         "slug": "phnom-kulen-jeep",
-        "image": "/assets/trip/day8-cloud-river.webp",
+        "image": "/assets/cinema-kulen-jeep.jpg",
         "type": "Adventure",
         "title": "Phnom Kulen\nby Vintage Jeep",
         "price": "On request",
@@ -1023,11 +1023,11 @@
             "alt": "Kulen Waterfall cascading through the jungle"
           },
           {
-            "src": "/assets/trip/day8-cloud-river.webp",
+            "src": "/assets/cinema-kulen-jeep.jpg",
             "alt": "Sunrise over the forested hills from the Phnom Kulen campsite"
           },
           {
-            "src": "/assets/a40d9.webp",
+            "src": "/assets/cinema-ta-prohm.jpg",
             "alt": "Temple in the forest near Beng Mealea"
           },
           {
@@ -1122,7 +1122,7 @@
             "lon": 104.23,
             "lat": 13.47,
             "label": "r",
-            "img": "/assets/a40d9.webp"
+            "img": "/assets/cinema-ta-prohm.jpg"
           },
           {
             "name": "Phnom Kulen",
@@ -1135,7 +1135,7 @@
         ],
         "highlights": [
           {
-            "img": "/assets/a40d9.webp",
+            "img": "/assets/cinema-ta-prohm.jpg",
             "eyebrow": "Trip highlight",
             "alt": "Temple in the forest near Beng Mealea",
             "title": "Beng Mealea by vintage Jeep",
@@ -1149,18 +1149,18 @@
             "text": "Swim at Kulen Waterfall in the early evening, after the tour buses have left and the pools are quiet"
           },
           {
-            "img": "/assets/trip/day8-cloud-river.webp",
+            "img": "/assets/cinema-kulen-jeep.jpg",
             "eyebrow": "Trip highlight",
             "alt": "Sunrise over forested hills at Phnom Kulen",
             "title": "Cliffside camp & sunrise",
             "text": "Sleep in a ready-pitched tent above the forest, then wake for sunrise and ride a motorbike taxi to ancient shrines"
           }
         ],
-        "itineraryIntroImg": "/assets/trip/day8-cloud-river.webp",
+        "itineraryIntroImg": "/assets/cinema-kulen-jeep.jpg",
         "itineraryDays": [
           {
             "layout": "v",
-            "img": "/assets/a40d9.webp",
+            "img": "/assets/cinema-ta-prohm.jpg",
             "img2": "/assets/trip/hl-waterfall.webp",
             "place": "Beng Mealea & camping on Phnom Kulen",
             "text": "Vintage Jeep pick-up, Beng Mealea courtyards, lunch, an evening swim at Kulen Waterfall and a cliffside camp night.",
@@ -1168,7 +1168,7 @@
           },
           {
             "layout": "h",
-            "img": "/assets/trip/day8-cloud-river.webp",
+            "img": "/assets/cinema-kulen-jeep.jpg",
             "place": "Sunrise & ancient shrines by motorbike",
             "text": "Watch sunrise from camp, then ride a local motorbike taxi along forest trails to ancient shrines before returning to Siem Reap.",
             "details": "If the sky is clear, watch the sun rise over the forest right from camp, then go back to your tent for a nap before breakfast. After breakfast, ride on the back of a local motorbike taxi along forest trails to explore ancient shrines, with your guide sharing why Phnom Kulen is sacred to Cambodian people. After lunch, take the vintage Jeep back to Siem Reap through the countryside. Meals: breakfast & lunch · Transport: motorbike taxi & vintage Jeep · Accommodation: not included."
@@ -1192,7 +1192,7 @@
       "sort": 4,
       "data": {
         "slug": "photography",
-        "image": "/assets/7563c.webp",
+        "image": "/assets/cinema-bayon-dawn.jpg",
         "type": "Photography",
         "title": "Siem Reap – Photography\n& Cultural Tour",
         "price": "$980",
@@ -1208,7 +1208,7 @@
       "sort": 5,
       "data": {
         "slug": "secret-siem-reap",
-        "image": "/assets/b351f.webp",
+        "image": "/assets/cinema-ta-prohm.jpg",
         "type": "Active",
         "title": "Secret Siem Reap: 3-Day Hidden\nTrails & Remote Ruins",
         "price": "$620",
@@ -1224,7 +1224,7 @@
       "sort": 6,
       "data": {
         "slug": "tonle-sap",
-        "image": "/assets/cam-stilt-village.webp",
+        "image": "/assets/cinema-tonle-sap.jpg",
         "type": "Community",
         "title": "Tonlé Sap: Floating\nVillages & Homestays",
         "price": "$540",
@@ -1240,7 +1240,7 @@
       "sort": 7,
       "data": {
         "slug": "phnom-penh",
-        "image": "/assets/cam-phnom-penh.webp",
+        "image": "/assets/cinema-phnom-penh-dusk.jpg",
         "type": "City & Culture",
         "title": "Phnom Penh & the\nMekong Riverside",
         "price": "$760",
@@ -1256,7 +1256,7 @@
       "sort": 8,
       "data": {
         "slug": "cardamom",
-        "image": "/assets/cam-cardamom.webp",
+        "image": "/assets/cinema-cardamom-lodge.jpg",
         "type": "Trekking",
         "title": "Cardamom Mountains:\nRainforest Trek",
         "price": "$1,120",
@@ -1272,7 +1272,7 @@
       "sort": 9,
       "data": {
         "slug": "northern-trails",
-        "image": "/assets/cam-rice-field.webp",
+        "image": "/assets/cinema-northern-trails.jpg",
         "type": "Dirt Bike",
         "title": "Northern Trails:\nDirt Bike Adventure",
         "price": "$890",
@@ -1288,7 +1288,7 @@
       "sort": 10,
       "data": {
         "slug": "cardamom-enduro",
-        "image": "/assets/cam-river-homes.webp",
+        "image": "/assets/cinema-cardamom-trail.jpg",
         "type": "Dirt Bike",
         "title": "Cardamom Enduro:\nJungle Dirt Bike Tour",
         "price": "$760",
@@ -1304,7 +1304,7 @@
       "sort": 11,
       "data": {
         "slug": "banteay-srei",
-        "image": "/assets/cam-banteay-srei.webp",
+        "image": "/assets/cinema-banteay-srei.jpg",
         "type": "Day Tour",
         "title": "Banteay Srei &\nCountryside Day Tour",
         "price": "$75",
@@ -1321,7 +1321,7 @@
       "data": {
         "slug": "culture-history",
         "name": "Culture & History",
-        "hero": "/assets/a40d9.webp",
+        "hero": "/assets/cinema-angkor-dawn.jpg",
         "heroAlt": "Angkor Wat temple towers at sunrise",
         "lines": [
           "Culture &",
@@ -1349,21 +1349,21 @@
         ],
         "highlights": [
           {
-            "img": "/assets/blog-guide-angkor-wat.webp",
+            "img": "/assets/cinema-angkor-dawn.jpg",
             "alt": "Angkor Wat reflected in its moat",
             "eyebrow": "Region highlights",
             "title": "Angkor Wat at dawn.",
             "text": "Watch the five towers appear out of the dark from a quiet corner of the moat, then explore the galleries before the day-trippers arrive."
           },
           {
-            "img": "/assets/blog-guide-ta-prohm.webp",
+            "img": "/assets/cinema-ta-prohm.jpg",
             "alt": "Tree roots growing over Ta Prohm",
             "eyebrow": "Region highlights",
             "title": "Ta Prohm & Bayon.",
             "text": "Giant fig roots pour over Ta Prohm’s walls, and the 216 smiling faces of the Bayon watch over the old royal city of Angkor Thom."
           },
           {
-            "img": "/assets/cam-stilt-village.webp",
+            "img": "/assets/cinema-tonle-sap.jpg",
             "alt": "Painted stilt houses in a Tonlé Sap village",
             "eyebrow": "Region highlights",
             "title": "Tonlé Sap villages.",
@@ -1388,7 +1388,7 @@
       "data": {
         "slug": "eco-east",
         "name": "Eco-East",
-        "hero": "/assets/7563c.webp",
+        "hero": "/assets/cinema-tonle-sap.jpg",
         "heroAlt": "Morning on a quiet Cambodian lake",
         "lines": [
           "The wild",
@@ -1416,7 +1416,7 @@
         ],
         "highlights": [
           {
-            "img": "/assets/cam-phnom-penh.webp",
+            "img": "/assets/cinema-phnom-penh-dusk.jpg",
             "alt": "Riverside promenade in Phnom Penh",
             "eyebrow": "Region highlights",
             "title": "The Mekong riverside.",
@@ -1430,7 +1430,7 @@
             "text": "Look out for Irrawaddy dolphins at sunset and spend a night with a family on Koh Trong island, cycling between their orchards."
           },
           {
-            "img": "/assets/cam-cardamom.webp",
+            "img": "/assets/trip/day5-cardamoms.webp",
             "alt": "Forested hills in eastern Cambodia",
             "eyebrow": "Region highlights",
             "title": "Mondulkiri forests.",
@@ -1451,7 +1451,7 @@
       "data": {
         "slug": "southern-coast",
         "name": "Southern Coast & Mountains",
-        "hero": "/assets/cc9ad.webp",
+        "hero": "/assets/cinema-bayon-dawn.jpg",
         "heroAlt": "Lanterns along the riverside at dusk",
         "lines": [
           "Southern Coast",
@@ -1479,7 +1479,7 @@
         ],
         "highlights": [
           {
-            "img": "/assets/cam-cardamom.webp",
+            "img": "/assets/cinema-cardamom-lodge.jpg",
             "alt": "Rainforest hills of the Cardamom Mountains",
             "eyebrow": "Region highlights",
             "title": "The Cardamom Mountains.",
@@ -1493,7 +1493,7 @@
             "text": "Walk the vines with the farmers who grow the world-famous pepper, and taste it fresh, green, red and black."
           },
           {
-            "img": "/assets/cc9ad.webp",
+            "img": "/assets/cinema-bayon-dawn.jpg",
             "alt": "Riverside at dusk in southern Cambodia",
             "eyebrow": "Region highlights",
             "title": "Kep & the coast.",
@@ -1514,7 +1514,7 @@
       "sort": 0,
       "data": {
         "slug": "cambodia-travel-guide",
-        "img": "/assets/blog-guide-hero.webp",
+        "img": "/assets/blog-guide-angkor-park.webp",
         "tag": "Travel Guide",
         "title": "Cambodia Travel Guide: The 4 Iconic Destinations Ranked Among Asia’s Best",
         "excerpt": "Angkor Wat, Bayon, Ta Prohm and the Tuol Sleng Genocide Museum have been named among Asia’s Top 25 attractions in Tripadvisor’s 2026 Travelers’ Choice Awards. Here is why each one matters.",
@@ -1566,7 +1566,7 @@
           {
             "heading": "Angkor Wat, 2nd in Asia",
             "image": {
-              "src": "/assets/blog-guide-angkor-wat.webp",
+              "src": "/assets/cinema-angkor-dawn.jpg",
               "caption": "Angkor Wat during sunset"
             },
             "paragraphs": [
@@ -1581,7 +1581,7 @@
           {
             "heading": "Bayon Temple, 13th in Asia",
             "image": {
-              "src": "/assets/blog-guide-bayon.webp",
+              "src": "/assets/cinema-bayon-dawn.jpg",
               "caption": "Bayon Temple"
             },
             "paragraphs": [
@@ -1596,7 +1596,7 @@
           {
             "heading": "Ta Prohm Temple, 23rd in Asia",
             "image": {
-              "src": "/assets/blog-guide-ta-prohm.webp",
+              "src": "/assets/cinema-ta-prohm.jpg",
               "caption": "Ta Prohm Temple"
             },
             "paragraphs": [
@@ -1630,7 +1630,7 @@
       "sort": 1,
       "data": {
         "slug": "pagodas-of-siem-reap",
-        "img": "/assets/cam-pagoda.webp",
+        "img": "/assets/a40d9.webp",
         "tag": "Culture",
         "title": "Inside the Pagodas: Daily Life With the Monks of Siem Reap",
         "excerpt": "Alms rounds, chanting and saffron robes drying in the sun: a morning spent alongside the novice monks of Siem Reap.",
@@ -1732,7 +1732,7 @@
       "sort": 3,
       "data": {
         "slug": "remote-ruins",
-        "img": "/assets/cc9ad.webp",
+        "img": "/assets/cinema-ta-prohm.jpg",
         "tag": "Hidden Temples",
         "title": "Where the Jungle Won: Exploring Remote Ruins Beyond the Crowds",
         "excerpt": "Beyond the crowds of Angkor, forest-swallowed ruins reward travellers who are willing to venture a little further.",
@@ -1783,7 +1783,7 @@
       "sort": 4,
       "data": {
         "slug": "tonle-sap-homestay",
-        "img": "/assets/cam-river-homes.webp",
+        "img": "/assets/day10-farewell.webp",
         "tag": "Community",
         "title": "A Night on the Water: Homestays of the Tonlé Sap",
         "excerpt": "Life on the Tonlé Sap rises and falls with the lake. We spent a night with a floating-village family to see it up close.",

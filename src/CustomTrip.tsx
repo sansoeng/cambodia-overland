@@ -128,7 +128,7 @@ export default function CustomTripPage({ slug }: { slug?: string }) {
       ) : (
         <PageHero
           img={images.about.hero}
-          alt="Monks in saffron robes at Angkor"
+          alt="Misty morning view over Angkor Wat and jungle canopy"
           lines={[lines[0], lines[1]]}
           intro={homeCopy.customIntro}
         />

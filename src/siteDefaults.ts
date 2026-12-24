@@ -86,7 +86,7 @@ export const DEFAULT_ABOUT = {
   values: [
     {
       img: images.about.values[0],
-      alt: 'Two children with bicycles on a village road',
+      alt: 'Handcrafted Khmer pottery, woven krama scarves and lotus buds',
       eyebrow: 'What we believe',
       title: 'Local first.',
       text: 'Every guide, driver and host we work with is Cambodian. They lead the way, set the pace and share the stories only locals know.',

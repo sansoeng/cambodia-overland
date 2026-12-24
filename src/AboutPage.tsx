@@ -291,7 +291,7 @@ export default function AboutPage() {
 
   return (
     <div className="ab" ref={root} data-bg-root>
-      <PageHero img={aboutHero} alt="Monks in saffron robes at Angkor" lines={['Meet about the', 'Cambodia Overland']} intro={aboutStatement} />
+      <PageHero img={aboutHero} alt="Misty morning view over Angkor Wat and jungle canopy" lines={['Meet the team behind', 'Cambodia Overland']} intro={aboutStatement} />
 
       <main>
         <section className="about" aria-label="Our story">

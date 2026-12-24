@@ -32,7 +32,7 @@ registerContentType('ethical', (items) => {
 const guide = [
   {
     title: 'Be mindful of people.',
-    img: images.ethical.guide[0], alt: 'Two children with bicycles on a village road',
+    img: images.ethical.guide[0], alt: 'Handcrafted Khmer pottery, woven krama scarves and lotus buds',
     tips: [
       { lead: 'Ask before you take a photo.', text: 'Monks, market vendors and families are happy to say yes, but respect a no, especially when it comes to children.' },
       { lead: 'Spend locally.', text: 'Eat at family restaurants, buy from artisans and markets, and the money you spend stays in the community.' },
@@ -108,7 +108,7 @@ export default function EthicalTourismPage() {
           </div>
           <div className="ab__resp-grid">
             <Reveal className="ab__resp-img">
-              <img src={ethicalMedia.promisesImage} alt="Monks in saffron robes walking at Angkor Wat" loading="lazy" />
+              <img src={ethicalMedia.promisesImage} alt="Ancient sandstone ruins of Ta Prohm embraced by tree roots" loading="lazy" />
             </Reveal>
             {commitments.map((c, i) => (
               <Reveal className="ab__resp-card" key={c.title} delay={i * 90}>

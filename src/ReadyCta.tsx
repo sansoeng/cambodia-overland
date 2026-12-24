@@ -13,7 +13,7 @@ import { PillButton } from './sections'
  */
 
 const PHOTOS = [
-  { key: 'tl', src: images.readyCta[0], alt: 'Monks in saffron robes walking towards Angkor Wat' },
+  { key: 'tl', src: images.readyCta[0], alt: 'Ancient sandstone ruins of Ta Prohm embraced by tree roots' },
   { key: 'tr', src: images.readyCta[1], alt: 'Sugar palms and forested hills in the Cardamom Mountains' },
   { key: 'bl', src: images.readyCta[2], alt: 'Sunset over the river at Kampot' },
   { key: 'br', src: images.readyCta[3], alt: 'Boats on the turquoise Mekong River near Kratie' },
