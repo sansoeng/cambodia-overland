@@ -1,5 +1,5 @@
 {
-  "exportedAt": "2026-12-24T06:47:15.194Z",
+  "exportedAt": "2026-12-26T14:00:04.943Z",
   "documents": [
     {
       "type": "homepage",
@@ -1206,8 +1206,219 @@
     },
     {
       "type": "tours",
-      "slug": "photography",
+      "slug": "phnom-kulen-dirt-bike",
       "sort": 4,
+      "data": {
+        "slug": "phnom-kulen-dirt-bike",
+        "image": "/assets/trip/kulen-dirtbike-waterfall-ledge.webp?v=1.9.0",
+        "type": "Dirt Bike",
+        "title": "Phnom Kulen\nDirt Bike Adventure",
+        "price": "$245",
+        "dates": "Every weekend",
+        "days": 2,
+        "style": "dirt-bike",
+        "featured": true,
+        "durationLabel": "2 days, 1 night",
+        "groupSize": "Small group · Every weekend",
+        "activityLevel": "Active · Off-road",
+        "bookingNote": "No payment now. We confirm availability & bike choice first.",
+        "overview": "Ride out of Siem Reap on a two-day small-group dirt bike adventure up to the sacred plateau of Phnom Kulen, running every weekend. Starting at $245 per person on a reliable Honda XR250 — with KTM and Husqvarna 250 upgrades available for $60 per day — you ride alongside an experienced bike leader and a mechanic-trained local guide with gas for both days included.\n\nTackle red-dirt countryside tracks, shallow stream crossings and shaded forest singletrack, explore ancient Phnom Kulen stone carvings and hidden jungle ruins, cool off at Kulen Waterfall with your national park ticket included, and camp overnight with tent, mattress, blanket, pillow, toilet and cold shower facilities ready at camp.",
+        "gallery": [
+          {
+            "src": "/assets/trip/kulen-dirtbike-waterfall-ledge.webp?v=1.9.0",
+            "alt": "Honda XR250 dirt bike parked on the rock ledge above a jungle waterfall"
+          },
+          {
+            "src": "/assets/trip/kulen-dirtbike-sunset.webp?v=1.9.0",
+            "alt": "Two dirt bike riders silhouetted against a golden sunset on the trail"
+          },
+          {
+            "src": "/assets/trip/kulen-dirtbike-water-crossing.webp?v=1.9.0",
+            "alt": "Dirt bike splashing through a shallow jungle stream at golden hour"
+          },
+          {
+            "src": "/assets/trip/kulen-dirtbike-singletrack.webp?v=1.9.0",
+            "alt": "Rider weaving down shaded forest singletrack beneath towering trees"
+          },
+          {
+            "src": "/assets/trip/kulen-dirtbike-carvings.webp?v=1.9.0",
+            "alt": "Honda XR250 dirt bikes parked below ancient carved stone reliefs on Phnom Kulen"
+          },
+          {
+            "src": "/assets/trip/kulen-dirtbike-waterfall-riders.webp?v=1.9.0",
+            "alt": "Two riders pausing below the cascades of Phnom Kulen Waterfall"
+          },
+          {
+            "src": "/assets/trip/kulen-dirtbike-spray.webp?v=1.9.0",
+            "alt": "KTM dirt bike throwing up a wall of water spray at dusk"
+          },
+          {
+            "src": "/assets/trip/kulen-dirtbike-temple.webp?v=1.9.0",
+            "alt": "Rider exploring an overgrown sandstone temple deep in the forest"
+          },
+          {
+            "src": "/assets/trip/kulen-dirtbike-cafe.webp?v=1.9.0",
+            "alt": "Water break beside a KTM dirt bike at a thatched-roof Cambodian coffee stall"
+          },
+          {
+            "src": "/assets/trip/kulen-dirtbike-trail.webp?v=1.9.0",
+            "alt": "Dirt bike kicking up dust along a red-dirt countryside track past rice fields"
+          },
+          {
+            "src": "/assets/trip/kulen-dirtbike-ridge.webp?v=1.9.0",
+            "alt": "Rider celebrating on a Honda XR250 overlooking misty mountain ridges"
+          }
+        ],
+        "included": [
+          "Honda XR250 dirt bike rental ($245 per person; KTM & Husqvarna 250 upgrade +$60/day)",
+          "Gas for the full two-day ride",
+          "Experienced bike leader",
+          "Local guide who can mechanic the bikes",
+          "Phnom Kulen National Park entrance ticket",
+          "Overnight campsite with tent, mattress, blanket & pillow provided",
+          "Campsite toilet and cold shower facilities"
+        ],
+        "notIncluded": [
+          "KTM or Husqvarna 250 upgrade (+$60 per day)",
+          "Food & drinks",
+          "Travel insurance",
+          "Tips & personal expenses"
+        ],
+        "stays": [
+          {
+            "img": "/assets/trip/kulen-dirtbike-sunset.webp?v=1.9.0",
+            "name": "Phnom Kulen campsite",
+            "place": "Phnom Kulen National Park",
+            "nights": "Night 1",
+            "note": "Tent, mattress, blanket & pillow provided, with toilet and cold showers.",
+            "details": "Roll into camp after a full day on the trails with your tent already set up and outfitted with a mattress, blanket and pillow. The campsite has toilet and cold shower facilities so you can rinse off the red dust and unwind under the forest canopy."
+          }
+        ],
+        "goodToKnow": [
+          {
+            "title": "Group size",
+            "text": "Small group ride running every weekend.",
+            "iconKey": "group"
+          },
+          {
+            "title": "Bikes & upgrades",
+            "text": "$245 on Honda XR250; KTM / Husqvarna 250 +$60/day.",
+            "iconKey": "activity"
+          },
+          {
+            "title": "Camping & facilities",
+            "text": "Tent, mattress, blanket & pillow; toilet & cold showers.",
+            "iconKey": "accessibility"
+          },
+          {
+            "title": "Trail support",
+            "text": "Bike leader, mechanic-trained guide & 2-day gas included.",
+            "iconKey": "location"
+          },
+          {
+            "title": "What to bring",
+            "text": "Riding boots, gloves, swimwear, torch & light layer.",
+            "iconKey": "packing"
+          }
+        ],
+        "leaders": [
+          {
+            "name": "Seyha",
+            "role": "Group leader & dirt bike operations specialist",
+            "bio": "Leads our group adventures and keeps our dirt bike fleet and routes running smoothly — from Honda XR250, KTM and Husqvarna bike prep to trailside mechanics and route planning across Phnom Kulen.",
+            "img": "/assets/team-2.webp"
+          }
+        ],
+        "teamNote": "",
+        "routeTitle": "Three stops,\ntwo days on dirt",
+        "routeMap": "cambodia",
+        "routeStops": [
+          {
+            "name": "Siem Reap",
+            "days": "Day 01 & 02",
+            "description": "Bike briefing & trails",
+            "lon": 103.86,
+            "lat": 13.362,
+            "label": "l",
+            "img": "/assets/trip/kulen-dirtbike-trail.webp?v=1.9.0"
+          },
+          {
+            "name": "Kulen Trails",
+            "days": "Day 01",
+            "description": "Jungle singletrack & ruins",
+            "lon": 104.2,
+            "lat": 13.48,
+            "label": "r",
+            "img": "/assets/trip/kulen-dirtbike-temple.webp?v=1.9.0"
+          },
+          {
+            "name": "Phnom Kulen",
+            "days": "Day 01–02",
+            "description": "Waterfall & camp night",
+            "lon": 104.11,
+            "lat": 13.58,
+            "label": "r",
+            "img": "/assets/trip/kulen-dirtbike-waterfall-ledge.webp?v=1.9.0"
+          }
+        ],
+        "highlights": [
+          {
+            "img": "/assets/trip/kulen-dirtbike-waterfall-ledge.webp?v=1.9.0",
+            "eyebrow": "Trip highlight",
+            "alt": "Honda XR250 parked on the rock ledge above a jungle waterfall",
+            "title": "Honda XR250, KTM & Husqvarna",
+            "text": "Ride a trail-ready Honda XR250 included in the $245 price, or upgrade to a KTM or Husqvarna 250 for $60 per day — with gas for both days covered"
+          },
+          {
+            "img": "/assets/trip/kulen-dirtbike-water-crossing.webp?v=1.9.0",
+            "eyebrow": "Trip highlight",
+            "alt": "Dirt biker splashing through a jungle river crossing at dusk",
+            "title": "Jungle trails & water crossings",
+            "text": "Follow our bike leader and mechanic guide across red-dirt tracks, forest singletrack, stream splashes and hidden Phnom Kulen carvings"
+          },
+          {
+            "img": "/assets/trip/kulen-dirtbike-sunset.webp?v=1.9.0",
+            "eyebrow": "Trip highlight",
+            "alt": "Two dirt bikers silhouetted against a golden sunset",
+            "title": "Kulen Waterfall & forest camp",
+            "text": "Swim at Phnom Kulen Waterfall with national park entry included, then camp overnight with tent, mattress, blanket, pillow, toilet and cold showers"
+          }
+        ],
+        "itineraryIntroImg": "/assets/trip/kulen-dirtbike-spray.webp?v=1.9.0",
+        "itineraryDays": [
+          {
+            "layout": "v",
+            "img": "/assets/trip/kulen-dirtbike-singletrack.webp?v=1.9.0",
+            "img2": "/assets/trip/kulen-dirtbike-carvings.webp?v=1.9.0",
+            "place": "Siem Reap to Phnom Kulen trails & camp",
+            "text": "Gear up on your Honda XR250 (or KTM/Husqvarna 250 upgrade), ride red-dirt trails and river crossings up to Phnom Kulen, visit Kulen Waterfall and camp overnight.",
+            "details": "Meet your bike leader and mechanic-trained guide in Siem Reap for bike setup and a short trail briefing — riding a Honda XR250 included in the $245 tour price, or an upgraded KTM / Husqvarna 250 for +$60 per day, with gas for both days provided. Leave the tarmac behind for red-dirt village tracks, water crossings and climbing forest trails into Phnom Kulen National Park (entry ticket included). Stop at ancient carved rock reliefs and cool off at Kulen Waterfall before rolling into camp before dark. Your tent, mattress, blanket and pillow are ready for you, and the campsite has toilet and cold shower facilities."
+          },
+          {
+            "layout": "v",
+            "img": "/assets/trip/kulen-dirtbike-temple.webp?v=1.9.0",
+            "img2": "/assets/trip/kulen-dirtbike-trail.webp?v=1.9.0",
+            "place": "Forest singletrack, hidden ruins & return ride",
+            "text": "Tackle shaded jungle singletrack past moss-covered temples, pause at a thatched roadside coffee stall and ride back to Siem Reap through the countryside.",
+            "details": "Start fresh on Phnom Kulen and ride shaded jungle singletrack past overgrown sandstone ruins and remote forest shrines while the trails are cool, with your bike leader and mechanic guide riding alongside the group. Pause for a cold drink or iced coffee at a thatched local stall before opening up along sandy red-dirt tracks and green rice fields on the loop back to Siem Reap in the afternoon."
+          }
+        ],
+        "bookingDepartures": [
+          "This coming weekend (small group)",
+          "Another weekend in 2026–27",
+          "A private dirt bike group"
+        ],
+        "bookingRooms": [
+          "Honda XR250 (included — $245/person)",
+          "KTM 250 upgrade (+$60/day)",
+          "Husqvarna 250 upgrade (+$60/day)"
+        ]
+      }
+    },
+    {
+      "type": "tours",
+      "slug": "photography",
+      "sort": 5,
       "data": {
         "slug": "photography",
         "image": "/assets/unsplash-bayon-dawn.jpg",
@@ -1223,7 +1434,7 @@
     {
       "type": "tours",
       "slug": "secret-siem-reap",
-      "sort": 5,
+      "sort": 6,
       "data": {
         "slug": "secret-siem-reap",
         "image": "/assets/unsplash-ta-prohm.jpg",
@@ -1239,7 +1450,7 @@
     {
       "type": "tours",
       "slug": "tonle-sap",
-      "sort": 6,
+      "sort": 7,
       "data": {
         "slug": "tonle-sap",
         "image": "/assets/unsplash-tonle-sap.jpg",
@@ -1255,7 +1466,7 @@
     {
       "type": "tours",
       "slug": "phnom-penh",
-      "sort": 7,
+      "sort": 8,
       "data": {
         "slug": "phnom-penh",
         "image": "/assets/unsplash-phnom-penh-dusk.jpg",
@@ -1271,7 +1482,7 @@
     {
       "type": "tours",
       "slug": "cardamom",
-      "sort": 8,
+      "sort": 9,
       "data": {
         "slug": "cardamom",
         "image": "/assets/trip/day5-cardamoms.webp",
@@ -1287,7 +1498,7 @@
     {
       "type": "tours",
       "slug": "northern-trails",
-      "sort": 9,
+      "sort": 10,
       "data": {
         "slug": "northern-trails",
         "image": "/assets/unsplash-northern-trails.jpg",
@@ -1303,7 +1514,7 @@
     {
       "type": "tours",
       "slug": "cardamom-enduro",
-      "sort": 10,
+      "sort": 11,
       "data": {
         "slug": "cardamom-enduro",
         "image": "/assets/unsplash-cardamom-trail.jpg",
@@ -1319,7 +1530,7 @@
     {
       "type": "tours",
       "slug": "banteay-srei",
-      "sort": 11,
+      "sort": 12,
       "data": {
         "slug": "banteay-srei",
         "image": "/assets/unsplash-banteay-srei.jpg",
@@ -1390,6 +1601,7 @@
         ],
         "tours": [
           "discovery",
+          "phnom-kulen-dirt-bike",
           "photography",
           "secret-siem-reap",
           "tonle-sap",

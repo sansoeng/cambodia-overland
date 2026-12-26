@@ -49,6 +49,7 @@ export const images = {
     cardamom: a('trip/day5-cardamoms.webp'),           // Cardamom Mountains: Rainforest Trek
     kulenMekong: a('trip/kulen-mekong-waterfall-aerial.webp'), // Kulen & Mekong Adventure
     kulenJeep: a('unsplash-kulen-jeep.jpg'),           // Phnom Kulen by Vintage Jeep
+    kulenDirtBike: a('trip/kulen-dirtbike-waterfall-ledge.webp?v=1.9.0'), // Phnom Kulen Dirt Bike Adventure
     /* Tour Packages page only */
     northernTrails: a('unsplash-northern-trails.jpg'), // Northern Trails: Dirt Bike Adventure
     cardamomEnduro: a('unsplash-cardamom-trail.jpg'),  // Cardamom Enduro: Jungle Dirt Bike Tour
@@ -201,6 +202,21 @@ export const images = {
     campsite: a('trip/day7-cabin.webp'),          // Cliffside campsite hut and lantern
     forest: a('trip/day5-cardamoms.webp'),        // Forest trails and river valley
     countryside: a('trip/day4-battambang.webp'),  // Aerial countryside valley
+  },
+
+  /* Phnom Kulen Dirt Bike Adventure package */
+  kulenDirtBike: {
+    waterfallLedge: a('trip/kulen-dirtbike-waterfall-ledge.webp?v=1.9.0'),   // Honda XR250 on the rock ledge above a cascading waterfall
+    sunset: a('trip/kulen-dirtbike-sunset.webp?v=1.9.0'),                    // Two dirt bikers silhouetted at golden sunset
+    waterCrossing: a('trip/kulen-dirtbike-water-crossing.webp?v=1.9.0'),     // Dirt biker splashing through a jungle stream at dusk
+    spray: a('trip/kulen-dirtbike-spray.webp?v=1.9.0'),                      // KTM kicking up water spray on a trail crossing
+    waterfallRiders: a('trip/kulen-dirtbike-waterfall-riders.webp?v=1.9.0'), // Riders standing below Phnom Kulen Waterfall
+    carvings: a('trip/kulen-dirtbike-carvings.webp?v=1.9.0'),                // Honda XR250s parked below ancient Phnom Kulen stone carvings
+    singletrack: a('trip/kulen-dirtbike-singletrack.webp?v=1.9.0'),          // Riding narrow forest singletrack beneath towering trees
+    temple: a('trip/kulen-dirtbike-temple.webp?v=1.9.0'),                    // Rider walking past a moss-covered jungle temple ruin
+    cafe: a('trip/kulen-dirtbike-cafe.webp?v=1.9.0'),                        // Rider resting beside a KTM at a thatched roadside coffee stall
+    trail: a('trip/kulen-dirtbike-trail.webp?v=1.9.0'),                      // Dirt bike on a dusty red countryside trail beside rice fields
+    ridge: a('trip/kulen-dirtbike-ridge.webp?v=1.9.0'),                      // Rider celebrating on a Honda XR250 along a mountain ridge
   },
 
   /* Trip details — day-by-day itinerary */

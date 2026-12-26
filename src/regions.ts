@@ -42,7 +42,7 @@ export const regions: Region[] = [
       { img: images.blogGuide.taProhm, alt: 'Tree roots growing over Ta Prohm', eyebrow: 'Region highlights', title: 'Ta Prohm & Bayon.', text: 'Giant fig roots pour over Ta Prohm’s walls, and the 216 smiling faces of the Bayon watch over the old royal city of Angkor Thom.' },
       { img: images.tours.tonleSap, alt: 'Painted stilt houses in a Tonlé Sap village', eyebrow: 'Region highlights', title: 'Tonlé Sap villages.', text: 'Glide past stilt houses and flooded forest by boat, and share lunch with a fishing family on Southeast Asia’s largest lake.' },
     ],
-    tours: ['discovery', 'photography', 'secret-siem-reap', 'tonle-sap', 'angkor-sunrise', 'banteay-srei'],
+    tours: ['discovery', 'phnom-kulen-dirt-bike', 'photography', 'secret-siem-reap', 'tonle-sap', 'angkor-sunrise', 'banteay-srei'],
     card: 'Temples of Angkor, Siem Reap and the floating villages of the Tonlé Sap.',
   },
   {

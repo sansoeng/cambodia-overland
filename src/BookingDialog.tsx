@@ -131,12 +131,16 @@ function BookingDialog({
   useSquircles(rootRef)
   const [travellers, setTravellers] = useState(2)
   const [departureChoice, setDepartureChoice] = useState(preselected || departures[0] || '')
+  const [roomChoice, setRoomChoice] = useState(rooms[0] || '')
   const [errors, setErrors] = useState<Partial<Record<Field, string>>>({})
   const [status, setStatus] = useState<Status>({ kind: 'form' })
 
   useEffect(() => {
-    if (open) setDepartureChoice(preselected || departures[0] || '')
-  }, [open, preselected, departures])
+    if (open) {
+      setDepartureChoice(preselected || departures[0] || '')
+      setRoomChoice(rooms[0] || '')
+    }
+  }, [open, preselected, departures, rooms])
 
   useEffect(() => {
     if (!open) return
@@ -185,25 +189,30 @@ function BookingDialog({
     if (f.get('botcheck')) return // honeypot ticked: a bot, drop silently
 
     const isDayTour = Boolean(trip.isDayTour || (rooms.length === 1 && /no room/i.test(rooms[0])))
+    const isBikeSelect = rooms.some((r) => /honda|ktm|husqvarna|xr250/i.test(r))
     const preferredDate = v('preferredDate')
     const baseDeparture = v('departure') || trip.dates
     const departureValue = !isDayTour && preferredDate ? `${baseDeparture} (preferred: ${preferredDate})` : baseDeparture
     const roomValue = isDayTour ? 'No room needed (day tour)' : v('room')
     const hasPrice = trip.price > 0
+    const upgradePerDayMatch = roomValue.match(/\+\s*\$(\d+(?:\.\d+)?)\s*\/\s*day/i)
+    const tripDaysCount = Math.max(1, Number(trip.length.match(/\d+/)?.[0] ?? 1))
+    const upgradePerGuest = upgradePerDayMatch ? Number(upgradePerDayMatch[1]) * tripDaysCount : 0
     const discountRate = trip.id === 'angkor-sunrise' ? sunriseDiscountRate(travellers) : 0
-    const rawTotal = travellers * trip.price
+    const unitBase = trip.price + upgradePerGuest
+    const rawTotal = travellers * unitBase
     const finalTotal = rawTotal * (1 - discountRate)
-    const unitFinal = trip.price * (1 - discountRate)
+    const unitFinal = unitBase * (1 - discountRate)
     const totalLabel = hasPrice
       ? discountRate > 0
         ? `from ${money(finalTotal)} (${Math.round(discountRate * 100)}% group discount: ${travellers} × ${money(unitFinal)}, was ${money(rawTotal)})`
-        : `from ${money(rawTotal)} (${travellers} × ${money(trip.price)})`
+        : `from ${money(rawTotal)} (${travellers} × ${money(unitBase)})`
       : 'Price on request'
     const details = {
       Trip: trip.name,
       [isDayTour ? 'Preferred date' : 'Departure']: departureValue,
       Guests: String(travellers),
-      ...(isDayTour ? {} : { Room: roomValue }),
+      ...(isDayTour ? {} : { [isBikeSelect ? 'Bike' : 'Room']: roomValue }),
       'Estimated total': totalLabel,
       Name: v('name'),
       Email: v('email'),
@@ -281,10 +290,14 @@ function BookingDialog({
   const sending = status.kind === 'sending'
   const isSunrise = trip.id === 'angkor-sunrise'
   const isDayTour = Boolean(trip.isDayTour || (rooms.length === 1 && /no room/i.test(rooms[0])))
+  const isBikeSelect = rooms.some((r) => /honda|ktm|husqvarna|xr250/i.test(r))
+  const upgradePerDayMatch = roomChoice.match(/\+\s*\$(\d+(?:\.\d+)?)\s*\/\s*day/i)
+  const tripDaysCount = Math.max(1, Number(trip.length.match(/\d+/)?.[0] ?? 1))
+  const upgradePerGuest = upgradePerDayMatch ? Number(upgradePerDayMatch[1]) * tripDaysCount : 0
   const discountRate = isSunrise ? sunriseDiscountRate(travellers) : 0
-  const rawTotal = travellers * trip.price
+  const rawTotal = travellers * (trip.price + upgradePerGuest)
   const finalTotal = rawTotal * (1 - discountRate)
-  const unitFinal = trip.price * (1 - discountRate)
+  const unitFinal = (trip.price + upgradePerGuest) * (1 - discountRate)
 
   const formatDepartureOption = (d: string) =>
     d.replace(/price based on \d+ adults?/i, `price based on ${travellers} ${travellers === 1 ? 'guest' : 'guests'}`)
@@ -407,9 +420,9 @@ function BookingDialog({
                         </label>
                       )}
                       <label className="ct__field ct__field--full" htmlFor={`${uid}-room`}>
-                        <span>Room</span>
-                        <select id={`${uid}-room`} name="room" defaultValue={rooms[0]}>
-                          {rooms.map((r) => <option key={r}>{r}</option>)}
+                        <span>{isBikeSelect ? 'Bike' : 'Room'}</span>
+                        <select id={`${uid}-room`} name="room" value={roomChoice || rooms[0]} onChange={(e) => setRoomChoice(e.target.value)}>
+                          {rooms.map((r) => <option key={r} value={r}>{r}</option>)}
                         </select>
                       </label>
                     </>

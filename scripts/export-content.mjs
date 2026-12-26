@@ -14,7 +14,7 @@ const server = await createServer({
 try {
   const [
     { DEFAULT_ABOUT, DEFAULT_CONTACT, DEFAULT_ETHICAL, DEFAULT_HOMEPAGE },
-    { DEFAULT_DISCOVERY_DETAILS, DEFAULT_KULEN_MEKONG_DETAILS, DEFAULT_ANGKOR_SUNRISE_DETAILS, DEFAULT_KULEN_JEEP_DETAILS },
+    { DEFAULT_DISCOVERY_DETAILS, DEFAULT_KULEN_MEKONG_DETAILS, DEFAULT_ANGKOR_SUNRISE_DETAILS, DEFAULT_KULEN_JEEP_DETAILS, DEFAULT_KULEN_DIRT_BIKE_DETAILS },
     { images },
     { regions },
     { blogPosts },
@@ -59,6 +59,7 @@ try {
     { slug: 'discovery', image: images.tours.discovery, type: 'Adventure', title: 'Cambodia Discovery:\nTemples to Rainforests', price: '$1,350', dates: '29 Nov – 8 Dec 2026', days: 10, style: 'group', featured: true, ...DEFAULT_DISCOVERY_DETAILS },
     { slug: 'kulen-mekong', image: images.tours.kulenMekong, type: 'Culture & Nature', title: 'Kulen & Mekong\nAdventure', price: '$485', dates: 'Nov 2026 – Mar 2027', days: 4, style: 'group', featured: true, ...DEFAULT_KULEN_MEKONG_DETAILS },
     { slug: 'phnom-kulen-jeep', image: images.tours.kulenJeep, type: 'Adventure', title: 'Phnom Kulen\nby Vintage Jeep', price: 'On request', dates: 'On request', days: 2, style: 'group', featured: true, ...DEFAULT_KULEN_JEEP_DETAILS },
+    { slug: 'phnom-kulen-dirt-bike', image: images.tours.kulenDirtBike, type: 'Dirt Bike', title: 'Phnom Kulen\nDirt Bike Adventure', price: '$245', dates: 'Every weekend', days: 2, style: 'dirt-bike', featured: true, ...DEFAULT_KULEN_DIRT_BIKE_DETAILS },
     { slug: 'photography', image: images.tours.photography, type: 'Photography', title: 'Siem Reap – Photography\n& Cultural Tour', price: '$980', dates: 'Apr 18–24, 2027', days: 7, style: 'group', featured: true },
     { slug: 'secret-siem-reap', image: images.tours.secretSiemReap, type: 'Active', title: 'Secret Siem Reap: 3-Day Hidden\nTrails & Remote Ruins', price: '$620', dates: 'Jun 6–8, 2027', days: 3, style: 'group', featured: true },
     { slug: 'tonle-sap', image: images.tours.tonleSap, type: 'Community', title: 'Tonlé Sap: Floating\nVillages & Homestays', price: '$540', dates: 'Jul 11–13, 2027', days: 3, style: 'group', featured: true },

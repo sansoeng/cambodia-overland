@@ -27,6 +27,7 @@ export const defaultTours = [
   { id: 'discovery', image: images.tours.discovery, type: 'Adventure', title: 'Cambodia Discovery:\nTemples to Rainforests', price: '$1,350', dates: 'Nov 29 – Dec 8, 2026', days: 10, style: 'group' as TourStyle, featured: true },
   { id: 'kulen-mekong', image: images.tours.kulenMekong, type: 'Culture & Nature', title: 'Kulen & Mekong\nAdventure', price: '$485', dates: 'Nov 2026 – Mar 2027', days: 4, style: 'group' as TourStyle, featured: true },
   { id: 'phnom-kulen-jeep', image: images.tours.kulenJeep, type: 'Adventure', title: 'Phnom Kulen\nby Vintage Jeep', price: 'On request', dates: 'On request', days: 2, style: 'group' as TourStyle, featured: true },
+  { id: 'phnom-kulen-dirt-bike', image: images.tours.kulenDirtBike, type: 'Dirt Bike', title: 'Phnom Kulen\nDirt Bike Adventure', price: '$245', dates: 'Every weekend', days: 2, style: 'dirt-bike' as TourStyle, featured: true },
   { id: 'photography', image: images.tours.photography, type: 'Photography', title: 'Siem Reap – Photography\n& Cultural Tour', price: '$980', dates: 'Apr 18–24, 2027', days: 7, style: 'group' as TourStyle, featured: true },
   { id: 'secret-siem-reap', image: images.tours.secretSiemReap, type: 'Active', title: 'Secret Siem Reap: 3-Day Hidden\nTrails & Remote Ruins', price: '$620', dates: 'Jun 6–8, 2027', days: 3, style: 'group' as TourStyle, featured: true },
   { id: 'tonle-sap', image: images.tours.tonleSap, type: 'Community', title: 'Tonlé Sap: Floating\nVillages & Homestays', price: '$540', dates: 'Jul 11–13, 2027', days: 3, style: 'group' as TourStyle, featured: true },
@@ -76,7 +77,7 @@ export function TourCard({ tour, showLength = false, datePrefix = 'from ', spotl
   const label = useRef<HTMLDivElement>(null)
   useFloatingLabel(card, label, media)
   const hasFromPrice = tour.price.trim().startsWith('$')
-  const showDatePrefix = !/^(On request|Daily)/i.test(tour.dates)
+  const showDatePrefix = !/^(On request|Daily|Every)/i.test(tour.dates)
   return (
     <a className={`pillar${spotlight ? ' pillar--spotlight' : ''}`} href={tour.id ? `#/package/${encodeURIComponent(tour.id)}` : '/package'} ref={card}>
       <div className="pillar__img" ref={media} data-squircle="44">
