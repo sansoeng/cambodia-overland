@@ -10,7 +10,7 @@ import ContactPage from './ContactPage'
 import BlogPostPage from './BlogPostPage'
 import RegionPage from './RegionPage'
 import { PrivacyPage, TermsPage } from './LegalPage'
-import { BlogPage, ToursPage } from './ListingPages'
+import { BlogPage, DirtBikeToursPage, ToursPage } from './ListingPages'
 import ComingSoonPage from './ComingSoonPage'
 import { TourCard, tours } from './content'
 import SiteNav from './SiteNav'
@@ -434,6 +434,8 @@ export default function App() {
     '/package': PackageDetails,
     '/customize': CustomTripPage,
     '/tours': ToursPage,
+    '/dirt-bike-tours': DirtBikeToursPage,
+    '/dirt-bike': DirtBikeToursPage,
     '/stories': BlogPage,
     '/about': AboutPage,
     '/ethical-tourism': EthicalTourismPage,

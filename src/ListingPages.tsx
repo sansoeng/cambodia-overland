@@ -3,7 +3,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import SiteNav from './SiteNav'
 import { PageHero, WordTitle } from './Hero'
 import { images } from './siteImages'
-import { Footer } from './sections'
+import { Footer, PillButton } from './sections'
 import { Reveal, ScrollRevealText, usePinRefresh, useSquircles } from './motion'
 import { StoryCard, TourCard, allTours, stories, type TourStyle } from './content'
 
@@ -69,6 +69,68 @@ export function ToursPage() {
         </div>
         {shown.length === 0 && (
           <p className="listing__empty">No packages match these filters yet. <button type="button" onClick={() => { setStyle(0); setFilter(0) }}>Show all tours</button></p>
+        )}
+      </main>
+      <Footer />
+    </div>
+  )
+}
+
+const dirtBikeLengths = [
+  { label: 'All rides', test: () => true },
+  { label: '1–2 days', test: (d: number) => d <= 2 },
+  { label: '3–6 days', test: (d: number) => d >= 3 && d <= 6 },
+  { label: '7+ days', test: (d: number) => d >= 7 },
+]
+
+/** /dirt-bike-tours — dedicated page containing every dirt bike & motorcycle tour package. */
+export function DirtBikeToursPage() {
+  const root = useListingPage()
+  const [filter, setFilter] = useState(0)
+  const dirtBikeTours = allTours.filter((t) => t.style === 'dirt-bike')
+  const shown = dirtBikeTours.filter((t) => dirtBikeLengths[filter].test(t.days))
+
+  useEffect(() => {
+    const prev = document.title
+    document.title = 'Dirt Bike & Motorcycle Tours — Cambodia Overland'
+    return () => {
+      document.title = prev
+    }
+  }, [])
+
+  useEffect(() => { ScrollTrigger.refresh() }, [filter, shown.length])
+
+  return (
+    <div className="listing" ref={root} data-bg-root>
+      <PageHero
+        img={images.kulenDirtBike.sunset}
+        alt="Two dirt bike riders silhouetted against a golden Cambodian sunset"
+        lines={['Dirt bike &', 'motorcycle tours']}
+        intro="From one-day Siem Reap loops and weekend Phnom Kulen rides to 13-day expeditions across the Cardamom Mountains."
+      />
+      <main>
+        <section className="about listing__about" aria-label="About our dirt bike tours">
+          <p className="eyebrow">Cambodia on two wheels</p>
+          <div>
+            <ScrollRevealText text="Every ride is led by our Cambodian bike leaders and trail mechanics — pairing red-dirt tracks, jungle singletrack and quiet country roads with ancient heritage and community camps." />
+            <PillButton href="/customize" className="about__btn">Plan a private ride</PillButton>
+          </div>
+        </section>
+        <div className="listing__bar">
+          <div className="listing__filters" role="group" aria-label="Filter dirt bike tours by length">
+            {dirtBikeLengths.map((l, i) => (
+              <button key={l.label} type="button" className="listing__filter" aria-pressed={filter === i} onClick={() => setFilter(i)}>{l.label}</button>
+            ))}
+          </div>
+          <p className="listing__count" aria-live="polite">{shown.length} {shown.length === 1 ? 'package' : 'packages'}</p>
+        </div>
+        <div className="listing__grid">
+          {shown.map((tour, i) => (
+            <Reveal key={tour.id} delay={(i % 3) * 80}><TourCard tour={tour} showLength /></Reveal>
+          ))}
+        </div>
+        {shown.length === 0 && (
+          <p className="listing__empty">No dirt bike tours match this length yet. <button type="button" onClick={() => setFilter(0)}>Show all rides</button></p>
         )}
       </main>
       <Footer />
