@@ -659,7 +659,7 @@ export default function Reviews({ tourSlug, items }: { tourSlug?: string; items?
   }
 
   return (
-    <section className="rv" aria-labelledby="rv-title">
+    <section className="rv" id="reviews" aria-labelledby="rv-title">
       <Reveal className="rv__side">
         <h2 className="rv__title" id="rv-title">
           What travellers<br />are saying

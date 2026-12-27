@@ -19,7 +19,7 @@ import { Reveal, StickyFeatures, usePinRefresh, useSquircles } from './motion'
 import SiteNav from './SiteNav'
 import { CarouselArrows, Footer, PillButton } from './sections'
 import { images } from './siteImages'
-import { lockScroll } from './smooth'
+import { lockScroll, scrollToTarget } from './smooth'
 import Reviews from './Reviews'
 import RouteMap from './RouteMap'
 import Faq from './Faq'
@@ -384,6 +384,10 @@ function Itinerary({
   const openMedia = (i: number) => (src: string) => (window.innerWidth < 768 ? openDay(i) : openPhoto(src))
   const openDay = useCallback((i: number) => setDayView(i), [])
   const closeDay = useCallback(() => setDayView(null), [])
+  const skipToReviews = useCallback(() => {
+    const target = document.getElementById('reviews')
+    if (target) scrollToTarget(target)
+  }, [])
 
   useLayoutEffect(() => {
     const section = sectionRef.current
@@ -508,6 +512,24 @@ function Itinerary({
       </div>
       <div className="pd__do-fixed" ref={btnRef}>
         <PillButton href="#what-youll-do" onClick={openDetails}>See full details</PillButton>
+        <button
+          type="button"
+          className="pd__do-skip"
+          onClick={skipToReviews}
+          aria-label="Skip to What travellers are saying"
+        >
+          <span>Skip</span>
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+            <path
+              d="M12 5v14m-6-6 6 6 6-6"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </button>
       </div>
       <DetailsDialog open={detailsOpen} onClose={closeDetails} onOpenDay={openDay} days={days} price={price} daysCount={daysCount} />
       <DayDialog day={dayView} days={days} onClose={closeDay} isDayTour={daysCount === 1} />
