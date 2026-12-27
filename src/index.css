@@ -863,15 +863,18 @@ html.lenis { scroll-behavior: auto; }
 }
 /* Phones: "What you'll do" becomes a swipeable row of day cards with a counter, and an inline full-width details button. */
 .pd__do-progress, .pd__do-explore { display: none; }
-/* Phones and tablets: Airbnb-style booking bar pinned to the bottom of the screen. */
+/* Phones and tablets: Airbnb-style booking bar pinned to the bottom of the screen.
+   Hide the floating desktop booking dock below 1024px so the two never overlap. */
 .pd-bar { display: none; }
 @media (max-width: 1023px) {
   .pd { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+  .pd-dock { display: none; }
   .pd-bar { position: fixed; z-index: 40; left: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 24px calc(16px + env(safe-area-inset-bottom)); border-top: 1px solid var(--color-line); background: var(--color-background); box-shadow: 0 -8px 24px rgb(9 32 26 / .06); }
-  .pd-bar__price { min-width: 0; }
-  .pd-bar__price strong { display: block; font: 500 18px/1.2 var(--font-medium); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
-  .pd-bar__price span { display: block; margin-top: 3px; font-size: 13px; line-height: 1.3; color: var(--color-grey); white-space: nowrap; }
-  .pd-bar__price .pd-bar__date { margin-top: 1px; color: var(--color-primary); }
+  .pd-bar__price { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .pd-bar__price .pd-price-line { display: inline-flex; font-size: 16px; }
+  .pd-bar__price .pd-price-line strong { display: inline; font: 500 18px/1.2 var(--font-medium); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
+  .pd-bar__price .pd-price-line__from, .pd-bar__price .pd-price-line__unit { display: inline; font-size: 14px; }
+  .pd-bar__price .pd-bar__date { display: block; font-size: 13px; line-height: 1.3; color: var(--color-grey); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .pd-bar__cta.btn-split { flex: none; height: 48px; }
   .pd-bar__cta .btn-split__label { padding: 0 20px; }
   .pd-bar__cta .btn-split__icon { width: 48px; }
