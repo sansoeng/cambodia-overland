@@ -1,5 +1,6 @@
 import { images } from './siteImages'
 import type { Feature } from './motion'
+import type { Review } from './Reviews'
 
 export type DepartureStatus = 'available' | 'limited' | 'sold_out'
 
@@ -99,6 +100,7 @@ export type PackageDetailsData = {
   bookingDepartures: string[]
   bookingRooms: string[]
   groupDepartures?: GroupDeparture[]
+  reviews?: Review[]
 }
 
 export const GOOD_TO_KNOW_ICONS: Record<GoodToKnowIcon, string> = {
@@ -1948,6 +1950,18 @@ export function mergePackageDetails(
         }))
     : []
 
+  const rawReviews: Review[] = Array.isArray(raw?.reviews)
+    ? (raw.reviews as Record<string, unknown>[])
+        .filter((r) => r && typeof r.name === 'string' && r.name.trim() && typeof r.text === 'string' && r.text.trim())
+        .map((r) => ({
+          name: String(r.name).trim(),
+          from: String(r.from ?? '').trim(),
+          text: String(r.text).trim(),
+          avatar: typeof r.avatar === 'string' && r.avatar.trim() ? r.avatar.trim() : undefined,
+          tourSlug: slug,
+        }))
+    : []
+
   return {
     slug,
     title,
@@ -1994,5 +2008,6 @@ export function mergePackageDetails(
       : packageDefaults?.bookingDepartures ?? [`${dates} (group departure)`, 'Other dates in 2026–27', 'A private trip on my own dates'],
     bookingRooms: rawRooms.length ? rawRooms : defaults.bookingRooms,
     groupDepartures: rawGroupDepartures.length ? rawGroupDepartures : defaults.groupDepartures,
+    reviews: rawReviews.length ? rawReviews : defaults.reviews,
   }
 }

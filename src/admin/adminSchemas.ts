@@ -234,6 +234,7 @@ export const SCHEMAS: Record<string, ContentSchema> = {
           bookingDepartures: DEFAULT_DISCOVERY_DETAILS.bookingDepartures,
           bookingRooms: DEFAULT_DISCOVERY_DETAILS.bookingRooms,
           groupDepartures: DEFAULT_DISCOVERY_DETAILS.groupDepartures ?? [],
+          reviews: [],
         }),
       ) as Record<string, unknown>,
     sections: [
@@ -284,6 +285,12 @@ export const SCHEMAS: Record<string, ContentSchema> = {
         title: 'Group departures & booking',
         hint: 'Add fixed group dates with availability status and optional WeTravel link. Leave empty for daily or flexible tours.',
         keys: ['groupDepartures', 'bookingDepartures', 'bookingRooms'],
+      },
+      {
+        id: 'reviews',
+        title: 'Traveller reviews',
+        hint: 'Optional custom reviews for this specific tour. Leave empty to show the built-in tour reviews.',
+        keys: ['reviews'],
       },
     ],
     fields: [
@@ -522,6 +529,19 @@ export const SCHEMAS: Record<string, ContentSchema> = {
         itemLabel: 'room option',
         placeholder: 'e.g. Twin or double share',
       },
+      {
+        key: 'reviews',
+        label: 'Tour reviews',
+        type: 'objectList',
+        itemLabel: 'Review',
+        hint: 'Displayed in the "What travellers are saying" section on this tour page.',
+        itemFields: [
+          { key: 'name', label: 'Traveller name', type: 'text', placeholder: 'e.g. Hannah' },
+          { key: 'from', label: 'City & country', type: 'text', placeholder: 'e.g. Melbourne, Australia' },
+          { key: 'avatar', label: 'Profile photo', type: 'image', aspect: '1 / 1', wide: true },
+          { key: 'text', label: 'Review quote', type: 'textarea', rows: 3, wide: true },
+        ],
+      },
     ],
   },
 
@@ -682,13 +702,21 @@ export const SCHEMAS: Record<string, ContentSchema> = {
       slug: '',
       name: '',
       from: '',
+      tourSlug: '',
       avatar: '',
       text: '',
     }),
-    sections: [{ id: 'review', title: 'Traveller review', keys: ['name', 'from', 'avatar', 'text', 'slug'] }],
+    sections: [{ id: 'review', title: 'Traveller review', keys: ['name', 'from', 'tourSlug', 'avatar', 'text', 'slug'] }],
     fields: [
       { key: 'name', label: 'Traveller name', type: 'text', required: true, placeholder: 'e.g. Hannah' },
       { key: 'from', label: 'City & country', type: 'text', placeholder: 'e.g. Melbourne, Australia' },
+      {
+        key: 'tourSlug',
+        label: 'Tour slug (optional)',
+        type: 'text',
+        placeholder: 'e.g. angkor-sunrise, discovery, phnom-kulen-dirt-bike',
+        hint: 'Assign this review to a specific tour page. Leave blank for Angkor Sunrise / default.',
+      },
       { key: 'avatar', label: 'Profile photo (optional)', type: 'image', hint: 'Square portrait photo shown next to the traveller name.' },
       { key: 'text', label: 'Review quote', type: 'textarea', rows: 4, required: true, wide: true },
       { key: 'slug', label: 'Reference name', type: 'text', hint: 'Auto-filled from the traveller name if left blank.' },

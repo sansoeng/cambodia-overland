@@ -1304,7 +1304,7 @@ export default function PackageDetails({ slug = 'discovery' }: { slug?: string }
           daysCount={pkg.days}
         />
 
-        <Reviews />
+        <Reviews tourSlug={slug} items={pkg.reviews} />
 
         <Faq />
 
