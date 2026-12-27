@@ -49,11 +49,11 @@ export const images = {
     cardamom: a('trip/day5-cardamoms.webp'),           // Cardamom Mountains: Rainforest Trek
     kulenMekong: a('trip/kulen-mekong-waterfall-aerial.webp'), // Kulen & Mekong Adventure
     kulenJeep: a('unsplash-kulen-jeep.jpg'),           // Phnom Kulen by Vintage Jeep
-    kulenDirtBike: a('trip/kulen-dirtbike-waterfall-ledge.webp?v=1.9.0'), // Phnom Kulen Dirt Bike Adventure
-    siemReapCloseUp: a('trip/kulen-dirtbike-trail.webp?v=1.9.0'),         // Siem Reap, Close Up (1-day motorcycle)
-    nightOnKulen: a('trip/kulen-dirtbike-sunset.webp?v=1.9.0'),           // A Night on Kulen (2-day motorcycle camp)
-    stoneAndStory: a('trip/kulen-dirtbike-temple.webp?v=1.9.0'),          // Stone & Story (6-day heritage motorcycle)
-    cardamomPassage: a('trip/kulen-dirtbike-ridge.webp?v=1.9.0'),         // The Cardamom Passage (13-day expedition)
+    kulenDirtBike: a('trip/kulen-dirtbike-waterfall-ledge.webp?v=1.12.0'), // Phnom Kulen Dirt Bike Adventure
+    siemReapCloseUp: a('trip/kulen-dirtbike-trail.webp?v=1.12.0'),         // Siem Reap, Close Up (1-day motorcycle)
+    nightOnKulen: a('trip/db-kulen-night-lookout.webp?v=1.12.0'),          // A Night on Kulen (2-day motorcycle camp)
+    stoneAndStory: a('trip/kulen-dirtbike-temple.webp?v=1.12.0'),          // Stone & Story (6-day heritage motorcycle)
+    cardamomPassage: a('trip/db-cardamom-ridge-road.webp?v=1.12.0'),       // The Cardamom Passage (13-day expedition)
     /* Tour Packages page only */
     northernTrails: a('unsplash-northern-trails.jpg'), // Northern Trails: Dirt Bike Adventure
     cardamomEnduro: a('unsplash-cardamom-trail.jpg'),  // Cardamom Enduro: Jungle Dirt Bike Tour
@@ -210,17 +210,60 @@ export const images = {
 
   /* Phnom Kulen Dirt Bike Adventure package */
   kulenDirtBike: {
-    waterfallLedge: a('trip/kulen-dirtbike-waterfall-ledge.webp?v=1.9.0'),   // Honda XR250 on the rock ledge above a cascading waterfall
-    sunset: a('trip/kulen-dirtbike-sunset.webp?v=1.9.0'),                    // Two dirt bikers silhouetted at golden sunset
-    waterCrossing: a('trip/kulen-dirtbike-water-crossing.webp?v=1.9.0'),     // Dirt biker splashing through a jungle stream at dusk
-    spray: a('trip/kulen-dirtbike-spray.webp?v=1.9.0'),                      // KTM kicking up water spray on a trail crossing
-    waterfallRiders: a('trip/kulen-dirtbike-waterfall-riders.webp?v=1.9.0'), // Riders standing below Phnom Kulen Waterfall
-    carvings: a('trip/kulen-dirtbike-carvings.webp?v=1.9.0'),                // Honda XR250s parked below ancient Phnom Kulen stone carvings
-    singletrack: a('trip/kulen-dirtbike-singletrack.webp?v=1.9.0'),          // Riding narrow forest singletrack beneath towering trees
-    temple: a('trip/kulen-dirtbike-temple.webp?v=1.9.0'),                    // Rider walking past a moss-covered jungle temple ruin
-    cafe: a('trip/kulen-dirtbike-cafe.webp?v=1.9.0'),                        // Rider resting beside a KTM at a thatched roadside coffee stall
-    trail: a('trip/kulen-dirtbike-trail.webp?v=1.9.0'),                      // Dirt bike on a dusty red countryside trail beside rice fields
-    ridge: a('trip/kulen-dirtbike-ridge.webp?v=1.9.0'),                      // Rider celebrating on a Honda XR250 along a mountain ridge
+    waterfallLedge: a('trip/kulen-dirtbike-waterfall-ledge.webp?v=1.12.0'),   // Honda XR250 on the rock ledge above a cascading waterfall
+    sunset: a('trip/kulen-dirtbike-sunset.webp?v=1.12.0'),                    // Two dirt bikers silhouetted at golden sunset
+    waterCrossing: a('trip/kulen-dirtbike-water-crossing.webp?v=1.12.0'),     // Dirt biker splashing through a jungle stream at dusk
+    spray: a('trip/kulen-dirtbike-spray.webp?v=1.12.0'),                      // KTM kicking up water spray on a trail crossing
+    waterfallRiders: a('trip/kulen-dirtbike-waterfall-riders.webp?v=1.12.0'), // Riders standing below Phnom Kulen Waterfall
+    carvings: a('trip/kulen-dirtbike-carvings.webp?v=1.12.0'),                // Honda XR250s parked below ancient Phnom Kulen stone carvings
+    singletrack: a('trip/kulen-dirtbike-singletrack.webp?v=1.12.0'),          // Riding narrow forest singletrack beneath towering trees
+    temple: a('trip/kulen-dirtbike-temple.webp?v=1.12.0'),                    // Rider walking past a moss-covered jungle temple ruin
+    cafe: a('trip/kulen-dirtbike-cafe.webp?v=1.12.0'),                        // Rider resting beside a KTM at a thatched roadside coffee stall
+    trail: a('trip/kulen-dirtbike-trail.webp?v=1.12.0'),                      // Dirt bike on a dusty red countryside trail beside rice fields
+    ridge: a('trip/kulen-dirtbike-ridge.webp?v=1.12.0'),                      // Rider celebrating on a Honda XR250 along a mountain ridge
+    xrMeadow: a('trip/kulen-dirtbike-xr-meadow.webp?v=1.12.0'),               // Two riders on Honda XR250s in a green Cambodian meadow
+    waterfallSit: a('trip/kulen-dirtbike-waterfall-sit.webp?v=1.12.0'),       // Two riders resting on rocks in front of roaring Kulen Waterfall
+  },
+
+  /* Unique photo sets for each additional dirt bike & motorcycle tour (zero duplicates across packages) */
+  dirtBikePhotos: {
+    // Siem Reap, Close Up
+    srSupportTrack: a('trip/db-sr-support-track.webp?v=1.12.0'),
+    srWaterSplash: a('trip/db-sr-water-splash.webp?v=1.12.0'),
+    srGroupBreak: a('trip/db-sr-group-break.webp?v=1.12.0'),
+    // A Night on Kulen
+    kulenNightLookout: a('trip/db-kulen-night-lookout.webp?v=1.12.0'),
+    kulenSunsetDusk: a('trip/db-kulen-sunset-dusk.webp?v=1.12.0'),
+    kulenStream: a('trip/db-kulen-stream.webp?v=1.12.0'),
+    kulenCarvingRider: a('trip/db-kulen-carving-rider.webp?v=1.12.0'),
+    kulenHuskyForest: a('trip/db-kulen-husky-forest.webp?v=1.12.0'),
+    kulenFallsSwim: a('trip/db-kulen-falls-swim.webp?v=1.12.0'),
+    // Stone & Story
+    stoneRidersSanctuary: a('trip/db-stone-riders-sanctuary.webp?v=1.12.0'),
+    stoneTrailPack: a('trip/db-stone-trail-pack.webp?v=1.12.0'),
+    stoneRedPov: a('trip/db-stone-red-pov.webp?v=1.12.0'),
+    stoneRavine: a('trip/db-stone-ravine.webp?v=1.12.0'),
+    stoneBoatLake: a('trip/db-stone-boat-lake.webp?v=1.12.0'),
+    // The Cardamom Passage
+    cardamomRidgeRoad: a('trip/db-cardamom-ridge-road.webp?v=1.12.0'),
+    cardamomFerryAerial: a('trip/db-cardamom-ferry-aerial.webp?v=1.12.0'),
+    cardamomBlueRange: a('trip/db-cardamom-blue-range.webp?v=1.12.0'),
+    cardamomEmeraldHills: a('trip/db-cardamom-emerald-hills.webp?v=1.12.0'),
+    cardamomFerryShore: a('trip/db-cardamom-ferry-shore.webp?v=1.12.0'),
+    cardamomMistyLedge: a('trip/db-cardamom-misty-ledge.webp?v=1.12.0'),
+    cardamomCrest: a('trip/db-cardamom-crest.webp?v=1.12.0'),
+    cardamomPeaks: a('trip/db-cardamom-peaks.webp?v=1.12.0'),
+    cardamomSprayAction: a('trip/db-cardamom-spray-action.webp?v=1.12.0'),
+  },
+
+  /* Dirt bike highlight videos (sourced from WildHuskypack clips) */
+  dirtBikeVideos: {
+    trail: { src: a('video/dirtbike/trail.mp4?v=1.12.0'), poster: a('video/dirtbike/trail.webp?v=1.12.0') },
+    filmKulen: { src: a('video/dirtbike/film-kulen.mp4?v=1.12.0'), poster: a('video/dirtbike/film-kulen.webp?v=1.12.0') },
+    filmSiemReap: { src: a('video/dirtbike/film-siem-reap.mp4?v=1.12.0'), poster: a('video/dirtbike/film-siem-reap.webp?v=1.12.0') },
+    filmJungle: { src: a('video/dirtbike/film-jungle.mp4?v=1.12.0'), poster: a('video/dirtbike/film-jungle.webp?v=1.12.0') },
+    falls: { src: a('video/dirtbike/falls.mp4?v=1.12.0'), poster: a('video/dirtbike/falls.webp?v=1.12.0') },
+    temple: { src: a('video/dirtbike/temple.mp4?v=1.12.0'), poster: a('video/dirtbike/temple.webp?v=1.12.0') },
   },
 
   /* Trip details — day-by-day itinerary */

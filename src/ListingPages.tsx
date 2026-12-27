@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import SiteNav from './SiteNav'
 import { PageHero, WordTitle } from './Hero'
@@ -6,6 +7,7 @@ import { images } from './siteImages'
 import { Footer, PillButton } from './sections'
 import { Reveal, ScrollRevealText, usePinRefresh, useSquircles } from './motion'
 import { StoryCard, TourCard, allTours, stories, type TourStyle } from './content'
+import { lockScroll } from './smooth'
 
 function useListingPage() {
   const root = useRef<HTMLDivElement>(null)
@@ -83,10 +85,31 @@ const dirtBikeLengths = [
   { label: '7+ days', test: (d: number) => d >= 7 },
 ]
 
+const dirtBikeHighlights = [
+  {
+    title: 'Phnom Kulen trails & falls',
+    caption: 'Jungle singletrack, ancient carvings and cascading waterfalls.',
+    ...images.dirtBikeVideos.filmKulen,
+  },
+  {
+    title: 'Siem Reap dust & water',
+    caption: 'Red-dirt countryside tracks, stream splashes and golden sunset.',
+    ...images.dirtBikeVideos.filmSiemReap,
+  },
+  {
+    title: 'Cardamom jungle canopy',
+    caption: 'Tight forest trails and mountain climbs in the Cardamoms.',
+    ...images.dirtBikeVideos.filmJungle,
+  },
+]
+
 /** /dirt-bike-tours — dedicated page containing every dirt bike & motorcycle tour package. */
 export function DirtBikeToursPage() {
   const root = useListingPage()
   const [filter, setFilter] = useState(0)
+  const [activeVideo, setActiveVideo] = useState<(typeof dirtBikeHighlights)[number] | null>(null)
+  const closeRef = useRef<HTMLButtonElement>(null)
+  const closeVideo = useCallback(() => setActiveVideo(null), [])
   const dirtBikeTours = allTours.filter((t) => t.style === 'dirt-bike')
   const shown = dirtBikeTours.filter((t) => dirtBikeLengths[filter].test(t.days))
 
@@ -98,12 +121,27 @@ export function DirtBikeToursPage() {
     }
   }, [])
 
+  useEffect(() => {
+    if (!activeVideo) return
+    const prev = document.activeElement as HTMLElement | null
+    lockScroll(true)
+    closeRef.current?.focus({ preventScroll: true })
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') closeVideo() }
+    window.addEventListener('keydown', onKey)
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      lockScroll(false)
+      prev?.focus({ preventScroll: true })
+    }
+  }, [activeVideo, closeVideo])
+
   useEffect(() => { ScrollTrigger.refresh() }, [filter, shown.length])
 
   return (
     <div className="listing" ref={root} data-bg-root>
       <PageHero
         img={images.kulenDirtBike.sunset}
+        video={images.dirtBikeVideos.trail.src}
         alt="Two dirt bike riders silhouetted against a golden Cambodian sunset"
         lines={['Dirt bike &', 'motorcycle tours']}
         intro="From one-day Siem Reap loops and weekend Phnom Kulen rides to 13-day expeditions across the Cardamom Mountains."
@@ -112,7 +150,7 @@ export function DirtBikeToursPage() {
         <section className="about listing__about" aria-label="About our dirt bike tours">
           <p className="eyebrow">Cambodia on two wheels</p>
           <div>
-            <ScrollRevealText text="Every ride is led by our Cambodian bike leaders and trail mechanics — pairing red-dirt tracks, jungle singletrack and quiet country roads with ancient heritage and community camps." />
+            <ScrollRevealText text="Every ride is led by Seyha and Lao with our local trail mechanics — pairing red-dirt tracks, jungle singletrack and quiet country roads with ancient heritage and community camps." />
             <PillButton href="/customize" className="about__btn">Plan a private ride</PillButton>
           </div>
         </section>
@@ -132,8 +170,45 @@ export function DirtBikeToursPage() {
         {shown.length === 0 && (
           <p className="listing__empty">No dirt bike tours match this length yet. <button type="button" onClick={() => setFilter(0)}>Show all rides</button></p>
         )}
+
+        <section className="db-videos" aria-labelledby="db-videos-title">
+          <div className="db-videos__head">
+            <p className="eyebrow">From the trail</p>
+            <h2 id="db-videos-title">Ride highlights</h2>
+          </div>
+          <div className="db-videos__grid">
+            {dirtBikeHighlights.map((clip) => (
+              <button
+                key={clip.title}
+                type="button"
+                className="db-videos__card"
+                onClick={() => setActiveVideo(clip)}
+                aria-label={`Play highlight video: ${clip.title}`}
+              >
+                <div className="db-videos__media">
+                  <video src={clip.src} poster={clip.poster} autoPlay muted loop playsInline preload="metadata" aria-hidden="true" />
+                  <span className="db-videos__play" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width={16} height={16}><path d="M7 5.5v13l11-6.5-11-6.5Z" fill="currentColor" /></svg>
+                    Play film
+                  </span>
+                </div>
+                <div className="db-videos__meta">
+                  <h3>{clip.title}</h3>
+                  <p>{clip.caption}</p>
+                </div>
+              </button>
+            ))}
+          </div>
+        </section>
       </main>
       <Footer />
+      {activeVideo && createPortal(
+        <div className="hero-player" role="dialog" aria-modal="true" aria-label={activeVideo.title} onClick={closeVideo}>
+          <video src={activeVideo.src} poster={activeVideo.poster} autoPlay controls playsInline onClick={(e) => e.stopPropagation()} />
+          <button type="button" className="hero-player__close" ref={closeRef} onClick={closeVideo}>Close</button>
+        </div>,
+        document.body,
+      )}
     </div>
   )
 }

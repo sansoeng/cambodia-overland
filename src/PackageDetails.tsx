@@ -31,6 +31,7 @@ import {
   mergePackageDetails,
   type GroupDeparture,
   type ItineraryDay,
+  type PackageHighlightVideo,
   type PackageLeader,
   type PackageStay,
 } from './packageDefaults'
@@ -935,6 +936,54 @@ function TourLeaders({ leaders }: { leaders: PackageLeader[] }) {
   )
 }
 
+/** Inline looping highlight video card for dirt bike tours, expanding into a full-screen player with controls. */
+function RideHighlightVideo({ video }: { video: PackageHighlightVideo }) {
+  const [open, setOpen] = useState(false)
+  const closeRef = useRef<HTMLButtonElement>(null)
+  const close = useCallback(() => setOpen(false), [])
+
+  useEffect(() => {
+    if (!open) return
+    const prev = document.activeElement as HTMLElement | null
+    lockScroll(true)
+    closeRef.current?.focus({ preventScroll: true })
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') close() }
+    window.addEventListener('keydown', onKey)
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      lockScroll(false)
+      prev?.focus({ preventScroll: true })
+    }
+  }, [open, close])
+
+  return (
+    <section className="pd-video" aria-label={video.title || 'Ride highlight video'}>
+      <button type="button" className="pd-video__card" onClick={() => setOpen(true)} aria-label={`Play ${video.title || 'ride highlight video'}`}>
+        <video src={video.src} poster={video.poster} autoPlay muted loop playsInline preload="metadata" aria-hidden="true" />
+        <div className="pd-video__overlay">
+          <span className="pd-video__pill">
+            <svg viewBox="0 0 24 24" width={14} height={14} aria-hidden="true"><path d="M7 5.5v13l11-6.5-11-6.5Z" fill="currentColor" /></svg>
+            Watch highlight
+          </span>
+          {(video.title || video.caption) && (
+            <div className="pd-video__copy">
+              {video.title && <strong>{video.title}</strong>}
+              {video.caption && <span>{video.caption}</span>}
+            </div>
+          )}
+        </div>
+      </button>
+      {open && createPortal(
+        <div className="hero-player" role="dialog" aria-modal="true" aria-label={video.title || 'Ride highlight video'} onClick={close}>
+          <video src={video.src} poster={video.poster} autoPlay controls playsInline onClick={(e) => e.stopPropagation()} />
+          <button type="button" className="hero-player__close" ref={closeRef} onClick={close}>Close</button>
+        </div>,
+        document.body,
+      )}
+    </section>
+  )
+}
+
 /** Floating booking dock revealed once the user reaches the "Your route" section. */
 function BookingDock({
   price,
@@ -1115,6 +1164,8 @@ export default function PackageDetails({ slug = 'discovery' }: { slug?: string }
             {pkg.overview.split(/\n\s*\n/).map((para, i) => (
               <p className="pd__lead" key={i}>{para.trim()}</p>
             ))}
+
+            {pkg.highlightVideo && <RideHighlightVideo video={pkg.highlightVideo} />}
 
             <hr />
             <section className="pd-tabs" aria-label="Trip details">

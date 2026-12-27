@@ -40,7 +40,7 @@ export function useHeroScroll(hero: RefObject<HTMLElement | null>, copy: RefObje
  * Sub-page banner, identical to the home banner but with a photo: pinned full-screen cover, two-line staggered
  * title (second line indented), intro and optional button starting on the page's centre line.
  */
-export function PageHero({ img, alt, lines, intro, button }: { img: string; alt: string; lines: [string, string]; intro?: string; button?: { href: string; label: string } }) {
+export function PageHero({ img, video, alt, lines, intro, button }: { img: string; video?: string; alt: string; lines: [string, string]; intro?: string; button?: { href: string; label: string } }) {
   const hero = useRef<HTMLElement>(null)
   const copy = useRef<HTMLDivElement>(null)
   useHeroScroll(hero, copy)
@@ -48,7 +48,13 @@ export function PageHero({ img, alt, lines, intro, button }: { img: string; alt:
     <header className="hero home-hero page-hero" ref={hero}>
       <div className="hero__cover">
         <div className="hero__media">
-          <div className="hero__pin"><img src={img} alt={alt} /></div>
+          <div className="hero__pin">
+            {video ? (
+              <video src={video} poster={img} autoPlay muted loop playsInline preload="metadata" aria-hidden="true" />
+            ) : (
+              <img src={img} alt={alt} />
+            )}
+          </div>
         </div>
       </div>
       <SiteNav />

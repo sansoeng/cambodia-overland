@@ -2201,3 +2201,29 @@ html.ptx-covered #root > :not(.ptx) { visibility: hidden; }
     transform: translateY(0);
   }
 }
+
+/* ---------- Dirt bike highlight video cards (PackageDetails + /dirt-bike-tours) ---------- */
+.pd-video { margin-top: 32px; }
+.pd-video__card { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; padding: 0; border: 0; border-radius: 28px; overflow: hidden; background: #0c1713; cursor: pointer; text-align: left; }
+.pd-video__card video { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .55s cubic-bezier(.22, 1, .36, 1); }
+.pd-video__card:hover video { transform: scale(1.03); }
+.pd-video__overlay { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 20px 24px; background: linear-gradient(180deg, rgb(7 20 16 / .12) 0%, rgb(7 20 16 / .06) 45%, rgb(7 20 16 / .68) 100%); color: #fff; }
+.pd-video__pill { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 16px; border-radius: 999px; border: 1px solid rgb(255 255 255 / .34); background: rgb(7 33 26 / .54); -webkit-backdrop-filter: blur(14px) saturate(160%); backdrop-filter: blur(14px) saturate(160%); font: 500 13px/1 var(--font-medium); color: #fff; }
+.pd-video__copy strong { display: block; font: 500 clamp(17px, 1.4vw, 20px)/1.2 var(--font-medium); letter-spacing: -.015em; }
+.pd-video__copy span { display: block; margin-top: 4px; font-size: 13.5px; line-height: 1.4; color: rgb(255 255 255 / .84); }
+.pd-video__card:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 4px; }
+
+.db-videos { padding: 0 var(--pad) calc(140 * var(--u)); }
+.db-videos__head { margin-bottom: calc(40 * var(--u)); padding-top: 28px; border-top: 1px solid color-mix(in srgb, var(--color-grey) 30%, transparent); }
+.db-videos__head h2 { margin: 12px 0 0; font: var(--fw-title) var(--fs-title)/1.05 var(--font-medium); letter-spacing: -.03em; }
+.db-videos__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.db-videos__card { display: flex; flex-direction: column; gap: 14px; padding: 0; border: 0; background: none; color: inherit; text-align: left; cursor: pointer; }
+.db-videos__media { position: relative; aspect-ratio: 16 / 10; border-radius: 28px; overflow: hidden; background: #0c1713; }
+.db-videos__media video { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .55s cubic-bezier(.22, 1, .36, 1); }
+.db-videos__card:hover .db-videos__media video { transform: scale(1.04); }
+.db-videos__play { position: absolute; left: 16px; bottom: 16px; display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 0 14px; border-radius: 999px; border: 1px solid rgb(255 255 255 / .34); background: rgb(7 33 26 / .56); -webkit-backdrop-filter: blur(14px) saturate(160%); backdrop-filter: blur(14px) saturate(160%); color: #fff; font: 500 13px/1 var(--font-medium); }
+.db-videos__meta h3 { margin: 0; font: var(--fw-title) clamp(18px, 1.4vw, 22px)/1.2 var(--font-medium); letter-spacing: -.015em; }
+.db-videos__meta p { margin: 6px 0 0; font-size: var(--fs-subtext); line-height: 1.45; color: var(--color-grey); }
+.db-videos__card:focus-visible .db-videos__media { outline: 2px solid var(--color-primary); outline-offset: 4px; }
+@media (max-width: 1023px) { .db-videos__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .db-videos__grid { grid-template-columns: minmax(0, 1fr); } .pd-video__card, .db-videos__media { border-radius: 22px; } }

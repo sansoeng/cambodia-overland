@@ -62,6 +62,13 @@ export type PackageGalleryPhoto = {
   alt?: string
 }
 
+export type PackageHighlightVideo = {
+  src: string
+  poster: string
+  title?: string
+  caption?: string
+}
+
 export type PackageDetailsData = {
   slug: string
   title: string
@@ -75,6 +82,7 @@ export type PackageDetailsData = {
   activityLevel: string
   bookingNote: string
   overview: string
+  highlightVideo?: PackageHighlightVideo
   gallery: PackageGalleryPhoto[]
   included: string[]
   notIncluded: string[]
@@ -840,6 +848,21 @@ export const DEFAULT_KULEN_JEEP_DETAILS: Omit<PackageDetailsData, 'slug' | 'titl
   bookingRooms: ['Twin tent share', 'Private tent (supplement applies)', 'Not sure yet'],
 }
 
+const DIRT_BIKE_LEADERS: PackageLeader[] = [
+  {
+    name: 'Seyha',
+    role: 'Group leader & dirt bike operations specialist',
+    bio: 'Leads our dirt bike adventures and keeps our fleet and routes running smoothly — from Honda XR250, KTM and Husqvarna bike prep to trailside mechanics and route planning across Cambodia.',
+    img: images.about.team[0],
+  },
+  {
+    name: 'Lao',
+    role: 'Founder & lead guide',
+    bio: 'Founder of Cambodia Overland Travel and former Siem Reap guide. Lao shapes our overland routes, community partnerships and local storytelling so every ride connects meaningfully with the places you pass through.',
+    img: images.leaders.lao,
+  },
+]
+
 export const DEFAULT_KULEN_DIRT_BIKE_DETAILS: Omit<PackageDetailsData, 'slug' | 'title' | 'price' | 'priceNumber' | 'dates' | 'days' | 'image'> = {
   durationLabel: '2 days, 1 night',
   groupSize: 'Small group · Every weekend',
@@ -847,6 +870,12 @@ export const DEFAULT_KULEN_DIRT_BIKE_DETAILS: Omit<PackageDetailsData, 'slug' | 
   bookingNote: 'No payment now. We confirm availability & bike choice first.',
   overview:
     'Ride out of Siem Reap on a two-day small-group dirt bike adventure up to the sacred plateau of Phnom Kulen, running every weekend. Starting at $245 per person on a reliable Honda XR250 — with KTM and Husqvarna 250 upgrades available for $60 per day — you ride alongside an experienced bike leader and a mechanic-trained local guide with gas for both days included.\n\nTackle red-dirt countryside tracks, shallow stream crossings and shaded forest singletrack, explore ancient Phnom Kulen stone carvings and hidden jungle ruins, cool off at Kulen Waterfall with your national park ticket included, and camp overnight with tent, mattress, blanket, pillow, toilet and cold shower facilities ready at camp.',
+  highlightVideo: {
+    src: images.dirtBikeVideos.filmKulen.src,
+    poster: images.dirtBikeVideos.filmKulen.poster,
+    title: 'Phnom Kulen trail highlight',
+    caption: 'Jungle trails, temples and waterfalls around Phnom Kulen.',
+  },
   gallery: [
     { src: images.kulenDirtBike.waterfallLedge, alt: 'Honda XR250 dirt bike parked on the rock ledge above a jungle waterfall' },
     { src: images.kulenDirtBike.sunset, alt: 'Two dirt bike riders silhouetted against a golden sunset on the trail' },
@@ -855,10 +884,8 @@ export const DEFAULT_KULEN_DIRT_BIKE_DETAILS: Omit<PackageDetailsData, 'slug' | 
     { src: images.kulenDirtBike.carvings, alt: 'Honda XR250 dirt bikes parked below ancient carved stone reliefs on Phnom Kulen' },
     { src: images.kulenDirtBike.waterfallRiders, alt: 'Two riders pausing below the cascades of Phnom Kulen Waterfall' },
     { src: images.kulenDirtBike.spray, alt: 'KTM dirt bike throwing up a wall of water spray at dusk' },
-    { src: images.kulenDirtBike.temple, alt: 'Rider exploring an overgrown sandstone temple deep in the forest' },
-    { src: images.kulenDirtBike.cafe, alt: 'Water break beside a KTM dirt bike at a thatched-roof Cambodian coffee stall' },
-    { src: images.kulenDirtBike.trail, alt: 'Dirt bike kicking up dust along a red-dirt countryside track past rice fields' },
-    { src: images.kulenDirtBike.ridge, alt: 'Rider celebrating on a Honda XR250 overlooking misty mountain ridges' },
+    { src: images.kulenDirtBike.xrMeadow, alt: 'Two riders relaxing on muddy Honda XR250 bikes in a green valley meadow' },
+    { src: images.kulenDirtBike.waterfallSit, alt: 'Two riders resting on rocks beneath the roaring Kulen Waterfall' },
   ],
   included: [
     'Honda XR250 dirt bike rental ($245 per person; KTM & Husqvarna 250 upgrade +$60/day)',
@@ -893,14 +920,7 @@ export const DEFAULT_KULEN_DIRT_BIKE_DETAILS: Omit<PackageDetailsData, 'slug' | 
     { title: 'Trail support', text: 'Bike leader, mechanic-trained guide & 2-day gas included.', iconKey: 'location' },
     { title: 'What to bring', text: 'Riding boots, gloves, swimwear, torch & light layer.', iconKey: 'packing' },
   ],
-  leaders: [
-    {
-      name: 'Seyha',
-      role: 'Group leader & dirt bike operations specialist',
-      bio: 'Leads our group adventures and keeps our dirt bike fleet and routes running smoothly — from Honda XR250, KTM and Husqvarna bike prep to trailside mechanics and route planning across Phnom Kulen.',
-      img: images.about.team[0],
-    },
-  ],
+  leaders: DIRT_BIKE_LEADERS,
   teamNote: TOUR_TEAM_NOTE,
   routeTitle: 'Three stops,\ntwo days on dirt',
   routeMap: 'cambodia',
@@ -912,7 +932,7 @@ export const DEFAULT_KULEN_DIRT_BIKE_DETAILS: Omit<PackageDetailsData, 'slug' | 
       lon: 103.86,
       lat: 13.362,
       label: 'l',
-      img: images.kulenDirtBike.trail,
+      img: images.kulenDirtBike.xrMeadow,
     },
     {
       name: 'Kulen Trails',
@@ -921,7 +941,7 @@ export const DEFAULT_KULEN_DIRT_BIKE_DETAILS: Omit<PackageDetailsData, 'slug' | 
       lon: 104.20,
       lat: 13.48,
       label: 'r',
-      img: images.kulenDirtBike.temple,
+      img: images.kulenDirtBike.singletrack,
     },
     {
       name: 'Phnom Kulen',
@@ -949,9 +969,9 @@ export const DEFAULT_KULEN_DIRT_BIKE_DETAILS: Omit<PackageDetailsData, 'slug' | 
       text: 'Follow our bike leader and mechanic guide across red-dirt tracks, forest singletrack, stream splashes and hidden Phnom Kulen carvings',
     },
     {
-      img: images.kulenDirtBike.sunset,
+      img: images.kulenDirtBike.waterfallSit,
       eyebrow: 'Trip highlight',
-      alt: 'Two dirt bikers silhouetted against a golden sunset',
+      alt: 'Two dirt bikers resting on rocks in front of Kulen Waterfall',
       title: 'Kulen Waterfall & forest camp',
       text: 'Swim at Phnom Kulen Waterfall with national park entry included, then camp overnight with tent, mattress, blanket, pillow, toilet and cold showers',
     },
@@ -969,12 +989,12 @@ export const DEFAULT_KULEN_DIRT_BIKE_DETAILS: Omit<PackageDetailsData, 'slug' | 
     },
     {
       layout: 'v',
-      img: images.kulenDirtBike.temple,
-      img2: images.kulenDirtBike.trail,
+      img: images.kulenDirtBike.waterfallRiders,
+      img2: images.kulenDirtBike.xrMeadow,
       place: 'Forest singletrack, hidden ruins & return ride',
-      text: 'Tackle shaded jungle singletrack past moss-covered temples, pause at a thatched roadside coffee stall and ride back to Siem Reap through the countryside.',
+      text: 'Tackle shaded jungle singletrack past moss-covered temples, ride open meadow tracks and loop back to Siem Reap through the countryside.',
       details:
-        'Start fresh on Phnom Kulen and ride shaded jungle singletrack past overgrown sandstone ruins and remote forest shrines while the trails are cool, with your bike leader and mechanic guide riding alongside the group. Pause for a cold drink or iced coffee at a thatched local stall before opening up along sandy red-dirt tracks and green rice fields on the loop back to Siem Reap in the afternoon.',
+        'Start fresh on Phnom Kulen and ride shaded jungle singletrack past overgrown sandstone ruins and remote forest shrines while the trails are cool, with your bike leader and mechanic guide riding alongside the group. Pause by the falls and open up along sandy red-dirt tracks and green valley meadows on the loop back to Siem Reap in the afternoon.',
     },
   ],
   bookingDepartures: ['This coming weekend (small group)', 'Another weekend in 2026–27', 'A private dirt bike group'],
@@ -985,16 +1005,6 @@ export const DEFAULT_KULEN_DIRT_BIKE_DETAILS: Omit<PackageDetailsData, 'slug' | 
   ],
 }
 
-const MOTORCYCLE_LEADERS: PackageLeader[] = [
-  {
-    name: 'Seyha',
-    role: 'Group leader & dirt bike operations specialist',
-    bio: 'Leads our motorcycle and dirt bike journeys across Cambodia, handling bike fitting, route checks, trailside mechanics and pacing so every rider can focus on the road and the stories along it.',
-    img: images.about.team[0],
-  },
-  ...TOUR_LEADERS,
-]
-
 export const DEFAULT_SIEM_REAP_CLOSE_UP_DETAILS: Omit<PackageDetailsData, 'slug' | 'title' | 'price' | 'priceNumber' | 'dates' | 'days' | 'image'> = {
   durationLabel: '1 day · Siem Reap loop',
   groupSize: 'Private journey · On request',
@@ -1002,12 +1012,18 @@ export const DEFAULT_SIEM_REAP_CLOSE_UP_DETAILS: Omit<PackageDetailsData, 'slug'
   bookingNote: 'Private journey on request. Route, bike fit & quote confirmed first.',
   overview:
     'Follow country roads, give a temple the attention it deserves, and sit down to a Cambodian meal. Siem Reap, Close Up is a compact countryside motorcycle day shaped around local places and perspectives, with space for conversation and the quiet views between landmarks.\n\nDesigned for confident licensed riders on a road-led Siem Reap loop. Motorcycle model, seat height, surface mix and rider fit are confirmed before booking.',
+  highlightVideo: {
+    src: images.dirtBikeVideos.filmSiemReap.src,
+    poster: images.dirtBikeVideos.filmSiemReap.poster,
+    title: 'Siem Reap countryside highlight',
+    caption: 'Riding through red dust, shallow water crossings and sunset outside Siem Reap.',
+  },
   gallery: [
     { src: images.kulenDirtBike.trail, alt: 'Motorcycle riding along red-dirt countryside tracks past green rice fields' },
+    { src: images.dirtBikePhotos.srSupportTrack, alt: 'Motorcycle and support vehicle cruising a palm-lined Cambodian country road' },
     { src: images.kulenDirtBike.cafe, alt: 'Mid-ride pause beside a thatched Cambodian roadside coffee stall' },
-    { src: images.about.values[0], alt: 'Handcrafted Khmer craft and village encounter' },
-    { src: images.tours.banteaySrei, alt: 'Early Angkorian sandstone architecture and carved reliefs' },
-    { src: images.community[0], alt: 'Quiet countryside road winding through Siem Reap rice paddies' },
+    { src: images.dirtBikePhotos.srWaterSplash, alt: 'Rider splashing through a shallow rice-country water crossing' },
+    { src: images.dirtBikePhotos.srGroupBreak, alt: 'Small group of riders gathering around their bikes on a countryside break' },
   ],
   included: [
     'Motorcycle selected for rider experience, with fitting & briefing',
@@ -1031,7 +1047,7 @@ export const DEFAULT_SIEM_REAP_CLOSE_UP_DETAILS: Omit<PackageDetailsData, 'slug'
     { title: 'What’s on the table', text: 'Arranged breakfast tasting, village/craft visit & Khmer lunch.', iconKey: 'weather' },
     { title: 'What to bring', text: 'Valid licence, riding gear, sun protection & closed shoes.', iconKey: 'packing' },
   ],
-  leaders: MOTORCYCLE_LEADERS,
+  leaders: DIRT_BIKE_LEADERS,
   teamNote: TOUR_TEAM_NOTE,
   routeTitle: 'Siem Reap loop,\none countryside day',
   routeMap: 'cambodia',
@@ -1043,7 +1059,7 @@ export const DEFAULT_SIEM_REAP_CLOSE_UP_DETAILS: Omit<PackageDetailsData, 'slug'
       lon: 103.86,
       lat: 13.362,
       label: 'l',
-      img: images.kulenDirtBike.trail,
+      img: images.dirtBikePhotos.srSupportTrack,
     },
     {
       name: 'Countryside Village',
@@ -1061,37 +1077,37 @@ export const DEFAULT_SIEM_REAP_CLOSE_UP_DETAILS: Omit<PackageDetailsData, 'slug'
       lon: 103.974,
       lat: 13.336,
       label: 'r',
-      img: images.tours.banteaySrei,
+      img: images.dirtBikePhotos.srGroupBreak,
     },
   ],
   highlights: [
     {
-      img: images.kulenDirtBike.trail,
+      img: images.dirtBikePhotos.srSupportTrack,
       eyebrow: 'Morning',
-      alt: 'Countryside motorcycle ride past Siem Reap rice fields',
+      alt: 'Countryside motorcycle ride past Siem Reap palm trees and rice fields',
       title: 'Find the rhythm',
       text: 'Start with motorcycle fitting, a route briefing and a short familiarisation ride before heading onto country roads for an arranged breakfast tasting',
     },
     {
       img: images.kulenDirtBike.cafe,
       eyebrow: 'Midday',
-      alt: 'Roadside rest at a thatched Cambodian stall',
+      alt: 'Roadside rest at a thatched Cambodian coffee stall',
       title: 'A living landscape',
       text: 'Spend unhurried time at a pre-arranged village or craft encounter, followed by a shared Khmer lunch with room for conversation',
     },
     {
-      img: images.tours.banteaySrei,
+      img: images.dirtBikePhotos.srWaterSplash,
       eyebrow: 'Afternoon',
-      alt: 'Ancient Khmer stone temple bathed in afternoon light',
+      alt: 'Motorcycle splashing across shallow water in the Siem Reap countryside',
       title: 'Read the stone at Bakong',
       text: 'Explore the early Angkorian temple of Bakong with a heritage guide before riding the back roads into Siem Reap',
     },
   ],
-  itineraryIntroImg: images.community[0],
+  itineraryIntroImg: images.dirtBikePhotos.srSupportTrack,
   itineraryDays: [
     {
       layout: 'h',
-      img: images.kulenDirtBike.trail,
+      img: images.dirtBikePhotos.srSupportTrack,
       place: 'Morning — Find the rhythm',
       text: 'Fitting, briefing and a short familiarisation ride, then countryside roads and an arranged breakfast tasting.',
       details:
@@ -1107,7 +1123,7 @@ export const DEFAULT_SIEM_REAP_CLOSE_UP_DETAILS: Omit<PackageDetailsData, 'slug'
     },
     {
       layout: 'h',
-      img: images.tours.banteaySrei,
+      img: images.dirtBikePhotos.srGroupBreak,
       place: 'Afternoon — Read the stone',
       text: 'Explore Bakong with a heritage guide, then ride back to Siem Reap.',
       details:
@@ -1125,13 +1141,19 @@ export const DEFAULT_NIGHT_ON_KULEN_DETAILS: Omit<PackageDetailsData, 'slug' | '
   bookingNote: 'Private journey on request. Campsite & route confirmed first.',
   overview:
     'Let the mountain set the pace. Ride from Siem Reap to the sacred plateau of Phnom Kulen on the approved access route, explore a selected sacred site and the forest landscape with a local guide, then settle into a community-arranged campsite for a quiet evening and a slower mountain morning.\n\nSimple outdoor camping with uneven walking surfaces. The actual campsite, sleeping setup, toilets and washing arrangements are confirmed in writing before booking.',
+  highlightVideo: {
+    src: images.dirtBikeVideos.falls.src,
+    poster: images.dirtBikeVideos.falls.poster,
+    title: 'Phnom Kulen waterfall & plateau highlight',
+    caption: 'Riding up to Phnom Kulen’s forest trails and cascading waterfalls.',
+  },
   gallery: [
-    { src: images.kulenDirtBike.sunset, alt: 'Two riders at golden sunset on Phnom Kulen' },
-    { src: images.kulenMekong.waterfall, alt: 'Phnom Kulen Waterfall cascading into its forest pool' },
-    { src: images.kulenDirtBike.waterfallRiders, alt: 'Motorcycle riders pausing below Phnom Kulen Waterfall' },
-    { src: images.kulenDirtBike.carvings, alt: 'Motorcycles parked beside ancient carved stone reliefs on Phnom Kulen' },
-    { src: images.kulenDirtBike.singletrack, alt: 'Shaded forest trail on the Phnom Kulen plateau' },
-    { src: images.kulenJeep.campsite, alt: 'Simple forested campsite shelter on Phnom Kulen' },
+    { src: images.dirtBikePhotos.kulenNightLookout, alt: 'Three riders beside their motorcycles overlooking mountain ridges at golden sunset' },
+    { src: images.dirtBikePhotos.kulenSunsetDusk, alt: 'Fiery orange and pink dusk silhouettes of two motorcycles on the plateau' },
+    { src: images.dirtBikePhotos.kulenStream, alt: 'Two dirt bikes crossing a clear rocky forest stream beneath jungle canopy' },
+    { src: images.dirtBikePhotos.kulenCarvingRider, alt: 'Rider pausing beside his bike below ancient Phnom Kulen rock carvings' },
+    { src: images.dirtBikePhotos.kulenHuskyForest, alt: 'Husqvarna riding through lush green Phnom Kulen forest trails' },
+    { src: images.dirtBikePhotos.kulenFallsSwim, alt: 'Cooling off beneath the waterfalls of Phnom Kulen' },
   ],
   included: [
     'Motorcycle selected for rider experience, with fitting & briefing',
@@ -1148,7 +1170,7 @@ export const DEFAULT_NIGHT_ON_KULEN_DETAILS: Omit<PackageDetailsData, 'slug' | '
   ],
   stays: [
     {
-      img: images.kulenJeep.campsite,
+      img: images.dirtBikePhotos.kulenNightLookout,
       name: 'Community-arranged campsite',
       place: 'Phnom Kulen',
       nights: 'Night 1',
@@ -1164,7 +1186,7 @@ export const DEFAULT_NIGHT_ON_KULEN_DETAILS: Omit<PackageDetailsData, 'slug' | '
     { title: 'Rider & bike fit', text: 'Licensed riders; bike model, seat height & route agreed first.', iconKey: 'activity' },
     { title: 'What to bring', text: 'Riding gear, torch, light evening layer, swimwear & sturdy shoes.', iconKey: 'packing' },
   ],
-  leaders: MOTORCYCLE_LEADERS,
+  leaders: DIRT_BIKE_LEADERS,
   teamNote: TOUR_TEAM_NOTE,
   routeTitle: 'Siem Reap to Kulen,\ntwo unhurried days',
   routeMap: 'cambodia',
@@ -1176,7 +1198,7 @@ export const DEFAULT_NIGHT_ON_KULEN_DETAILS: Omit<PackageDetailsData, 'slug' | '
       lon: 103.86,
       lat: 13.362,
       label: 'l',
-      img: images.kulenDirtBike.trail,
+      img: images.dirtBikePhotos.kulenHuskyForest,
     },
     {
       name: 'Phnom Kulen',
@@ -1185,46 +1207,47 @@ export const DEFAULT_NIGHT_ON_KULEN_DETAILS: Omit<PackageDetailsData, 'slug' | '
       lon: 104.11,
       lat: 13.58,
       label: 'r',
-      img: images.kulenMekong.waterfall,
+      img: images.dirtBikePhotos.kulenNightLookout,
     },
   ],
   highlights: [
     {
-      img: images.kulenMekong.waterfall,
+      img: images.dirtBikePhotos.kulenStream,
       eyebrow: 'Camping escape',
-      alt: 'Phnom Kulen Waterfall surrounded by forest',
+      alt: 'Two motorcycles crossing a rocky forest stream on Phnom Kulen',
       title: 'Ride to the sacred plateau',
       text: 'Follow the approved access route up onto Phnom Kulen, visiting a selected sacred site and a waterfall viewpoint when conditions allow',
     },
     {
-      img: images.kulenDirtBike.sunset,
+      img: images.dirtBikePhotos.kulenSunsetDusk,
       eyebrow: 'Camping escape',
-      alt: 'Two motorcycles silhouetted at dusk',
+      alt: 'Two motorcycles silhouetted against a dramatic sunset sky',
       title: 'A quiet camp evening',
       text: 'Take a short guided walk in the late afternoon, share a Khmer dinner and settle into a community-arranged forest campsite',
     },
     {
-      img: images.kulenDirtBike.carvings,
+      img: images.dirtBikePhotos.kulenCarvingRider,
       eyebrow: 'Camping escape',
-      alt: 'Ancient stone carvings in the forest of Phnom Kulen',
+      alt: 'Rider beneath ancient carved stone reliefs in the Phnom Kulen forest',
       title: 'Stay for the mountain morning',
       text: 'Wake slowly for breakfast at camp, join a guided forest and heritage walk to hear the mountain story, and ride back after a hosted lunch',
     },
   ],
-  itineraryIntroImg: images.kulenDirtBike.sunset,
+  itineraryIntroImg: images.dirtBikePhotos.kulenSunsetDusk,
   itineraryDays: [
     {
       layout: 'v',
-      img: images.kulenMekong.waterfall,
-      img2: images.kulenDirtBike.carvings,
+      img: images.dirtBikePhotos.kulenStream,
+      img2: images.dirtBikePhotos.kulenCarvingRider,
       place: 'Arrive with time to stay',
       text: 'Ride to the plateau on the approved access route, share lunch, visit a sacred site and waterfall viewpoint, then enjoy a guided walk, Khmer dinner and quiet camp night.',
       details:
         'Ride out of Siem Reap up to the Phnom Kulen plateau on the approved access route. Share lunch on the mountain, then visit a selected sacred site and a waterfall viewpoint if conditions allow. A short guided walk in the late afternoon leads into a Khmer dinner and a quiet evening at a community-arranged campsite. Meals: lunch & dinner · Accommodation: community-arranged campsite.',
     },
     {
-      layout: 'h',
-      img: images.kulenDirtBike.singletrack,
+      layout: 'v',
+      img: images.dirtBikePhotos.kulenHuskyForest,
+      img2: images.dirtBikePhotos.kulenFallsSwim,
       place: 'A slower morning',
       text: 'Breakfast at camp, a guided forest and heritage walk to hear the mountain story, an agreed hosted lunch and an inspected return ride to Siem Reap.',
       details:
@@ -1242,13 +1265,19 @@ export const DEFAULT_STONE_AND_STORY_DETAILS: Omit<PackageDetailsData, 'slug' | 
   bookingNote: 'Private expedition on request. Route recce & quote confirmed first.',
   overview:
     'Follow early brick sanctuaries, the scale of later Khmer capitals and the mountain landscapes that remain meaningful today. Across six days looping from Siem Reap through Sambor Prei Kuk (brick), Bakan / Preah Khan of Kampong Svay (royal road), Koh Ker (stone), Beng Mealea (forest) and Phnom Kulen (water), the motorcycle connects the chapters while a Cambodian guide brings them into focus.\n\nA dedicated transfer day protects the visits and avoids relying on unverified cross-country shortcuts. Bakan is Preah Khan of Kampong Svay (distinct from Preah Khan at Angkor), and the route is designed as an interpretive journey rather than a chronological sequence.',
+  highlightVideo: {
+    src: images.dirtBikeVideos.temple.src,
+    poster: images.dirtBikeVideos.temple.poster,
+    title: 'Heritage trails & ancient temples',
+    caption: 'Connecting remote Khmer sanctuaries and forest temples on two wheels.',
+  },
   gallery: [
     { src: images.kulenDirtBike.temple, alt: 'Motorcycle rider walking beside an ancient forest-wrapped Khmer temple' },
-    { src: images.tours.banteaySrei, alt: 'Intricate early Khmer brickwork and sandstone temple carvings' },
-    { src: images.kulenJeep.bengMealea, alt: 'Overgrown forest temple ruins of Beng Mealea' },
-    { src: images.kulenDirtBike.carvings, alt: 'Motorcycles parked beneath ancient stone reliefs on Phnom Kulen' },
-    { src: images.kulenMekong.waterfall, alt: 'Sacred waterfalls of Phnom Kulen' },
-    { src: images.kulenDirtBike.ridge, alt: 'Riding across northern Cambodian hills and heritage landscapes' },
+    { src: images.dirtBikePhotos.stoneRidersSanctuary, alt: 'Two riders standing before an ancient dark-stone Khmer temple sanctuary' },
+    { src: images.dirtBikePhotos.stoneRedPov, alt: 'Handlebar view down a sweeping red-earth heritage road' },
+    { src: images.dirtBikePhotos.stoneTrailPack, alt: 'Small pack of dirt bikes riding a narrow forest approach trail' },
+    { src: images.dirtBikePhotos.stoneRavine, alt: 'Rider tackling a rugged forest track between remote ruins' },
+    { src: images.dirtBikePhotos.stoneBoatLake, alt: 'Rider crossing flooded forest waterways with a Cambodian flag at the bow' },
   ],
   included: [
     'Motorcycle selected for rider experience, with fitting & briefing',
@@ -1275,7 +1304,7 @@ export const DEFAULT_STONE_AND_STORY_DETAILS: Omit<PackageDetailsData, 'slug' | 
         'Two nights at an established hotel or guesthouse in Kampong Thom province, keeping luggage unpacked while dedicating a full day to Sambor Prei Kuk and a full day to Preah Khan of Kampong Svay (Bakan).',
     },
     {
-      img: images.tripStays.phumTeukSre,
+      img: images.dirtBikePhotos.stoneRedPov,
       name: 'Local guesthouse',
       place: 'Srayong / Koh Ker area',
       nights: 'Night 3',
@@ -1309,7 +1338,7 @@ export const DEFAULT_STONE_AND_STORY_DETAILS: Omit<PackageDetailsData, 'slug' | 
     { title: 'Meals & support', text: '5 breakfasts, 6 lunches, 5 dinners, fuel, water & specified support.', iconKey: 'group' },
     { title: 'Tailored booking', text: 'Bike model, support staffing, spares & quote confirmed in writing.', iconKey: 'packing' },
   ],
-  leaders: MOTORCYCLE_LEADERS,
+  leaders: DIRT_BIKE_LEADERS,
   teamNote: TOUR_TEAM_NOTE,
   routeTitle: 'Five heritage landscapes,\nsix unhurried days',
   routeMap: 'cambodia',
@@ -1330,7 +1359,7 @@ export const DEFAULT_STONE_AND_STORY_DETAILS: Omit<PackageDetailsData, 'slug' | 
       lon: 105.04,
       lat: 12.87,
       label: 'r',
-      img: images.tours.banteaySrei,
+      img: images.dirtBikePhotos.stoneRidersSanctuary,
     },
     {
       name: 'Bakan (Kampong Svay)',
@@ -1339,7 +1368,7 @@ export const DEFAULT_STONE_AND_STORY_DETAILS: Omit<PackageDetailsData, 'slug' | 
       lon: 104.75,
       lat: 13.40,
       label: 'r',
-      img: images.kulenDirtBike.temple,
+      img: images.dirtBikePhotos.stoneRedPov,
     },
     {
       name: 'Koh Ker',
@@ -1348,7 +1377,7 @@ export const DEFAULT_STONE_AND_STORY_DETAILS: Omit<PackageDetailsData, 'slug' | 
       lon: 104.54,
       lat: 13.78,
       label: 'r',
-      img: images.about.hero,
+      img: images.dirtBikePhotos.stoneTrailPack,
     },
     {
       name: 'Beng Mealea',
@@ -1357,7 +1386,7 @@ export const DEFAULT_STONE_AND_STORY_DETAILS: Omit<PackageDetailsData, 'slug' | 
       lon: 104.23,
       lat: 13.47,
       label: 'l',
-      img: images.kulenJeep.bengMealea,
+      img: images.kulenDirtBike.temple,
     },
     {
       name: 'Phnom Kulen',
@@ -1366,37 +1395,38 @@ export const DEFAULT_STONE_AND_STORY_DETAILS: Omit<PackageDetailsData, 'slug' | 
       lon: 104.11,
       lat: 13.58,
       label: 'l',
-      img: images.kulenMekong.waterfall,
+      img: images.dirtBikePhotos.stoneBoatLake,
     },
   ],
   highlights: [
     {
-      img: images.tours.banteaySrei,
+      img: images.dirtBikePhotos.stoneRidersSanctuary,
       eyebrow: 'Brick & Royal Road',
-      alt: 'Early brick and sandstone sanctuaries in central Cambodia',
+      alt: 'Two dirt bike riders in front of an ancient stone Khmer sanctuary',
       title: 'Sambor Prei Kuk & Bakan',
       text: 'Walk early pre-Angkorian brick sanctuaries with a heritage guide, then give a full day to the vast Royal Road complex of Preah Khan of Kampong Svay',
     },
     {
-      img: images.kulenJeep.bengMealea,
+      img: images.kulenDirtBike.temple,
       eyebrow: 'Stone & Forest',
-      alt: 'Tree roots reclaiming ancient sandstone walls in the forest',
+      alt: 'Rider walking beside an overgrown ancient stone temple tower',
       title: 'Koh Ker & Beng Mealea',
       text: 'Stand beneath Koh Ker’s monumental stone pyramid and satellite temples before riding into the forest-wrapped courtyards of Beng Mealea',
     },
     {
-      img: images.kulenMekong.waterfall,
-      eyebrow: 'Water',
-      alt: 'Cascading waterfalls on the Phnom Kulen plateau',
+      img: images.dirtBikePhotos.stoneRedPov,
+      eyebrow: 'Water & Plateau',
+      alt: 'Red-dirt road leading toward Phnom Kulen',
       title: 'Phnom Kulen mountain camp',
       text: 'Close the story on the sacred plateau of Phnom Kulen with a guided landscape walk, an approved community camp night and a quiet mountain morning',
     },
   ],
-  itineraryIntroImg: images.kulenDirtBike.temple,
+  itineraryIntroImg: images.dirtBikePhotos.stoneRidersSanctuary,
   itineraryDays: [
     {
-      layout: 'h',
-      img: images.tours.banteaySrei,
+      layout: 'v',
+      img: images.dirtBikePhotos.stoneRidersSanctuary,
+      img2: images.dirtBikePhotos.stoneRedPov,
       place: 'Sambor Prei Kuk',
       text: 'Ride from Siem Reap to Kampong Thom province and explore selected brick sanctuary groups with a heritage guide.',
       details:
@@ -1404,8 +1434,8 @@ export const DEFAULT_STONE_AND_STORY_DETAILS: Omit<PackageDetailsData, 'slug' | 
     },
     {
       layout: 'v',
-      img: images.kulenDirtBike.temple,
-      img2: images.kulenDirtBike.trail,
+      img: images.dirtBikePhotos.stoneTrailPack,
+      img2: images.dirtBikePhotos.stoneRavine,
       place: 'Preah Khan of Kampong Svay / Bakan',
       text: 'Make the vast Royal Road complex the focus of the day using a checked approach, returning to your Kampong Thom base.',
       details:
@@ -1413,7 +1443,7 @@ export const DEFAULT_STONE_AND_STORY_DETAILS: Omit<PackageDetailsData, 'slug' | 
     },
     {
       layout: 'w',
-      img: images.itineraryDays[9].main,
+      img: images.dirtBikePhotos.stoneRedPov,
       place: 'Across the landscape',
       text: 'A dedicated travel day toward Koh Ker on inspected public roads, with an optional arranged host visit if progress allows.',
       details:
@@ -1421,7 +1451,7 @@ export const DEFAULT_STONE_AND_STORY_DETAILS: Omit<PackageDetailsData, 'slug' | 
     },
     {
       layout: 'v',
-      img: images.kulenJeep.bengMealea,
+      img: images.kulenDirtBike.temple,
       img2: images.tripStays.siemReap,
       place: 'Koh Ker and Beng Mealea',
       text: 'Explore the principal monument and selected satellite temples of Koh Ker, then Beng Mealea, continuing to Siem Reap.',
@@ -1430,7 +1460,7 @@ export const DEFAULT_STONE_AND_STORY_DETAILS: Omit<PackageDetailsData, 'slug' | 
     },
     {
       layout: 'h',
-      img: images.kulenMekong.waterfall,
+      img: images.dirtBikePhotos.stoneBoatLake,
       place: 'Up to Phnom Kulen',
       text: 'Ride to the sacred plateau for a selected sacred site and a guided landscape walk, then settle into camp.',
       details:
@@ -1438,7 +1468,7 @@ export const DEFAULT_STONE_AND_STORY_DETAILS: Omit<PackageDetailsData, 'slug' | 
     },
     {
       layout: 'h',
-      img: images.kulenDirtBike.carvings,
+      img: images.dirtBikePhotos.stoneRavine,
       place: 'The mountain morning',
       text: 'Breakfast at camp, one further approved landscape or heritage visit, then return to Siem Reap to close the journey.',
       details:
@@ -1456,14 +1486,22 @@ export const DEFAULT_CARDAMOM_PASSAGE_DETAILS: Omit<PackageDetailsData, 'slug' |
   bookingNote: 'Route development proposal. Tailored route & quote confirmed first.',
   overview:
     'Ride south from Phnom Penh to Kampot, spend meaningful time in Chi Phat and Osoam deep in the Cardamom Mountains, then continue north through Battambang to Siem Reap. Two-night stays in Kampot, Chi Phat, Osoam and Battambang create genuine room to experience the communities, rivers and forests between riding days.\n\nOffered as a fully supported private dual-sport expedition including briefing and non-riding departure days. Before departure, the Chi Phat–Osoam–Battambang corridor, Osoam hosts and both inland transit bases undergo a full route check against current access and local advice.',
+  highlightVideo: {
+    src: images.dirtBikeVideos.filmJungle.src,
+    poster: images.dirtBikeVideos.filmJungle.poster,
+    title: 'Cardamom jungle singletrack highlight',
+    caption: 'Tight canopy trails, mountain climbs and river crossings deep inside the Cardamoms.',
+  },
   gallery: [
-    { src: images.kulenDirtBike.ridge, alt: 'Dual-sport rider overlooking misty Cambodian mountain ridges' },
-    { src: images.tours.cardamomEnduro, alt: 'Forest trail winding deep into the Cardamom Mountains' },
-    { src: images.itineraryDays[4].main, alt: 'Rainforest waterway in the Cardamom Mountains' },
-    { src: images.itineraryDays[8].main, alt: 'Sunset over the Kampot river' },
-    { src: images.tours.phnomPenh, alt: 'Phnom Penh riverside at dusk' },
-    { src: images.itineraryDays[3].main, alt: 'Countryside around Battambang in northwest Cambodia' },
-    { src: images.itineraryDays[7].main, alt: 'Misty sunrise over the mountain canopy' },
+    { src: images.dirtBikePhotos.cardamomRidgeRoad, alt: 'Dual-sport rider carving a dramatic dirt road beneath towering Cardamom rainforest trees' },
+    { src: images.dirtBikePhotos.cardamomFerryAerial, alt: 'Overhead view of dirt bikes loaded onto a wooden Cambodian river ferry' },
+    { src: images.dirtBikePhotos.cardamomBlueRange, alt: 'Rider pausing beneath the vast blue-haze ridges of the Cardamom Mountains' },
+    { src: images.dirtBikePhotos.cardamomEmeraldHills, alt: 'Riders crossing emerald highland ridges in the Cambodian mountains' },
+    { src: images.dirtBikePhotos.cardamomFerryShore, alt: 'Motorcycles waiting beside a Cambodian flag river crossing' },
+    { src: images.dirtBikePhotos.cardamomMistyLedge, alt: 'Dual-sport motorcycle parked on a misty rainforest mountain ledge' },
+    { src: images.dirtBikePhotos.cardamomCrest, alt: 'Rider cresting a dramatic mountain ridge overlooking endless valleys' },
+    { src: images.dirtBikePhotos.cardamomPeaks, alt: 'Rider resting on a red-earth lookout facing distant mountain peaks' },
+    { src: images.dirtBikePhotos.cardamomSprayAction, alt: 'Backlit action shot of a dirt bike blasting through a jungle water crossing' },
   ],
   included: [
     'Dual-sport motorcycle (with fitting, rider assessment & briefing)',
@@ -1500,7 +1538,7 @@ export const DEFAULT_CARDAMOM_PASSAGE_DETAILS: Omit<PackageDetailsData, 'slug' |
         'Settle beside the Kampot River for two nights, allowing a shorter countryside day with an arranged pepper-growing visit, local lunch and unhurried time off the motorcycle.',
     },
     {
-      img: images.tripStays.tatai,
+      img: images.dirtBikePhotos.cardamomFerryAerial,
       name: 'Community stay',
       place: 'Chi Phat',
       nights: 'Nights 4–5',
@@ -1509,7 +1547,7 @@ export const DEFAULT_CARDAMOM_PASSAGE_DETAILS: Omit<PackageDetailsData, 'slug' |
         'Enter via the established community gateway and confirmed river crossing to spend two nights in Chi Phat, choosing a community-arranged guided forest or river activity with unhurried downtime.',
     },
     {
-      img: images.tripStays.phumTeukSre,
+      img: images.dirtBikePhotos.cardamomMistyLedge,
       name: 'Inland transit bases & Osoam host',
       place: 'Cardamom interior & Osoam',
       nights: 'Nights 6–9',
@@ -1543,7 +1581,7 @@ export const DEFAULT_CARDAMOM_PASSAGE_DETAILS: Omit<PackageDetailsData, 'slug' |
     { title: 'Pre-departure recce', text: 'Chi Phat–Osoam–Battambang route & hosts verified before departure.', iconKey: 'weather' },
     { title: 'Bespoke quote', text: 'Bike model, spares, recovery, insurance & terms agreed in writing.', iconKey: 'packing' },
   ],
-  leaders: MOTORCYCLE_LEADERS,
+  leaders: DIRT_BIKE_LEADERS,
   teamNote: TOUR_TEAM_NOTE,
   routeTitle: 'Six chapters,\nPhnom Penh to Siem Reap',
   routeMap: 'cambodia',
@@ -1573,7 +1611,7 @@ export const DEFAULT_CARDAMOM_PASSAGE_DETAILS: Omit<PackageDetailsData, 'slug' |
       lon: 103.46,
       lat: 11.30,
       label: 'l',
-      img: images.itineraryDays[4].main,
+      img: images.dirtBikePhotos.cardamomFerryAerial,
     },
     {
       name: 'Osoam',
@@ -1582,7 +1620,7 @@ export const DEFAULT_CARDAMOM_PASSAGE_DETAILS: Omit<PackageDetailsData, 'slug' |
       lon: 103.22,
       lat: 12.14,
       label: 'l',
-      img: images.tours.cardamomEnduro,
+      img: images.dirtBikePhotos.cardamomBlueRange,
     },
     {
       name: 'Battambang',
@@ -1600,33 +1638,33 @@ export const DEFAULT_CARDAMOM_PASSAGE_DETAILS: Omit<PackageDetailsData, 'slug' |
       lon: 103.86,
       lat: 13.362,
       label: 'r',
-      img: images.tripStays.siemReap,
+      img: images.kulenDirtBike.ridge,
     },
   ],
   highlights: [
     {
-      img: images.itineraryDays[8].main,
+      img: images.dirtBikePhotos.cardamomFerryAerial,
       eyebrow: 'City & River',
-      alt: 'Sunset over the Kampot River',
-      title: 'Phnom Penh to Kampot',
-      text: 'Start with a thorough bike fitting in the capital, ride south on checked roads to the Kampot River and spend a full day among pepper farms and village lanes',
+      alt: 'Dirt bikes crossing a turquoise river aboard a wooden Cambodian ferry',
+      title: 'Phnom Penh to Kampot & Chi Phat',
+      text: 'Start with a thorough bike fitting in the capital, ride south to the Kampot River and cross by wooden ferry into the Cardamom community of Chi Phat',
     },
     {
-      img: images.itineraryDays[4].main,
+      img: images.dirtBikePhotos.cardamomBlueRange,
       eyebrow: 'Forest & Community',
-      alt: 'Flooded forest and jungle waterways in the Cardamom Mountains',
-      title: 'Chi Phat & Osoam',
-      text: 'Spend two unhurried nights each in Chi Phat and remote Osoam, pairing community-guided forest or river outings with mountain walks and local Khmer meals',
+      alt: 'Dual-sport rider overlooking the vast Cardamom Mountain rainforest',
+      title: 'Deep Cardamoms & Osoam',
+      text: 'Spend two unhurried nights each in Chi Phat and remote Osoam, pairing community-guided forest or river outings with mountain ridge trails and Khmer meals',
     },
     {
-      img: images.itineraryDays[3].main,
+      img: images.dirtBikePhotos.cardamomCrest,
       eyebrow: 'Northwest & Heritage',
-      alt: 'Battambang countryside and river life in northwest Cambodia',
+      alt: 'Rider cresting a mountain ridge above misty valleys',
       title: 'Battambang to Siem Reap',
       text: 'Emerge into the northwest for riverside walks, pre-arranged food-maker and creative visits in Battambang, and a celebratory final ride into Siem Reap',
     },
   ],
-  itineraryIntroImg: images.kulenDirtBike.ridge,
+  itineraryIntroImg: images.dirtBikePhotos.cardamomRidgeRoad,
   itineraryDays: [
     {
       layout: 'h',
@@ -1654,8 +1692,8 @@ export const DEFAULT_CARDAMOM_PASSAGE_DETAILS: Omit<PackageDetailsData, 'slug' |
     },
     {
       layout: 'v',
-      img: images.itineraryDays[4].main,
-      img2: images.tripStays.tatai,
+      img: images.dirtBikePhotos.cardamomFerryAerial,
+      img2: images.dirtBikePhotos.cardamomFerryShore,
       place: 'Toward Chi Phat',
       text: 'Use the established community gateway and confirmed river-crossing arrangement, and meet the local team.',
       details:
@@ -1663,7 +1701,7 @@ export const DEFAULT_CARDAMOM_PASSAGE_DETAILS: Omit<PackageDetailsData, 'slug' |
     },
     {
       layout: 'w',
-      img: images.itineraryDays[5].main,
+      img: images.dirtBikePhotos.cardamomSprayAction,
       place: 'Stay for the community story',
       text: 'Choose one community-arranged guided forest or river activity and keep the rest of the day unhurried.',
       details:
@@ -1671,7 +1709,7 @@ export const DEFAULT_CARDAMOM_PASSAGE_DETAILS: Omit<PackageDetailsData, 'slug' |
     },
     {
       layout: 'h',
-      img: images.tours.cardamomEnduro,
+      img: images.dirtBikePhotos.cardamomRidgeRoad,
       place: 'An inland transit day',
       text: 'Travel to an inspected overnight gateway selected after route mapping and reconnaissance.',
       details:
@@ -1679,8 +1717,8 @@ export const DEFAULT_CARDAMOM_PASSAGE_DETAILS: Omit<PackageDetailsData, 'slug' |
     },
     {
       layout: 'v',
-      img: images.kulenDirtBike.ridge,
-      img2: images.itineraryDays[7].main,
+      img: images.dirtBikePhotos.cardamomBlueRange,
+      img2: images.dirtBikePhotos.cardamomMistyLedge,
       place: 'Continue to Osoam',
       text: 'Follow the approved access route into Osoam, keeping the arrival afternoon flexible to settle into simple accommodation.',
       details:
@@ -1688,7 +1726,7 @@ export const DEFAULT_CARDAMOM_PASSAGE_DETAILS: Omit<PackageDetailsData, 'slug' |
     },
     {
       layout: 'h',
-      img: images.tripStays.phumTeukSre,
+      img: images.dirtBikePhotos.cardamomEmeraldHills,
       place: 'A day in Osoam',
       text: 'An agreed local walk, Khmer meals and time to rest, with space built in for motorcycle checks.',
       details:
@@ -1696,7 +1734,7 @@ export const DEFAULT_CARDAMOM_PASSAGE_DETAILS: Omit<PackageDetailsData, 'slug' |
     },
     {
       layout: 'w',
-      img: images.itineraryDays[9].main,
+      img: images.dirtBikePhotos.cardamomCrest,
       place: 'The inland exit',
       text: 'Follow the checked alignment north toward an intermediate overnight gateway.',
       details:
@@ -1704,7 +1742,7 @@ export const DEFAULT_CARDAMOM_PASSAGE_DETAILS: Omit<PackageDetailsData, 'slug' |
     },
     {
       layout: 'h',
-      img: images.itineraryDays[3].main,
+      img: images.dirtBikePhotos.cardamomPeaks,
       place: 'Continue to Battambang',
       text: 'Arrive with time to settle in, then explore Battambang’s riverside on foot.',
       details:
@@ -1721,7 +1759,7 @@ export const DEFAULT_CARDAMOM_PASSAGE_DETAILS: Omit<PackageDetailsData, 'slug' |
     },
     {
       layout: 'h',
-      img: images.tripStays.siemReap,
+      img: images.kulenDirtBike.ridge,
       place: 'Ride into Siem Reap',
       text: 'Follow the checked road route into Siem Reap, return motorcycles and share a farewell Cambodian dinner.',
       details:
@@ -1729,7 +1767,7 @@ export const DEFAULT_CARDAMOM_PASSAGE_DETAILS: Omit<PackageDetailsData, 'slug' |
     },
     {
       layout: 'h',
-      img: images.itineraryGallery[0][0],
+      img: images.tripStays.siemReap,
       place: 'Breakfast and onward',
       text: 'Depart after breakfast or begin a separately booked heritage extension. No riding is scheduled.',
       details:
@@ -1930,6 +1968,10 @@ export function mergePackageDetails(
       typeof raw?.bookingNote === 'string' && raw.bookingNote.trim() ? raw.bookingNote.trim() : defaults.bookingNote,
     overview:
       typeof raw?.overview === 'string' && raw.overview.trim() ? raw.overview.trim() : defaults.overview,
+    highlightVideo:
+      raw?.highlightVideo && typeof raw.highlightVideo === 'object' && typeof (raw.highlightVideo as { src?: unknown }).src === 'string'
+        ? (raw.highlightVideo as PackageHighlightVideo)
+        : defaults.highlightVideo,
     gallery: rawGallery.length ? rawGallery : defaults.gallery,
     included: rawIncluded.length ? rawIncluded : defaults.included,
     notIncluded: rawNotIncluded.length ? rawNotIncluded : defaults.notIncluded,
