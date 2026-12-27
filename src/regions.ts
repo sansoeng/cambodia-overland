@@ -42,7 +42,7 @@ export const regions: Region[] = [
       { img: images.blogGuide.taProhm, alt: 'Tree roots growing over Ta Prohm', eyebrow: 'Region highlights', title: 'Ta Prohm & Bayon.', text: 'Giant fig roots pour over Ta Prohm’s walls, and the 216 smiling faces of the Bayon watch over the old royal city of Angkor Thom.' },
       { img: images.tours.tonleSap, alt: 'Painted stilt houses in a Tonlé Sap village', eyebrow: 'Region highlights', title: 'Tonlé Sap villages.', text: 'Glide past stilt houses and flooded forest by boat, and share lunch with a fishing family on Southeast Asia’s largest lake.' },
     ],
-    tours: ['discovery', 'phnom-kulen-dirt-bike', 'photography', 'secret-siem-reap', 'tonle-sap', 'angkor-sunrise', 'banteay-srei'],
+    tours: ['discovery', 'phnom-kulen-dirt-bike', 'siem-reap-close-up', 'a-night-on-kulen', 'stone-and-story', 'photography', 'secret-siem-reap', 'tonle-sap', 'angkor-sunrise', 'banteay-srei'],
     card: 'Temples of Angkor, Siem Reap and the floating villages of the Tonlé Sap.',
   },
   {
@@ -92,7 +92,7 @@ export const regions: Region[] = [
       { img: images.community[2], alt: 'Green fields and sugar palms near Kampot', eyebrow: 'Region highlights', title: 'Kampot pepper farms.', text: 'Walk the vines with the farmers who grow the world-famous pepper, and taste it fresh, green, red and black.' },
       { img: images.homePanels[2], alt: 'Riverside at dusk in southern Cambodia', eyebrow: 'Region highlights', title: 'Kep & the coast.', text: 'Pick your crab at Kep’s market, watch it cooked in Kampot pepper, and end the day with sunset over the Gulf of Thailand.' },
     ],
-    tours: ['cardamom', 'cardamom-enduro', 'discovery'],
+    tours: ['the-cardamom-passage', 'cardamom', 'cardamom-enduro', 'discovery'],
     card: 'Kampot’s riverside, Kep’s crab market and the Cardamom rainforest.',
   },
 ]

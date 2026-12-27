@@ -94,18 +94,19 @@ function GroupDepartureCard({ departures }: { departures: GroupDeparture[] }) {
 function DateCard({ dates, days, slug }: { dates: string; days: number; slug: string }) {
   const openBooking = useBooking()
   const isDay = days === 1
+  const isOnRequest = /^on request/i.test(dates.trim())
   const isRecurring = /^every\b/i.test(dates.trim())
-  const isSeasonal = /^(on request|[a-z]{3}\s+\d{4}\s*[–-]\s*[a-z]{3}\s+\d{4})/i.test(dates.trim())
-  const label = isDay ? 'Availability' : isRecurring ? 'Departures' : isSeasonal ? 'Best season' : 'Next departure'
+  const isSeasonal = /^[a-z]{3}\s+\d{4}\s*[–-]\s*[a-z]{3}\s+\d{4}/i.test(dates.trim())
+  const label = isDay || isOnRequest ? 'Availability' : isRecurring ? 'Departures' : isSeasonal ? 'Best season' : 'Next departure'
   const value =
     isDay && slug === 'angkor-sunrise'
       ? 'Daily · 5:00 – 11:00 AM'
-      : isRecurring
-        ? dates
-        : isSeasonal && !/^on request/i.test(dates.trim())
-          ? `Flexible · ${dates}`
+      : isOnRequest
+        ? 'Private dates on request'
+        : isRecurring
+          ? dates
           : isSeasonal
-            ? 'Flexible dates on request'
+            ? `Flexible · ${dates}`
             : dates
 
   return (

@@ -50,6 +50,10 @@ export const images = {
     kulenMekong: a('trip/kulen-mekong-waterfall-aerial.webp'), // Kulen & Mekong Adventure
     kulenJeep: a('unsplash-kulen-jeep.jpg'),           // Phnom Kulen by Vintage Jeep
     kulenDirtBike: a('trip/kulen-dirtbike-waterfall-ledge.webp?v=1.9.0'), // Phnom Kulen Dirt Bike Adventure
+    siemReapCloseUp: a('trip/kulen-dirtbike-trail.webp?v=1.9.0'),         // Siem Reap, Close Up (1-day motorcycle)
+    nightOnKulen: a('trip/kulen-dirtbike-sunset.webp?v=1.9.0'),           // A Night on Kulen (2-day motorcycle camp)
+    stoneAndStory: a('trip/kulen-dirtbike-temple.webp?v=1.9.0'),          // Stone & Story (6-day heritage motorcycle)
+    cardamomPassage: a('trip/kulen-dirtbike-ridge.webp?v=1.9.0'),         // The Cardamom Passage (13-day expedition)
     /* Tour Packages page only */
     northernTrails: a('unsplash-northern-trails.jpg'), // Northern Trails: Dirt Bike Adventure
     cardamomEnduro: a('unsplash-cardamom-trail.jpg'),  // Cardamom Enduro: Jungle Dirt Bike Tour
