@@ -887,7 +887,15 @@ html.lenis { scroll-behavior: auto; }
   .pd-bar__cta .btn-split__label { padding: 0 20px; }
   .pd-bar__cta .btn-split__icon { width: 48px; }
 }
-@media (max-width: 380px) { .pd-bar__cta .btn-split__icon { display: none; } .pd-bar__cta .btn-split__label { border-radius: 100px; } }
+/* Tablets / small desktop windows (768–1023px): lift the pinned "What you'll do" buttons above .pd-bar so they never overlap. */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .pd__do-fixed { bottom: calc(96px + env(safe-area-inset-bottom)); z-index: 45; }
+  .pd__do-content { --do-safe: calc(176px + env(safe-area-inset-bottom)); }
+}
+@media (max-width: 380px) {
+  .pd-bar__cta .btn-split__icon, .pd__do-fixed .btn-split__icon { display: none; }
+  .pd-bar__cta .btn-split__label, .pd__do-fixed .btn-split__label { border-radius: 100px; }
+}
 @media (max-width: 767px) {
   .pd__do { margin-top: 3em; font-size: 16px; }
   .pd__do-track { flex-direction: column; align-items: stretch; width: auto; height: auto; min-height: 0; padding: 0; }
